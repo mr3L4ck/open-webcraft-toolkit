@@ -20,7 +20,7 @@ Some hosts also read compatibility paths:
 | Directory | Project consumers tracked | User consumers tracked |
 |---|---|---|
 | `.agents/skills` | Codex, OpenCode, Cursor, Antigravity CLI | Codex, OpenCode, Cursor |
-| `.claude/skills` | Claude Code, OpenCode | Claude Code, OpenCode |
+| `.claude/skills` | Claude Code, Cursor, OpenCode | Claude Code, Cursor, OpenCode |
 | `.github/skills` | VS Code Copilot harness | VS Code Copilot harness |
 
 The Skill Manager records every known consumer for the directory selected by an install command. Uninstall retains a shared package until all of its recorded consumers are selected together. This avoids removing a skill from a directory that another supported host still discovers.
