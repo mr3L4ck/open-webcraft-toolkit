@@ -114,6 +114,7 @@ def digest(folder):
         with item.open("rb") as stream:
             for chunk in iter(lambda: stream.read(65536), b""):
                 result.update(chunk)
+    result.update(b"ROOT\\0" + str(stat.S_IMODE(folder.lstat().st_mode)).encode("ascii"))
     if not (folder / "SKILL.md").is_file():
         raise ValueError("Skill package is missing SKILL.md: " + str(folder))
     return result.hexdigest()
@@ -176,6 +177,10 @@ def validate_manifest(data, scope):
             raise ValueError("Manifest path is not a supported discovery destination.")
         if any(host not in expected_hosts for host in hosts):
             raise ValueError("Manifest host association does not match its discovery path.")
+        # Older preview manifests recorded only explicitly selected hosts. Upgrade
+        # those records to the complete set of known consumers for this directory.
+        if hosts:
+            entry["hosts"] = expected_hosts
         if path.as_posix() in seen_paths:
             raise ValueError("Installer manifest contains duplicate managed paths.")
         seen_paths.add(path.as_posix())
@@ -494,17 +499,9 @@ def uninstall(args):
 
     for entry in manifest["managed"]:
         existing_hosts = set(entry["hosts"])
-        if requested:
-            removed_hosts = existing_hosts.intersection(requested)
-            remaining_hosts = existing_hosts - requested
-            if not removed_hosts:
-                kept.append(entry)
-                continue
-        else:
-            remaining_hosts = set()
-
-        if remaining_hosts:
-            entry["hosts"] = sorted(remaining_hosts)
+        if requested and not existing_hosts.issubset(requested):
+            # A shared directory remains discoverable by every consumer until
+            # every documented consumer is included in the same uninstall request.
             kept.append(entry)
             actions.append(("retained-shared", entry["path"]))
             continue
@@ -540,6 +537,7 @@ def uninstall(args):
 
     # Delete only packages whose hash was verified during planning. If deletion
     # fails midway, the manifest remains intact and remaining files stay tracked.
+    # For shared directories, all discovery consumers must be selected together.
     for action, relative in actions:
         if action == "remove":
             path = base / PurePosixPath(relative)
