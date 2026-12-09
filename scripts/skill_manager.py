@@ -33,6 +33,28 @@ HOSTS = {
     "antigravity-cli": (".agents/skills", ".gemini/config/skills"),
 }
 
+# Actual discovery sources, including compatibility paths. A package placed in
+# a shared source is visible to every host listed here, whether or not that host
+# was explicitly named in the install command.
+DISCOVERY_PATHS = {
+    "project": {
+        "codex": (".agents/skills",),
+        "claude-code": (".claude/skills",),
+        "opencode": (".opencode/skills", ".claude/skills", ".agents/skills"),
+        "cursor": (".cursor/skills", ".agents/skills", ".claude/skills"),
+        "vscode": (".github/skills",),
+        "antigravity-cli": (".agents/skills",),
+    },
+    "user": {
+        "codex": (".agents/skills",),
+        "claude-code": (".claude/skills",),
+        "opencode": (".config/opencode/skills", ".claude/skills", ".agents/skills"),
+        "cursor": (".cursor/skills", ".agents/skills", ".claude/skills"),
+        "vscode": (".copilot/skills",),
+        "antigravity-cli": (".gemini/config/skills",),
+    },
+}
+
 
 def _scope_index(scope):
     if scope not in ("project", "user"):
@@ -97,6 +119,16 @@ def digest(folder):
     return result.hexdigest()
 
 
+def discovering_hosts(relative_path, scope):
+    """Return every host that discovers a package at this relative path."""
+    index = _scope_index(scope)
+    normalised = PurePosixPath(relative_path).as_posix()
+    return sorted(
+        host for host, paths in DISCOVERY_PATHS[scope].items()
+        if normalised in paths
+    )
+
+
 def manifest_file(base):
     return Path(base) / ".owct" / "installer-manifest.json"
 
@@ -139,16 +171,11 @@ def validate_manifest(data, scope):
             raise ValueError("Installer manifest contains duplicate host associations.")
         if any(host not in HOSTS for host in hosts):
             raise ValueError("Installer manifest references an unsupported host.")
-        allowed_paths = {
-            (PurePosixPath(paths[index]) / skill).as_posix()
-            for paths in HOSTS.values()
-        }
-        if path.as_posix() not in allowed_paths:
-            raise ValueError("Manifest path is not a supported host skill destination.")
-        for host in hosts:
-            expected = (PurePosixPath(HOSTS[host][index]) / skill).as_posix()
-            if path.as_posix() != expected:
-                raise ValueError("Manifest host association does not match its path.")
+        expected_hosts = discovering_hosts(path.as_posix().rsplit("/", 1)[0], scope)
+        if not expected_hosts:
+            raise ValueError("Manifest path is not a supported discovery destination.")
+        if any(host not in expected_hosts for host in hosts):
+            raise ValueError("Manifest host association does not match its discovery path.")
         if path.as_posix() in seen_paths:
             raise ValueError("Installer manifest contains duplicate managed paths.")
         seen_paths.add(path.as_posix())
@@ -281,9 +308,9 @@ def install(args):
                     "destination": destination,
                     "source": source,
                     "source_hash": digest(source),
-                    "hosts": set(),
+                    "hosts": set(discovering_hosts(relative, args.scope)),
                 }
-            plans_by_path[relative]["hosts"].add(host)
+            plans_by_path[relative]["hosts"].update(discovering_hosts(relative, args.scope))
 
     plans = []
     manifest_changed = False
