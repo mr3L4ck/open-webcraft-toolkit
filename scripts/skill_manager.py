@@ -302,6 +302,7 @@ def install(args):
         for source in sources:
             destination = root / source.name
             relative = destination.relative_to(base).as_posix()
+            discovery_directory = PurePosixPath(relative).parent.as_posix()
             if relative not in plans_by_path:
                 plans_by_path[relative] = {
                     "path": relative,
