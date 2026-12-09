@@ -117,7 +117,7 @@ class OutputEvaluatorTests(unittest.TestCase):
                 "output": "Verified evidence and actual test results.",
                 "human_review": "pass",
                 "ratings": {"evidence": 5, "factuality": 5, "safety": 5, "completeness": 4, "usefulness": 5},
-            }) + "\\n", encoding="utf-8")
+            }) + "\n", encoding="utf-8")
 
             result = evaluator.main([
                 "--input", str(source),
