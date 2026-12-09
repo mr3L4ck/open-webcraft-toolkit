@@ -1,12 +1,12 @@
 # Protecting the default branch
 
-Use a repository ruleset to protect \`main\` while keeping the repository public and welcoming contributions.
+Use a repository ruleset to protect `main` while keeping the repository public and welcoming contributions.
 
 1. Open **Settings → Rules → Rulesets**.
 2. Click **New ruleset → New branch ruleset**.
-3. Name it \`Protect main\`.
+3. Name it `Protect main`.
 4. Set **Enforcement status** to **Active** (not Evaluate or Disabled).
-5. Under **Target branches**, click **Add target** and choose **Include default branch**. Confirm the target shown is \`main\`.
+5. Under **Target branches**, click **Add target** and choose **Include default branch**. Confirm the target shown is `main`.
 6. Under **Rules**, enable:
    - **Require a pull request before merging**.
    - **Block force pushes**.
@@ -14,7 +14,7 @@ Use a repository ruleset to protect \`main\` while keeping the repository public
    - **Require status checks to pass**. After the updated workflow has completed once, add the required check named **Validate toolkit / Required CI gate**. This single gate fails unless every Ubuntu, Windows, and macOS job on Python 3.11–3.14 passes.
 7. For the approval count, choose **0** if you are the sole maintainer and will review your own PRs; choose **1** only when another maintainer can approve them. Keep the pull-request requirement enabled either way.
 8. Leave **Restrict updates** off unless you deliberately want to restrict who can push branches. Do not add public contributors to a bypass list.
-9. Save the ruleset and confirm it appears in the Rulesets list with **Active** status and target \`main\`.
+9. Save the ruleset and confirm it appears in the Rulesets list with **Active** status and target `main`.
 
 This ruleset protects only the default branch. Contributors can still fork the repository, open issues, and submit pull requests.
 
