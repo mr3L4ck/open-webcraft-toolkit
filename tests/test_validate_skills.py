@@ -57,7 +57,7 @@ class SkillValidatorTests(unittest.TestCase):
     def test_crlf_frontmatter_is_supported(self):
         folder = self.write_skill()
         path = folder / "SKILL.md"
-        path.write_bytes(path.read_bytes().replace(b"\\n", b"\\r\\n"))
+        path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
         self.assertEqual(validate_skills.validate_skill(folder), [])
 
     def test_nested_symlink_is_rejected(self):
