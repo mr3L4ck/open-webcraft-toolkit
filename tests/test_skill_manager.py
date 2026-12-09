@@ -336,5 +336,88 @@ class SkillManagerTests(unittest.TestCase):
             skill_manager.load_manifest(self.root)
 
 
+    def test_install_rolls_back_all_stages_when_later_copy_fails(self):
+        original_copytree = skill_manager.shutil.copytree
+        calls = {"count": 0}
+
+        def fail_second_copy(source, destination, *args, **kwargs):
+            calls["count"] += 1
+            if calls["count"] == 2:
+                raise OSError("simulated second-stage failure")
+            return original_copytree(source, destination, *args, **kwargs)
+
+        with mock.patch.object(skill_manager.shutil, "copytree", side_effect=fail_second_copy):
+            with self.assertRaises(OSError):
+                skill_manager.install(
+                    install_args(self.root, hosts=["codex", "claude-code"])
+                )
+        self.assertFalse((self.root / ".agents").exists())
+        self.assertFalse((self.root / ".claude").exists())
+        self.assertFalse(skill_manager.manifest_file(self.root).exists())
+
+    def test_overwrite_rolls_back_if_later_commit_fails(self):
+        destinations = [
+            self.root / ".agents" / "skills" / "example-skill",
+            self.root / ".claude" / "skills" / "example-skill",
+        ]
+        for index, destination in enumerate(destinations, start=1):
+            destination.mkdir(parents=True)
+            (destination / "SKILL.md").write_text(
+                "user version " + str(index), encoding="utf-8"
+            )
+
+        original_replace = skill_manager.os.replace
+        calls = {"count": 0}
+
+        def fail_second_install(src, dst):
+            calls["count"] += 1
+            if calls["count"] == 4:
+                raise OSError("simulated second destination failure")
+            return original_replace(src, dst)
+
+        with mock.patch.object(skill_manager.os, "replace", side_effect=fail_second_install):
+            with self.assertRaises(OSError):
+                skill_manager.install(
+                    install_args(
+                        self.root,
+                        hosts=["codex", "claude-code"],
+                        overwrite=True,
+                    )
+                )
+
+        for index, destination in enumerate(destinations, start=1):
+            self.assertEqual(
+                (destination / "SKILL.md").read_text(encoding="utf-8"),
+                "user version " + str(index),
+            )
+            self.assertFalse(destination.with_name("example-skill.owct-backup").exists())
+        self.assertFalse(skill_manager.manifest_file(self.root).exists())
+
+    def test_user_scope_uses_home_directory(self):
+        with mock.patch.object(Path, "home", return_value=self.root):
+            self.assertEqual(
+                skill_manager.base_for("user", self.root / "ignored-project"),
+                self.root,
+            )
+            self.assertEqual(
+                skill_manager.target_root(self.root, "codex", "user"),
+                self.root / ".agents" / "skills",
+            )
+            self.assertEqual(
+                skill_manager.target_root(self.root, "antigravity-cli", "user"),
+                self.root / ".gemini" / "config" / "skills",
+            )
+
+    def test_manifest_rejects_duplicate_host_associations(self):
+        entry = {
+            "path": ".agents/skills/example-skill",
+            "skill": "example-skill",
+            "hash": "a" * 64,
+            "hosts": ["codex", "codex"],
+        }
+        with self.assertRaises(ValueError):
+            skill_manager.validate_manifest({"version": 1, "managed": [entry]}, "project")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
