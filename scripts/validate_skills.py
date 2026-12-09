@@ -2,7 +2,6 @@
 """Validate canonical Agent Skill packages using only the Python standard library."""
 from pathlib import Path
 import re
-import stat
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
