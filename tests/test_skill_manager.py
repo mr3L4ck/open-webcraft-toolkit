@@ -1,50 +1,340 @@
-"""Safety-critical unit tests for the Skill Manager."""
+"""Regression tests for Skill Manager safety, ownership, and filesystem behavior."""
+import argparse
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import skill_manager
 
 
+def make_skill(root, name="example-skill", content="version one"):
+    folder = Path(root) / name
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "SKILL.md").write_text(
+        "---\nname: " + name + "\ndescription: A test skill package.\n---\n\n" + content + "\n",
+        encoding="utf-8",
+    )
+    return folder
+
+
+def install_args(project, hosts=None, dry_run=False, overwrite=False, skills=None):
+    return argparse.Namespace(
+        scope="project",
+        project=Path(project),
+        host=hosts or ["codex"],
+        dry_run=dry_run,
+        overwrite=overwrite,
+        skills=skills or ["example-skill"],
+    )
+
+
+def uninstall_args(project, hosts=None, dry_run=False):
+    return argparse.Namespace(
+        scope="project",
+        project=Path(project),
+        host=hosts,
+        dry_run=dry_run,
+    )
+
+
+def verify_args(project, hosts=None):
+    return argparse.Namespace(scope="project", project=Path(project), host=hosts)
+
+
 class SkillManagerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.source_root = self.root / "source"
+        self.source_root.mkdir()
+        self.original_skills = skill_manager.SKILLS
+        skill_manager.SKILLS = self.source_root
+        self.addCleanup(setattr, skill_manager, "SKILLS", self.original_skills)
+        self.source = make_skill(self.source_root)
+
     def test_digest_changes_when_file_changes(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp) / "skill"
-            folder.mkdir()
-            target = folder / "SKILL.md"
-            target.write_text("first", encoding="utf-8")
-            before = skill_manager.digest(folder)
-            target.write_text("second", encoding="utf-8")
-            self.assertNotEqual(before, skill_manager.digest(folder))
+        before = skill_manager.digest(self.source)
+        (self.source / "SKILL.md").write_text("changed", encoding="utf-8")
+        self.assertNotEqual(before, skill_manager.digest(self.source))
+
+    def test_digest_includes_relative_file_names(self):
+        first = self.root / "first"
+        second = self.root / "second"
+        first.mkdir()
+        second.mkdir()
+        (first / "SKILL.md").write_text("same", encoding="utf-8")
+        (second / "SKILL.md").write_text("same", encoding="utf-8")
+        (first / "one.txt").write_text("alpha", encoding="utf-8")
+        (second / "two.txt").write_text("alpha", encoding="utf-8")
+        self.assertNotEqual(skill_manager.digest(first), skill_manager.digest(second))
 
     def test_digest_rejects_symlink(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "skill"
-            root.mkdir()
-            external = Path(tmp) / "external"
-            external.write_text("outside", encoding="utf-8")
-            (root / "linked").symlink_to(external)
-            with self.assertRaises(ValueError):
-                skill_manager.digest(root)
+        external = self.root / "outside"
+        external.write_text("outside", encoding="utf-8")
+        (self.source / "linked").symlink_to(external)
+        with self.assertRaises(ValueError):
+            skill_manager.digest(self.source)
+
+    def test_digest_requires_skill_md(self):
+        empty = self.root / "empty"
+        empty.mkdir()
+        with self.assertRaises(ValueError):
+            skill_manager.digest(empty)
 
     def test_codex_and_antigravity_share_project_path(self):
-        self.assertEqual(skill_manager.HOSTS["codex"][0],
-                         skill_manager.HOSTS["antigravity-cli"][0])
+        self.assertEqual(
+            skill_manager.HOSTS["codex"][0],
+            skill_manager.HOSTS["antigravity-cli"][0],
+        )
+
+    def test_all_six_host_targets_are_present(self):
+        self.assertEqual(
+            set(skill_manager.HOSTS),
+            {"codex", "claude-code", "opencode", "cursor", "vscode", "antigravity-cli"},
+        )
+
+    def test_github_cli_is_not_a_host_target(self):
+        self.assertNotIn("github-cli", skill_manager.HOSTS)
 
     def test_missing_project_is_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            with self.assertRaises(ValueError):
-                skill_manager.base_for("project", Path(tmp) / "missing")
+        with self.assertRaises(ValueError):
+            skill_manager.base_for("project", self.root / "missing")
+
+    def test_safe_path_rejects_escape(self):
+        with self.assertRaises(ValueError):
+            skill_manager.safe_path(self.root, self.root.parent / "escape")
+
+    def test_safe_path_rejects_symlinked_component(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        (self.root / ".agents").symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            skill_manager.safe_path(self.root, self.root / ".agents" / "skills")
 
     def test_manifest_round_trip(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp)
-            expected = {"version": 1, "managed": []}
-            skill_manager.save_manifest(base, expected)
-            self.assertEqual(skill_manager.load_manifest(base), expected)
+        expected = {"version": 1, "managed": []}
+        skill_manager.save_manifest(self.root, expected)
+        self.assertEqual(skill_manager.load_manifest(self.root), expected)
+
+    def test_manifest_rejects_wrong_version(self):
+        with self.assertRaises(ValueError):
+            skill_manager.validate_manifest({"version": 99, "managed": []}, "project")
+
+    def test_manifest_rejects_path_traversal(self):
+        manifest = {
+            "version": 1,
+            "managed": [{
+                "path": "../outside/example-skill",
+                "skill": "example-skill",
+                "hash": "a" * 64,
+                "hosts": ["codex"],
+            }],
+        }
+        with self.assertRaises(ValueError):
+            skill_manager.validate_manifest(manifest, "project")
+
+    def test_manifest_rejects_unsupported_host(self):
+        manifest = {
+            "version": 1,
+            "managed": [{
+                "path": ".agents/skills/example-skill",
+                "skill": "example-skill",
+                "hash": "a" * 64,
+                "hosts": ["github-cli"],
+            }],
+        }
+        with self.assertRaises(ValueError):
+            skill_manager.validate_manifest(manifest, "project")
+
+    def test_manifest_rejects_non_string_host_entries(self):
+        manifest = {
+            "version": 1,
+            "managed": [{
+                "path": ".agents/skills/example-skill",
+                "skill": "example-skill",
+                "hash": "a" * 64,
+                "hosts": [["codex"]],
+            }],
+        }
+        with self.assertRaises(ValueError):
+            skill_manager.validate_manifest(manifest, "project")
+
+    def test_manifest_rejects_path_host_mismatch(self):
+        manifest = {
+            "version": 1,
+            "managed": [{
+                "path": ".claude/skills/example-skill",
+                "skill": "example-skill",
+                "hash": "a" * 64,
+                "hosts": ["codex"],
+            }],
+        }
+        with self.assertRaises(ValueError):
+            skill_manager.validate_manifest(manifest, "project")
+
+    def test_manifest_rejects_duplicate_paths(self):
+        entry = {
+            "path": ".agents/skills/example-skill",
+            "skill": "example-skill",
+            "hash": "a" * 64,
+            "hosts": ["codex"],
+        }
+        with self.assertRaises(ValueError):
+            skill_manager.validate_manifest({"version": 1, "managed": [entry, dict(entry)]}, "project")
+
+    def test_dry_run_does_not_create_directories_or_manifest(self):
+        self.assertEqual(skill_manager.install(install_args(self.root, dry_run=True)), 0)
+        self.assertFalse((self.root / ".agents").exists())
+        self.assertFalse(skill_manager.manifest_file(self.root).exists())
+
+    def test_install_copies_skill_and_records_manifest(self):
+        self.assertEqual(skill_manager.install(install_args(self.root)), 0)
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        self.assertTrue((destination / "SKILL.md").is_file())
+        manifest = skill_manager.load_manifest(self.root)
+        self.assertEqual(len(manifest["managed"]), 1)
+        self.assertEqual(manifest["managed"][0]["hosts"], ["codex"])
+        self.assertEqual(manifest["managed"][0]["hash"], skill_manager.digest(destination))
+
+    def test_install_is_idempotent(self):
+        skill_manager.install(install_args(self.root))
+        before = skill_manager.manifest_file(self.root).read_text(encoding="utf-8")
+        self.assertEqual(skill_manager.install(install_args(self.root)), 0)
+        after = skill_manager.manifest_file(self.root).read_text(encoding="utf-8")
+        self.assertEqual(before, after)
+
+    def test_unmanaged_identical_folder_is_not_claimed(self):
+        import shutil
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        destination.parent.mkdir(parents=True)
+        shutil.copytree(self.source, destination)
+        self.assertEqual(skill_manager.install(install_args(self.root)), 0)
+        self.assertFalse(skill_manager.manifest_file(self.root).exists())
+
+    def test_existing_different_folder_is_skipped_by_default(self):
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        destination.mkdir(parents=True)
+        (destination / "SKILL.md").write_text("user content", encoding="utf-8")
+        self.assertEqual(skill_manager.install(install_args(self.root)), 0)
+        self.assertEqual((destination / "SKILL.md").read_text(encoding="utf-8"), "user content")
+        self.assertFalse(skill_manager.manifest_file(self.root).exists())
+
+    def test_overwrite_preserves_backup(self):
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        destination.mkdir(parents=True)
+        (destination / "SKILL.md").write_text("user content", encoding="utf-8")
+        self.assertEqual(skill_manager.install(install_args(self.root, overwrite=True)), 0)
+        backup = destination.with_name("example-skill.owct-backup")
+        self.assertEqual((backup / "SKILL.md").read_text(encoding="utf-8"), "user content")
+        self.assertEqual(skill_manager.digest(destination), skill_manager.digest(self.source))
+
+    def test_overwrite_refuses_existing_backup_without_mutation(self):
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        destination.mkdir(parents=True)
+        (destination / "SKILL.md").write_text("user content", encoding="utf-8")
+        backup = destination.with_name("example-skill.owct-backup")
+        backup.mkdir()
+        (backup / "keep.txt").write_text("keep", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            skill_manager.install(install_args(self.root, overwrite=True))
+        self.assertEqual((destination / "SKILL.md").read_text(encoding="utf-8"), "user content")
+        self.assertTrue((backup / "keep.txt").is_file())
+
+    def test_install_refuses_symlinked_target_parent(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        (self.root / ".agents").symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            skill_manager.install(install_args(self.root))
+        self.assertEqual(list(outside.iterdir()), [])
+
+    def test_install_rolls_back_when_staging_copy_fails(self):
+        with mock.patch.object(skill_manager.shutil, "copytree", side_effect=OSError("simulated copy failure")):
+            with self.assertRaises(OSError):
+                skill_manager.install(install_args(self.root))
+        self.assertFalse((self.root / ".agents").exists())
+        self.assertFalse(skill_manager.manifest_file(self.root).exists())
+
+    def test_shared_project_path_tracks_both_hosts_once(self):
+        skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
+        manifest = skill_manager.load_manifest(self.root)
+        self.assertEqual(len(manifest["managed"]), 1)
+        self.assertEqual(manifest["managed"][0]["hosts"], ["antigravity-cli", "codex"])
+
+    def test_uninstall_one_shared_host_retains_package(self):
+        skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
+        skill_manager.uninstall(uninstall_args(self.root, hosts=["codex"]))
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        self.assertTrue(destination.is_dir())
+        manifest = skill_manager.load_manifest(self.root)
+        self.assertEqual(manifest["managed"][0]["hosts"], ["antigravity-cli"])
+
+    def test_uninstall_last_shared_host_removes_package(self):
+        skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
+        skill_manager.uninstall(uninstall_args(self.root, hosts=["codex"]))
+        skill_manager.uninstall(uninstall_args(self.root, hosts=["antigravity-cli"]))
+        self.assertFalse((self.root / ".agents" / "skills" / "example-skill").exists())
+        self.assertEqual(skill_manager.load_manifest(self.root)["managed"], [])
+
+    def test_uninstall_all_removes_unchanged_package(self):
+        skill_manager.install(install_args(self.root))
+        self.assertEqual(skill_manager.uninstall(uninstall_args(self.root)), 0)
+        self.assertFalse((self.root / ".agents" / "skills" / "example-skill").exists())
+        self.assertEqual(skill_manager.load_manifest(self.root)["managed"], [])
+
+    def test_uninstall_preserves_modified_package(self):
+        skill_manager.install(install_args(self.root))
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        (destination / "SKILL.md").write_text("user customization", encoding="utf-8")
+        self.assertEqual(skill_manager.uninstall(uninstall_args(self.root)), 0)
+        self.assertTrue(destination.is_dir())
+        entry = skill_manager.load_manifest(self.root)["managed"][0]
+        self.assertEqual(entry["hosts"], [])
+
+    def test_uninstall_dry_run_preserves_files_and_manifest(self):
+        skill_manager.install(install_args(self.root))
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        before = skill_manager.manifest_file(self.root).read_text(encoding="utf-8")
+        self.assertEqual(skill_manager.uninstall(uninstall_args(self.root, dry_run=True)), 0)
+        self.assertTrue(destination.is_dir())
+        self.assertEqual(skill_manager.manifest_file(self.root).read_text(encoding="utf-8"), before)
+
+    def test_verify_reports_modified_content(self):
+        skill_manager.install(install_args(self.root))
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        (destination / "SKILL.md").write_text("changed", encoding="utf-8")
+        self.assertEqual(skill_manager.verify(verify_args(self.root)), 1)
+
+    def test_verify_can_filter_by_host(self):
+        skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
+        self.assertEqual(skill_manager.verify(verify_args(self.root, hosts=["antigravity-cli"])), 0)
+
+    def test_different_hosts_use_distinct_project_paths(self):
+        cases = {
+            "claude-code": ".claude/skills",
+            "opencode": ".opencode/skills",
+            "cursor": ".cursor/skills",
+            "vscode": ".github/skills",
+        }
+        for host, relative in cases.items():
+            project = self.root / host
+            project.mkdir()
+            skill_manager.install(install_args(project, hosts=[host]))
+            self.assertTrue((project / relative / "example-skill" / "SKILL.md").is_file())
+
+    def test_manifest_symlink_is_rejected(self):
+        outside = self.root / "outside.json"
+        outside.write_text('{"version":1,"managed":[]}', encoding="utf-8")
+        metadata = self.root / ".owct"
+        metadata.mkdir()
+        (metadata / "installer-manifest.json").symlink_to(outside)
+        with self.assertRaises(ValueError):
+            skill_manager.load_manifest(self.root)
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(verbosity=2)
