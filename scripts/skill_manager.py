@@ -499,6 +499,13 @@ def uninstall(args):
 
     for entry in manifest["managed"]:
         existing_hosts = set(entry["hosts"])
+        if not existing_hosts:
+            # A modified package becomes an orphaned record. Do not delete it
+            # during a broad uninstall even if its content is later restored;
+            # an explicit reinstall can re-adopt it.
+            kept.append(entry)
+            actions.append(("protected-orphan", entry["path"]))
+            continue
         if requested and not existing_hosts.intersection(requested):
             kept.append(entry)
             continue
