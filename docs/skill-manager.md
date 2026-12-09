@@ -4,7 +4,7 @@ The Skill Manager installs canonical `skills/<skill-id>/` packages into supporte
 
 ## Requirements
 
-- Python 3.9 or newer.
+- Python 3.11 or newer.
 - Run from the toolkit repository.
 - The target project directory must already exist.
 - No API key, paid model, network access, or third-party package is required.
