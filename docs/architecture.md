@@ -2,7 +2,7 @@
 
 ## Layers
 
-1. **Agent interface:** Codex/ChatGPT, Claude Code, OpenCode, Cursor, Gemini CLI, and other hosts. Exact discovery paths and tool support vary by host/version.
+1. **Agent interface:** Codex, Claude Code, OpenCode, Cursor, VS Code (Copilot harness), Antigravity CLI, and other hosts. Exact discovery paths and tool support vary by host/version.
 2. **Skill layer:** eighteen independent `SKILL.md` packages in `skills/`.
 3. **Orchestration layer:** routing and sequencing rules in `orchestrator/`; this is a workflow contract, not a background daemon.
 4. **Automation layer:** small local scripts in `scripts/`. Scripts do not call external services.
