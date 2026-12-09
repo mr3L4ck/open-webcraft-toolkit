@@ -121,7 +121,7 @@ def digest(folder):
 
 def discovering_hosts(relative_path, scope):
     """Return every host that discovers a package at this relative path."""
-    index = _scope_index(scope)
+    _scope_index(scope)
     normalised = PurePosixPath(relative_path).as_posix()
     return sorted(
         host for host, paths in DISCOVERY_PATHS[scope].items()
@@ -146,7 +146,7 @@ def _normalise_manifest_path(value):
 
 def validate_manifest(data, scope):
     """Validate manifest structure and ensure host/path associations are coherent."""
-    index = _scope_index(scope)
+    _scope_index(scope)
     if not isinstance(data, dict):
         raise ValueError("Installer manifest must contain a JSON object.")
     if data.get("version") != MANIFEST_VERSION or not isinstance(data.get("managed"), list):
@@ -308,9 +308,9 @@ def install(args):
                     "destination": destination,
                     "source": source,
                     "source_hash": digest(source),
-                    "hosts": set(discovering_hosts(relative, args.scope)),
+                    "hosts": set(discovering_hosts(discovery_directory, args.scope)),
                 }
-            plans_by_path[relative]["hosts"].update(discovering_hosts(relative, args.scope))
+            plans_by_path[relative]["hosts"].update(discovering_hosts(discovery_directory, args.scope))
 
     plans = []
     manifest_changed = False
