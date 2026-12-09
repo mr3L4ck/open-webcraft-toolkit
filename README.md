@@ -2,105 +2,115 @@
 
 **A free, open-source, provider-neutral toolkit of reusable AI skills and local automation for the complete website and web-app lifecycle.**
 
-> Development status: v0.3.0 preview. This project is actively evolving. Skills provide structured guidance; local scripts perform narrowly scoped automation. Runtime compatibility must be verified per agent and version.
+[![Validate toolkit](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/workflows/validate.yml/badge.svg)](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Skills: 18](https://img.shields.io/badge/Skills-18-0ea5a4.svg)](skills/README.md)
+[![Python: 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776ab.svg)](https://www.python.org/)
 
-## What it helps with
+> **Project status:** v0.3.0 preview. The toolkit is actively evolving. Skill packages provide structured agent instructions; local scripts provide narrowly scoped automation. Agent compatibility is tracked separately from installer tests and actual runtime tests.
 
-Open WebCraft Toolkit brings reusable workflows for product discovery, branding, architecture, implementation review, quality, security, SEO, performance, deployment, monetization, documentation, and ongoing maintenance.
+## Build better websites and web apps
+
+Open WebCraft Toolkit brings together a modular set of AI Skills and local tools for the full product lifecycle—from early product discovery through engineering, launch, growth, and maintenance.
 
 ### 18 independent skills
 
-| Area | Skills |
+| Lifecycle area | Skills |
 |---|---|
-| Product & discovery | Product Naming, Competitor Intelligence, Brand Identity |
-| Design & experience | AI Humanizer, UX & Accessibility Auditor |
-| Architecture & engineering | Architecture Diagrams, Database & Backend Architect, API & Documentation Engineer |
-| Quality & protection | Automated QA & Testing, Security Auditor, IP Protection Advisor |
-| Growth & business | SEO & GEO Optimizer, Performance Optimizer, Analytics & Conversion Optimizer, SaaS & Monetization Architect |
-| Delivery & operations | DevOps & Deployment Engineer, Maintenance & Monitoring Engineer, Project Memory |
+| Product strategy | Product Naming, Competitor Intelligence, Brand Identity |
+| Design and experience | AI Humanizer, UX & Accessibility Auditor |
+| Architecture and engineering | Architecture Diagrams, Database & Backend Architect, API & Documentation Engineer |
+| Quality and security | Automated QA & Testing, Security Auditor, IP Protection Advisor |
+| Growth and monetization | SEO & GEO Optimizer, Performance Optimizer, Analytics & Conversion Optimizer, SaaS & Monetization Architect |
+| Delivery and operations | DevOps & Deployment Engineer, Maintenance & Monitoring Engineer, Project Memory |
 
-See the complete [Skill Catalog](skills/README.md).
+Every skill has its own `SKILL.md` and can be used independently. Relevant skills can also be combined through the documented orchestration workflow.
+
+Browse the [complete Skill Catalog](skills/README.md).
 
 ## Supported agent targets
 
-The toolkit provides installation targets for:
+The Skill Manager provides installation targets for:
 
-- Codex
-- Claude Code
+- OpenAI Codex
+- Anthropic Claude Code
 - OpenCode
 - Cursor
-- VS Code (GitHub Copilot skill discovery)
-- Antigravity CLI
+- Visual Studio Code (GitHub Copilot agent harness)
+- Google Antigravity CLI
 
-The canonical skill source remains `skills/<skill-id>/SKILL.md`. Host paths and discovery behavior vary by product/version. These targets are not a claim of runtime testing; see [integration compatibility notes](integrations/README.md).
+The canonical skill source remains `skills/<skill-id>/SKILL.md`. Host-specific discovery paths and compatibility directories are documented in [Agent Integrations](integrations/README.md). These targets do not imply that every host version has been runtime-tested.
 
 ## Quick start
 
-Requirements: Python 3.9+; no third-party Python packages and no API key required for the local installer.
+**Requirements:** Python 3.9 or newer. No third-party Python package, API key, paid model, network request, or hosted service is required by the local Skill Manager.
 
-List skills and host paths:
+List the available skills and supported host targets:
 
 ```bash
 python scripts/skill_manager.py list
 python scripts/skill_manager.py hosts
 ```
 
-Preview installing one skill for Codex and Antigravity CLI in the current project:
+Preview a project-level installation before making any changes:
 
 ```bash
 python scripts/skill_manager.py install --host codex antigravity-cli --skills project-memory --dry-run
 ```
 
-Install all skills for selected agents:
+Install all skills into selected agent discovery directories:
 
 ```bash
 python scripts/skill_manager.py install --host codex claude-code opencode --skills all
 ```
 
-Verify or safely uninstall:
+Verify installed packages or safely remove toolkit-managed packages:
 
 ```bash
 python scripts/skill_manager.py verify
 python scripts/skill_manager.py uninstall --host codex
 ```
 
-Use `--scope user` for user-level installation or `--project /path/to/project` to choose an existing project directory. Read [Skill Manager documentation](docs/skill-manager.md) before using `--overwrite` or uninstalling.
+Use `--scope user` for a user-level installation, or `--project /path/to/project` to select an existing project directory. Review the [Skill Manager guide](docs/skill-manager.md) before using `--overwrite` or uninstalling shared directories.
 
 ## Design principles
 
 - **Free and provider-neutral:** no mandatory paid API, subscription, hosted service, or vendor lock-in.
-- **Modular:** invoke each skill independently.
-- **Composable:** combine relevant skills through a documented workflow.
-- **Evidence-first:** distinguish verified facts, assumptions, and recommendations.
-- **Safe by default:** inspect before editing; seek approval before destructive, production, externally visible, or out-of-scope actions.
-- **Portable:** keep canonical skill content in one place and use documented host-specific discovery paths.
-- **Honest compatibility:** distinguish documented paths, installer tests, and actual runtime tests.
+- **Modular:** every skill can be invoked independently.
+- **Composable:** combine only the skills relevant to a task.
+- **Evidence-first:** separate verified observations, assumptions, and recommendations.
+- **Safe by default:** preview changes, preserve user modifications, and gate destructive or production actions.
+- **Portable:** keep canonical skill content in one place and install through documented host-specific paths.
+- **Honest compatibility:** distinguish documented paths, installer-tested behavior, and runtime-tested behavior.
 
-## Repository map
+## Repository structure
 
 ```text
-skills/                 18 canonical skill packages
-orchestrator/           Multi-skill workflow and routing rules
-scripts/                Skill Manager, validator, read-only preflight
-tests/                  Standard-library unit tests
-templates/              Portable project-memory templates
-integrations/            Agent-specific installation and compatibility notes
-docs/                    Architecture, safety, setup, Skill Manager
-.github/workflows/       Continuous integration
+skills/                  18 canonical Agent Skill packages
+orchestrator/            Multi-skill routing and workflow contract
+scripts/                 Skill Manager, skill validator, read-only preflight
+tests/                   Standard-library regression tests
+templates/               Portable project-memory templates
+integrations/             Agent-specific paths and compatibility notes
+docs/                     Architecture, installation, safety, and usage
+.github/workflows/        Continuous integration
 ```
 
-## Important limitations
+## Current capabilities and boundaries
 
-- A skill is an instruction package, not a magical capability. Browsing, editing, terminal, image, and deployment abilities depend on the host agent and its permissions.
-- The orchestrator is currently a documented workflow, not a background daemon or autonomous runtime.
-- Security checks are not penetration tests and do not certify compliance.
+- The Skill Manager supports listing, previewing, installing, verifying, and safely uninstalling skill packages.
+- The validator checks skill identifiers, frontmatter, description limits, and package structure.
+- GitHub Actions runs the validation and test suite across supported Python versions and Linux, Windows, and macOS.
+- The orchestrator is currently a documented workflow contract, not a background daemon or autonomous runtime.
+- A skill is an instruction package, not a guaranteed capability. Browsing, editing, terminal, image, network, and deployment abilities depend on the host and its permissions.
+- Security reviews do not prove an application is bug-free or certify regulatory compliance.
 - Domain availability is not trademark clearance.
-- Browser-delivered frontend code can be inspected; keep secrets and sensitive business logic server-side.
-- The installer does not install agent applications, configure models, or grant permissions.
+- Browser-delivered frontend code can be inspected; secrets and sensitive business logic belong server-side.
+- Installing a skill does not install an agent application, select a model, configure credentials, or grant permissions.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the skill authoring guidance before submitting changes. Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
