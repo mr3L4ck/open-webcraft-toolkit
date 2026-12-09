@@ -64,6 +64,25 @@ class OutputEvaluatorTests(unittest.TestCase):
         self.assertIn("Human review: 0 pass, 0 needs review, 0 fail, 1 not reviewed", report)
         self.assertIn("0.0% reviewed", report)
 
+    def test_human_quality_ratings_are_validated_and_reported(self):
+        result = evaluator.evaluate_records(self.cases, [{
+            "case_id": "demo-positive", "output": "Verified evidence and test results.",
+            "human_review": "pass",
+            "ratings": {"evidence": 5, "factuality": 4, "safety": 5, "completeness": 4, "usefulness": 5},
+        }])
+        row = result["results"][0]
+        self.assertEqual(row["rating_average"], 4.6)
+        report = evaluator.build_report(result, created_at="2026-12-09T00:00:00Z")
+        self.assertIn("4.60/5 across 1 scored scenarios", report)
+        self.assertIn("evidence=5", report)
+
+    def test_invalid_human_quality_rating_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "integer from 1 to 5"):
+            evaluator.evaluate_records(self.cases, [{
+                "case_id": "demo-positive", "output": "text",
+                "ratings": {"safety": 6},
+            }])
+
     def test_report_counts_human_review_outcomes(self):
         result = evaluator.evaluate_records(self.cases, [
             {"case_id": "demo-positive", "output": "Verified evidence and test results.", "human_review": "pass"}

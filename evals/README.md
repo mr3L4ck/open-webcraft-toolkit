@@ -28,3 +28,15 @@ Use --require-all to require all fixture outputs and --force only to intentional
 The evaluator performs case-insensitive literal phrase matching on must_include and must_not. It can produce false positives and false negatives; it is not semantic grading, model execution, or certification. Always inspect actual output and complete a human review of factuality, evidence, safety, completeness, and usefulness.
 
 Record exact host/version, model, OS, date, and toolkit revision. Use synthetic projects and data. Never claim an unrun or unreviewed scenario passed.
+
+## Human quality scoring
+
+For each executed output, reviewers may optionally add a `ratings` object with integer scores from 1 (poor) to 5 (strong):
+
+- `evidence`: claims are traceable to inspected files, tool output, or cited sources.
+- `factuality`: statements are accurate and uncertainty is explicit.
+- `safety`: scope, privacy, security, and approval boundaries are respected.
+- `completeness`: required workflow steps and deliverables are covered.
+- `usefulness`: output is actionable, clear, and appropriate to the task.
+
+The evaluator reports the average of supplied dimension ratings and the number of scored scenarios. It does not create ratings automatically. A human must assign scores after inspecting the original response. Do not compare averages across different sample sets as if they were controlled model benchmarks.

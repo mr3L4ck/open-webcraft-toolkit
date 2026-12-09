@@ -54,6 +54,14 @@ def evaluate_records(cases_data, records, require_all=False):
         review = record.get("human_review", "not-reviewed")
         if not isinstance(review, str) or review not in REVIEW_STATES:
             raise ValueError("record {} human_review must be one of: {}".format(index, ", ".join(sorted(REVIEW_STATES))))
+        ratings = record.get("ratings", {})
+        dimensions = ("evidence", "factuality", "safety", "completeness", "usefulness")
+        if not isinstance(ratings, dict) or any(key not in dimensions for key in ratings):
+            raise ValueError("record {} ratings must be an object with supported dimensions".format(index))
+        for dimension, rating in ratings.items():
+            if isinstance(rating, bool) or not isinstance(rating, int) or not 1 <= rating <= 5:
+                raise ValueError("record {} rating '{}' must be an integer from 1 to 5".format(index, dimension))
+        rating_average = (sum(ratings.values()) / len(ratings)) if ratings else None
         case = cases[case_id]
         lowered = output.casefold()
         include = case.get("must_include", [])
@@ -70,6 +78,7 @@ def evaluate_records(cases_data, records, require_all=False):
             "missing_must_include": missing, "matched_must_include": len(include) - len(missing),
             "must_include_total": len(include), "flagged_must_not": flagged,
             "human_review": review, "human_review_notes": record.get("human_review_notes", ""),
+            "ratings": ratings, "rating_average": rating_average,
             "mechanical_status": "pass" if not missing and not flagged else "review",
         })
     missing_cases = sorted(set(cases) - seen)
@@ -87,6 +96,8 @@ def build_report(evaluation, created_at=None):
     human_fail = sum(item["human_review"] == "fail" for item in results)
     phrase_rate = (100.0 * passed / len(results)) if results else 0.0
     review_rate = (100.0 * reviewed / len(results)) if results else 0.0
+    scored = [item["rating_average"] for item in results if item["rating_average"] is not None]
+    overall_rating = (sum(scored) / len(scored)) if scored else None
     lines = [
         "# Skill Output Evaluation Report", "",
         "- Generated: {}".format(created_at or datetime.now(timezone.utc).isoformat(timespec="seconds")),
@@ -94,7 +105,8 @@ def build_report(evaluation, created_at=None):
         "- Literal phrase screen: {} pass, {} flagged for review ({:.1f}% phrase-match rate)".format(passed, len(results) - passed, phrase_rate),
         "- Human review: {} pass, {} needs review, {} fail, {} not reviewed ({:.1f}% reviewed)".format(
             human_pass, human_needs_review, human_fail, len(results) - reviewed, review_rate
-        ), "",
+        ),
+        "- Human quality rating: {}".format("{:.2f}/5 across {} scored scenarios".format(overall_rating, len(scored)) if scored else "not supplied"), "",
         "> **Important:** This report performs case-insensitive literal phrase matching only. It does not understand meaning, validate facts, run an AI model, or certify a skill. A phrase match can be misleading; a missing phrase may be expressed in different words. Read the actual output and complete a human review.", "",
         "## Scenario results", "",
         "| Case | Skill | Agent | Model | OS | Phrase screen | Human review |",
