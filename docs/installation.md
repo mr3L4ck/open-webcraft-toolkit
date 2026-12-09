@@ -3,11 +3,11 @@
 ## Beginner: GitHub website (no terminal)
 
 1. Open the [Skill Catalog](../skills/README.md).
-2. Choose a skill and open SKILL.md.
-3. Copy its instructions into your AI agent and describe the task.
+2. Choose a skill and open \`SKILL.md\`.
+3. Copy its instructions into your AI agent and describe your task.
 4. Ask the agent to inspect your project and propose a plan first.
 
-For multiple or all skills, copy [Orchestrator Start Prompt](../orchestrator/START-PROMPT.md). Download the repository with **Code → Download ZIP** if your agent needs local project files.
+For multiple or all skills, copy the [Orchestrator Start Prompt](../orchestrator/START-PROMPT.md). Download the repository with **Code → Download ZIP** if your agent needs local project files.
 
 ## Automatic installation
 
@@ -35,16 +35,16 @@ Sequential mode creates separate hand-offs; combined mode creates one coordinate
 
 ## Workflow progress and approvals
 
-```bash
+\`\`\`bash
 python scripts/workflow_runner.py init --task "Prepare my SaaS for launch" --all
 python scripts/workflow_runner.py status
 python scripts/workflow_runner.py next
 python scripts/workflow_runner.py start --skill project-memory
 python scripts/workflow_runner.py complete --skill project-memory --summary "Baseline inspected" --handoff "Verified stack and open questions"
 python scripts/workflow_runner.py report --output workflow-report.md
-```
+\`\`\`
 
-Use `require-approval`, `approve`, `block`, `resume`, and `skip` for explicit gates and recovery. The runner records operator-entered state; it does not verify agent work. See [Workflow Runner guide](workflow-runner.md).
+Use \`require-approval\`, \`approve\`, \`block\`, \`resume\`, and \`skip\` for explicit gates and recovery. The runner records operator-entered state; it does not verify agent work. See [Workflow Runner guide](workflow-runner.md).
 
 ## Validation
 
