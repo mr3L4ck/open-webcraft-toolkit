@@ -14,7 +14,7 @@
 - Hardened workflow-state schema validation and rejection of symlinked state paths; corrected temporary-skill test isolation and added regressions.
 - Added a recorded-output evaluator with literal phrase screening and human-review metadata; it does not claim semantic grading.
 - Added regression tests for orchestration and recorded-output evaluation; total suite count is verified by CI.
-- CI covers Ubuntu, Windows, and macOS on Python 3.11-3.14, with orchestration/evaluation CLI smoke checks.
+- CI tests Ubuntu and Windows on Python 3.11-3.14, plus macOS on Python 3.13. Every job runs skill/evaluation validation, unit tests, installer and orchestrator smoke checks, evaluator CLI checks, and Python syntax compilation. A required aggregate gate fails unless the complete matrix succeeds.
 - Refined the four foundational design, security, branding, and naming skills and added dependency-aware orchestration/approval guidance.
 - Live skill discovery/invocation still requires runtime tests in the six supported agent applications; do not infer this from installer/CI checks.
 
