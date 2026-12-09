@@ -72,10 +72,16 @@ class SkillManagerTests(unittest.TestCase):
         (second / "two.txt").write_text("alpha", encoding="utf-8")
         self.assertNotEqual(skill_manager.digest(first), skill_manager.digest(second))
 
+    def create_symlink(self, target, link, target_is_directory=False):
+        try:
+            link.symlink_to(target, target_is_directory=target_is_directory)
+        except (OSError, NotImplementedError) as exc:
+            self.skipTest("Symlink creation is unavailable: " + str(exc))
+
     def test_digest_rejects_symlink(self):
         external = self.root / "outside"
         external.write_text("outside", encoding="utf-8")
-        (self.source / "linked").symlink_to(external)
+        self.create_symlink(external, self.source / "linked")
         with self.assertRaises(ValueError):
             skill_manager.digest(self.source)
 
@@ -111,7 +117,7 @@ class SkillManagerTests(unittest.TestCase):
     def test_safe_path_rejects_symlinked_component(self):
         outside = self.root / "outside"
         outside.mkdir()
-        (self.root / ".agents").symlink_to(outside, target_is_directory=True)
+        self.create_symlink(outside, self.root / ".agents", target_is_directory=True)
         with self.assertRaises(ValueError):
             skill_manager.safe_path(self.root, self.root / ".agents" / "skills")
 
@@ -331,7 +337,7 @@ class SkillManagerTests(unittest.TestCase):
         outside.write_text('{"version":1,"managed":[]}', encoding="utf-8")
         metadata = self.root / ".owct"
         metadata.mkdir()
-        (metadata / "installer-manifest.json").symlink_to(outside)
+        self.create_symlink(outside, metadata / "installer-manifest.json")
         with self.assertRaises(ValueError):
             skill_manager.load_manifest(self.root)
 
