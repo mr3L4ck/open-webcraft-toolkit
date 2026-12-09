@@ -121,6 +121,16 @@ class SkillValidatorTests(unittest.TestCase):
         folder = self.write_skill(body="# Tiny\n")
         self.assertTrue(any("too short" in x for x in validate_skills.validate_skill(folder)))
 
+    def test_main_ignores_skill_catalog_readme(self):
+        self.write_skill()
+        (self.root / "README.md").write_text("# Catalog\\n", encoding="utf-8")
+        self.assertEqual(validate_skills.main(), 0)
+
+    def test_main_rejects_unexpected_root_files(self):
+        self.write_skill()
+        (self.root / "notes.txt").write_text("unexpected", encoding="utf-8")
+        self.assertEqual(validate_skills.main(), 1)
+
     def test_validator_checks_repository_skills(self):
         temporary = validate_skills.SKILLS
         repository_skills = Path(__file__).resolve().parents[1] / "skills"
