@@ -10,16 +10,16 @@ Copy [orchestrator/START-PROMPT.md](../orchestrator/START-PROMPT.md) into your c
 
 Python 3.11+; standard library only.
 
-\`\`\`bash
+```bash
 python scripts/orchestrator.py list
 python scripts/orchestrator.py plan --task "Review my SaaS login flow" --skills security-auditor
 python scripts/orchestrator.py plan --task "Prepare my SaaS for launch" --skills security-auditor automated-qa-testing devops-deployment-engineer --mode combined
 python scripts/orchestrator.py plan --task "Plan my complete website" --all --mode combined --output owct-plan.md
-\`\`\`
+```
 
 Sequential mode (default) creates separate skill hand-offs. Combined mode creates one coordinated plan while respecting dependencies and approval gates. It does not mean conflicting edits should run simultaneously.
 
-The optional output directory must already exist. Existing output files are protected unless \`--force\` is supplied. Without \`--output\`, the Markdown plan prints to stdout.
+The optional output directory must already exist. Existing output files are protected unless `--force` is supplied. Without `--output`, the Markdown plan prints to stdout.
 
 ## Boundaries
 
