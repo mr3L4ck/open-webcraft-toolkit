@@ -538,17 +538,42 @@ def uninstall(args):
         print("Dry run: no installed directories or manifest entries were changed.")
         return 0
 
-    # Delete only packages whose hash was verified during planning. If deletion
-    # fails midway, the manifest remains intact and remaining files stay tracked.
-    # For shared directories, all discovery consumers must be selected together.
-    for action, relative in actions:
-        if action == "remove":
+    # Stage removals beside each package so the operation can be rolled back
+    # if another move or the atomic manifest update fails.
+    staged_removals = []
+    try:
+        for action, relative in actions:
+            if action != "remove":
+                continue
             path = base / PurePosixPath(relative)
             safe_path(base, path)
-            shutil.rmtree(path)
+            stage_root = Path(tempfile.mkdtemp(
+                prefix=".owct-uninstall-", dir=str(path.parent)
+            ))
+            staged_path = stage_root / path.name
+            try:
+                os.replace(str(path), str(staged_path))
+            except Exception:
+                shutil.rmtree(stage_root, ignore_errors=True)
+                raise
+            staged_removals.append((path, staged_path, stage_root))
 
-    manifest["managed"] = kept
-    save_manifest(base, manifest, args.scope)
+        manifest["managed"] = kept
+        save_manifest(base, manifest, args.scope)
+    except Exception:
+        for original_path, staged_path, stage_root in reversed(staged_removals):
+            try:
+                if staged_path.exists() and not original_path.exists():
+                    os.replace(str(staged_path), str(original_path))
+            except OSError:
+                pass
+            shutil.rmtree(stage_root, ignore_errors=True)
+        raise
+
+    # Ownership metadata is now committed. Remove hidden staged packages only
+    # after that succeeds; a cleanup failure cannot make the manifest stale.
+    for _original_path, _staged_path, stage_root in staged_removals:
+        shutil.rmtree(stage_root, ignore_errors=True)
     return 0
 
 
