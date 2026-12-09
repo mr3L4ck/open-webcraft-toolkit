@@ -256,7 +256,7 @@ class SkillManagerTests(unittest.TestCase):
     def test_install_refuses_symlinked_target_parent(self):
         outside = self.root / "outside"
         outside.mkdir()
-        (self.root / ".agents").symlink_to(outside, target_is_directory=True)
+        self.create_symlink(outside, self.root / ".agents", target_is_directory=True)
         with self.assertRaises(ValueError):
             skill_manager.install(install_args(self.root))
         self.assertEqual(list(outside.iterdir()), [])
