@@ -37,3 +37,26 @@ Use this skill when the user explicitly requests this task or when the orchestra
 ## Deliverables
 
 Provide a concise summary, evidence, proposed or completed changes, verification performed, and remaining risks.
+
+## Inputs and assumptions
+
+- Establish the authorized repository, application environment, assets in scope, excluded systems, and permitted testing methods.
+- Prefer source/configuration review and existing local tests. Treat live probing, exploit validation, production access, and third-party scanning as separately authorized activities.
+- Record stack, deployment context, trust boundaries, identity roles, and sensitive data types from inspected evidence.
+
+## Output contract
+
+Use a finding register with: ID, title, severity, confidence, affected asset, evidence, attack preconditions, impact, remediation, and retest result. Keep observations, potential risks, and confirmed vulnerabilities distinct. Summarize tested areas and areas not reviewed.
+
+## Acceptance criteria
+
+- Every finding has reproducible evidence and a realistic impact statement.
+- Severity is justified by exploitability and impact; do not invent CVSS scores.
+- Fixes are least-privilege, minimal, and accompanied by targeted regression tests.
+- No secret value is copied into findings, logs, examples, or commits.
+
+## Worked example
+
+**Input:** An authenticated dashboard with role-based access and customer records.
+
+**Expected result:** Map user/tenant boundaries, inspect server-side authorization on record reads and writes, report any evidence-backed IDOR risk, and propose a regression test proving one tenant cannot access another tenant's records.
