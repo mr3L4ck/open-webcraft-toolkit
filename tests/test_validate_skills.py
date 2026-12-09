@@ -105,12 +105,13 @@ class SkillValidatorTests(unittest.TestCase):
         self.assertTrue(any("too short" in x for x in validate_skills.validate_skill(folder)))
 
     def test_validator_checks_repository_skills(self):
-        original = validate_skills.SKILLS
+        temporary = validate_skills.SKILLS
+        repository_skills = Path(__file__).resolve().parents[1] / "skills"
         try:
-            validate_skills.SKILLS = original
+            validate_skills.SKILLS = repository_skills
             self.assertEqual(validate_skills.main(), 0)
         finally:
-            validate_skills.SKILLS = original
+            validate_skills.SKILLS = temporary
 
 
 if __name__ == "__main__":
