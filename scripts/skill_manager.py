@@ -104,17 +104,17 @@ def digest(folder):
         mode = item.lstat().st_mode
         relative_name = item.relative_to(folder).as_posix()
         if stat.S_ISDIR(mode):
-            result.update(b"D\\0" + relative_name.encode("utf-8") + b"\\0")
+            result.update(b"D\0" + relative_name.encode("utf-8") + b"\\0")
             result.update(str(stat.S_IMODE(mode)).encode("ascii") + b"\\0")
             continue
         if not stat.S_ISREG(mode):
             raise ValueError("Unsupported non-regular skill file: " + str(item))
-        result.update(b"F\\0" + relative_name.encode("utf-8") + b"\\0")
+        result.update(b"F\0" + relative_name.encode("utf-8") + b"\\0")
         result.update(str(stat.S_IMODE(mode)).encode("ascii") + b"\\0")
         with item.open("rb") as stream:
             for chunk in iter(lambda: stream.read(65536), b""):
                 result.update(chunk)
-    result.update(b"ROOT\\0" + str(stat.S_IMODE(folder.lstat().st_mode)).encode("ascii"))
+    result.update(b"ROOT\0" + str(stat.S_IMODE(folder.lstat().st_mode)).encode("ascii"))
     if not (folder / "SKILL.md").is_file():
         raise ValueError("Skill package is missing SKILL.md: " + str(folder))
     return result.hexdigest()
