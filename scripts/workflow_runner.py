@@ -15,7 +15,11 @@ import uuid
 from orchestrator import PIPELINE, STAGES, build_plan, discover_skills, order_skills
 
 DEFAULT_STATE = Path(".owct/active-workflow.json")
+SKILLS_DIR = Path(__file__).resolve().parents[1] / "skills"
 TERMINAL = {"completed", "skipped"}
+STEP_STATUSES = {"pending", "in_progress", "blocked", "completed", "skipped"}
+APPROVAL_STATUSES = {"not-required", "waiting", "approved"}
+WORKFLOW_STATUSES = {"planned", "in_progress", "blocked", "completed"}
 
 
 def now():
@@ -32,26 +36,72 @@ def stage_for(skill):
 def validate_state(data):
     if not isinstance(data, dict) or data.get("schema_version") != 1:
         raise ValueError("unsupported or invalid workflow state file")
+    if not isinstance(data.get("workflow_id"), str) or not data["workflow_id"].strip():
+        raise ValueError("workflow state has an invalid workflow_id")
+    if not isinstance(data.get("task"), str) or not data["task"].strip():
+        raise ValueError("workflow state has an invalid task")
+    if data.get("mode") not in {"sequential", "combined"}:
+        raise ValueError("workflow state has an invalid mode")
+    if data.get("status") not in WORKFLOW_STATUSES:
+        raise ValueError("workflow state has an invalid overall status")
     if not isinstance(data.get("skills"), list) or not data["skills"]:
         raise ValueError("workflow state has no skill steps")
+    if not isinstance(data.get("events"), list):
+        raise ValueError("workflow state has invalid event history")
+
     seen = set()
-    for item in data["skills"]:
-        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+    for position, item in enumerate(data["skills"], 1):
+        if not isinstance(item, dict):
             raise ValueError("workflow state contains an invalid step")
-        if item["id"] in seen:
+        skill_id = item.get("id")
+        if not isinstance(skill_id, str) or not skill_id.strip():
+            raise ValueError("workflow state contains an invalid skill ID")
+        if skill_id in seen:
             raise ValueError("workflow state contains duplicate skill steps")
-        seen.add(item["id"])
-        if item.get("status") not in {"pending", "in_progress", "blocked", "completed", "skipped"}:
+        seen.add(skill_id)
+        if item.get("order") != position:
+            raise ValueError("workflow state contains an invalid step order")
+        if item.get("status") not in STEP_STATUSES:
             raise ValueError("workflow state contains an invalid step status")
-        if not isinstance(item.get("approval"), dict):
+        if not isinstance(item.get("stage"), str) or not item["stage"].strip():
+            raise ValueError("workflow state contains an invalid stage")
+        approval = item.get("approval")
+        if not isinstance(approval, dict):
             raise ValueError("workflow state contains invalid approval metadata")
+        if not isinstance(approval.get("required"), bool):
+            raise ValueError("workflow state contains invalid approval requirement")
+        if approval.get("status") not in APPROVAL_STATUSES:
+            raise ValueError("workflow state contains an invalid approval status")
+        for field in ("reason", "scope", "note"):
+            if not isinstance(approval.get(field), str):
+                raise ValueError("workflow state contains invalid approval " + field)
+        for field in ("summary", "handoff", "block_reason"):
+            if not isinstance(item.get(field), str):
+                raise ValueError("workflow state contains invalid step " + field)
+
+    for event in data["events"]:
+        if not isinstance(event, dict):
+            raise ValueError("workflow state contains an invalid event")
+        if not isinstance(event.get("at"), str) or not isinstance(event.get("action"), str):
+            raise ValueError("workflow state contains invalid event metadata")
+        if event.get("skill") is not None and not isinstance(event.get("skill"), str):
+            raise ValueError("workflow state contains invalid event skill")
+        if not isinstance(event.get("message", ""), str):
+            raise ValueError("workflow state contains invalid event message")
     return data
 
 
+def reject_symlink_components(path):
+    """Reject symlinks in the state-file path and any existing parent component."""
+    absolute = Path(path).expanduser().absolute()
+    for component in (absolute, *absolute.parents):
+        if component.is_symlink():
+            raise ValueError("workflow state path must not contain symlinks: " + str(component))
+    return absolute
+
+
 def read_state(path):
-    path = Path(path).expanduser()
-    if path.is_symlink():
-        raise ValueError("workflow state must not be a symlink")
+    path = reject_symlink_components(path)
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
@@ -62,15 +112,12 @@ def read_state(path):
 
 
 def write_state(path, data, overwrite=True):
-    path = Path(path).expanduser()
-    if path.is_symlink():
-        raise ValueError("workflow state must not be a symlink")
+    path = reject_symlink_components(path)
     if path.exists() and not overwrite:
         raise ValueError("workflow state already exists: {}".format(path))
     parent = path.parent
     parent.mkdir(parents=True, exist_ok=True)
-    if parent.is_symlink():
-        raise ValueError("workflow state directory must not be a symlink")
+    reject_symlink_components(path)
     temp_name = None
     try:
         fd, temp_name = tempfile.mkstemp(prefix=".owct-state-", suffix=".tmp", dir=str(parent))
@@ -108,7 +155,7 @@ def create_workflow(task, selected, mode="sequential"):
     task = task.strip()
     if not task:
         raise ValueError("task description must not be empty")
-    available = discover_skills()
+    available = discover_skills(SKILLS_DIR)
     skills = order_skills(selected, available)
     workflow_id = uuid.uuid4().hex[:12]
     steps = []
@@ -390,7 +437,7 @@ def main(argv=None):
             selected = list(available) if args.all else args.skills
             state = create_workflow(args.task, selected, args.mode)
             if args.plan_output:
-                plan = build_plan(args.task, selected, mode=args.mode)
+                plan = build_plan(args.task, selected, skills_dir=SKILLS_DIR, mode=args.mode)
                 if args.plan_output.exists() and not args.plan_force:
                     raise ValueError("plan output already exists; use --plan-force to replace it")
                 if not args.plan_output.parent.is_dir():

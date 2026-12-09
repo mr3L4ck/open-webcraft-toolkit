@@ -98,6 +98,39 @@ class WorkflowRunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "symlink"):
             runner.read_state(link)
 
+    def test_symlinked_parent_directory_rejected(self):
+        state = self.create()
+        real_dir = self.root / "real-dir"
+        real_dir.mkdir()
+        link_dir = self.root / "linked-dir"
+        try:
+            link_dir.symlink_to(real_dir, target_is_directory=True)
+        except (OSError, NotImplementedError) as exc:
+            self.skipTest("Symlink unavailable: " + str(exc))
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            runner.write_state(link_dir / "state.json", state)
+
+    def test_state_schema_rejects_out_of_order_steps(self):
+        state = self.create()
+        state["skills"][1]["order"] = 1
+        with self.assertRaisesRegex(ValueError, "step order"):
+            runner.validate_state(state)
+
+    def test_state_schema_rejects_invalid_approval_shape(self):
+        state = self.create()
+        state["skills"][0]["approval"]["required"] = "yes"
+        with self.assertRaisesRegex(ValueError, "approval requirement"):
+            runner.validate_state(state)
+
+    def test_create_uses_isolated_skill_directory(self):
+        state = runner.create_workflow(
+            "Use only the temporary skills",
+            ["project-memory", "security-auditor", "devops-deployment-engineer"],
+        )
+        self.assertEqual([item["id"] for item in state["skills"]], [
+            "project-memory", "security-auditor", "devops-deployment-engineer"
+        ])
+
     def test_approval_requires_scope_and_gate(self):
         state = self.create()
         with self.assertRaisesRegex(ValueError, "no pending approval"):
