@@ -4,9 +4,10 @@
 
 - **Documented:** the expected host skill format and discovery path are described in current product documentation.
 - **Installer-tested:** automated toolkit tests verify the path mapping, install/uninstall safety, integrity checks, and shared-directory ownership.
-- **Runtime-tested:** a specific installed host version has actually discovered and invoked a skill, with a reproducible evidence record.
+- **Preliminary runtime evidence:** a user has reported that a host invoked a skill, but required version/environment metadata or complete quality evidence is missing.
+- **Runtime-tested:** a specific installed host version has demonstrably discovered and invoked a skill, with a reproducible evidence record that satisfies the protocol below.
 
-The first two levels are covered by this repository's source and CI. Runtime tests are not yet recorded for any of the six hosts. Do not describe installer tests as proof of runtime discovery.
+The first two levels are covered by this repository's source and CI. Preliminary evidence is useful for finding issues, but must not be described as a complete runtime pass. Do not describe installer tests as proof of runtime discovery.
 
 ## Documented native locations
 
@@ -51,14 +52,16 @@ Never record API keys, private customer data, personal data, or unredacted repos
 
 ## Current runtime status
 
-| Host | Discovery evidence | Invocation evidence | Current status |
+| Host | Installer result | Preliminary runtime evidence | Formal runtime status |
 |---|---|---|---|
-| OpenAI Codex | Not recorded | Not recorded | Installer-tested only |
-| Anthropic Claude Code | Not recorded | Not recorded | Installer-tested only |
-| OpenCode | Not recorded | Not recorded | Installer-tested only |
-| Cursor | Not recorded | Not recorded | Installer-tested only |
-| VS Code GitHub Copilot harness | Not recorded | Not recorded | Installer-tested only |
-| Google Antigravity CLI | Not recorded | Not recorded | Installer-tested only |
+| OpenAI Codex | Installer-tested | None recorded | Pending |
+| Anthropic Claude Code | Installer-tested | User reported `project-memory` created five memory files and `security-auditor` returned a read-only audit in a disposable Windows workspace. Manual Skill Manager install/verify commands ran with Python 3.15.2. | **Partial; not a formal pass.** Exact Claude Code version, model, and Windows version were not recorded. The security-auditor response also included an unsupported third-party-skill risk interpretation and omitted some required finding fields (severity, affected asset, remediation, owner, and retest status). |
+| OpenCode | Installer-tested | User installed and verified `project-memory`; agent invocation was not attempted because available credits were exhausted. | Installer-tested only; runtime pending |
+| Cursor | Installer-tested | None recorded | Pending |
+| VS Code GitHub Copilot harness | Installer-tested | None recorded | Pending |
+| Google Antigravity CLI | Installer-tested | None recorded | Pending |
+
+The Claude Code observations are preliminary tester-reported evidence, not a reproducible versioned certification record. The Demo Shop test workspace contained documentation and toolkit test files but no application source, dependency manifests, authentication implementation, database schema, or deployment configuration. Its security audit therefore says nothing about the security of a real Demo Shop application.
 
 ## Official host documentation
 
