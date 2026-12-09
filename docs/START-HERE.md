@@ -23,7 +23,7 @@ Copy [orchestrator/START-PROMPT.md](../orchestrator/START-PROMPT.md) into your a
 
 ## Automatic installation
 
-If you are comfortable with a terminal and have Python 3.11+, use [Skill Manager](skill-manager.md). Start with \`--dry-run\`.
+If you are comfortable with a terminal and have Python 3.11+, use [Skill Manager](skill-manager.md). Start with `--dry-run`.
 
 ## Which skill should I choose?
 
