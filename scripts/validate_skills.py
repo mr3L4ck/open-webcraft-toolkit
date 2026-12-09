@@ -112,6 +112,9 @@ def main():
     seen_names = set()
     checked = 0
     for folder in skill_dirs:
+        # The catalog belongs beside the skill folders but is not a skill package.
+        if folder.name == "README.md" and folder.is_file() and not folder.is_symlink():
+            continue
         if not folder.is_dir() and not folder.is_symlink():
             errors.append("{}: unexpected non-directory entry".format(folder))
             continue
