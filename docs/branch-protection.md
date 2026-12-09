@@ -1,16 +1,21 @@
 # Protecting the default branch
 
-Branch protection is a repository-owner setting and must be enabled in GitHub.
+Use a repository ruleset to protect \`main\` while keeping the repository public and welcoming contributions.
 
-1. Open **Settings → Rules → Rulesets** (or **Branches → Add branch protection rule**).
-2. Target branch name: \`main\`.
-3. Require a pull request before merging. For a solo-maintained project, one approval may be impractical; retain the PR requirement and use your own review checklist.
-4. Require status checks to pass before merging. Select the check name **Validate toolkit / Python 3.13 · ubuntu-latest** only after it has appeared in a completed run on the current workflow. Prefer requiring the full matrix only if acceptable for contributor wait time.
-5. Require branches to be up to date before merging when using required checks.
-6. Block force pushes and branch deletion.
-7. Restrict direct pushes to trusted maintainers if your plan/settings support it.
-8. Save the ruleset and verify GitHub displays it as active.
+1. Open **Settings → Rules → Rulesets**.
+2. Click **New ruleset → New branch ruleset**.
+3. Name it \`Protect main\`.
+4. Set **Enforcement status** to **Active** (not Evaluate or Disabled).
+5. Under **Target branches**, click **Add target** and choose **Include default branch**. Confirm the target shown is \`main\`.
+6. Under **Rules**, enable:
+   - **Require a pull request before merging**.
+   - **Block force pushes**.
+   - **Restrict deletions**.
+   - **Require status checks to pass**. After the updated workflow has completed once, add the required check named **Validate toolkit / Required CI gate**. This single gate fails unless every Ubuntu, Windows, and macOS job on Python 3.11–3.14 passes.
+7. For the approval count, choose **0** if you are the sole maintainer and will review your own PRs; choose **1** only when another maintainer can approve them. Keep the pull-request requirement enabled either way.
+8. Leave **Restrict updates** off unless you deliberately want to restrict who can push branches. Do not add public contributors to a bypass list.
+9. Save the ruleset and confirm it appears in the Rulesets list with **Active** status and target \`main\`.
 
-The GitHub connector used by this maintenance session cannot read or change branch-protection settings (API returns 403). The repository was previously observed with protection disabled. Do not claim this setting is active until the owner verifies it in GitHub Settings.
+This ruleset protects only the default branch. Contributors can still fork the repository, open issues, and submit pull requests.
 
-For a public open-source project, keep issue and pull-request contribution access open while protecting only the default branch. Contributors should use feature branches and PRs.
+The connected GitHub app currently cannot read or write repository administration settings (the API returns 403 for branch-protection endpoints). You can create this ruleset as the repository owner. No access token or secret should be shared in chat.
