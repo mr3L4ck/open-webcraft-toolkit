@@ -316,6 +316,21 @@ class SkillManagerTests(unittest.TestCase):
         entry = skill_manager.load_manifest(self.root)["managed"][0]
         self.assertEqual(entry["hosts"], [])
 
+    def test_orphaned_modified_package_is_not_removed_by_unrelated_host(self):
+        skill_manager.install(install_args(self.root))
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        (destination / "SKILL.md").write_text("user customization", encoding="utf-8")
+        skill_manager.uninstall(uninstall_args(self.root))
+        self.assertEqual(skill_manager.load_manifest(self.root)["managed"][0]["hosts"], [])
+        # Restore exact canonical bytes, then target an unrelated host.
+        (destination / "SKILL.md").write_bytes((self.source / "SKILL.md").read_bytes())
+        self.assertEqual(
+            skill_manager.uninstall(uninstall_args(self.root, hosts=["claude-code"])),
+            0,
+        )
+        self.assertTrue(destination.is_dir())
+        self.assertEqual(len(skill_manager.load_manifest(self.root)["managed"]), 1)
+
     def test_uninstall_dry_run_preserves_files_and_manifest(self):
         skill_manager.install(install_args(self.root))
         destination = self.root / ".agents" / "skills" / "example-skill"
