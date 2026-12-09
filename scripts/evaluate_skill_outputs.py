@@ -82,12 +82,19 @@ def build_report(evaluation, created_at=None):
     results = evaluation["results"]
     passed = sum(item["mechanical_status"] == "pass" for item in results)
     reviewed = sum(item["human_review"] != "not-reviewed" for item in results)
+    human_pass = sum(item["human_review"] == "pass" for item in results)
+    human_needs_review = sum(item["human_review"] == "needs-review" for item in results)
+    human_fail = sum(item["human_review"] == "fail" for item in results)
+    phrase_rate = (100.0 * passed / len(results)) if results else 0.0
+    review_rate = (100.0 * reviewed / len(results)) if results else 0.0
     lines = [
         "# Skill Output Evaluation Report", "",
         "- Generated: {}".format(created_at or datetime.now(timezone.utc).isoformat(timespec="seconds")),
         "- Evaluated: {} / {} scenarios".format(evaluation["evaluated_count"], evaluation["case_count"]),
-        "- Literal phrase screen: {} pass, {} flagged for review".format(passed, len(results) - passed),
-        "- Human-reviewed records: {} / {}".format(reviewed, len(results)), "",
+        "- Literal phrase screen: {} pass, {} flagged for review ({:.1f}% phrase-match rate)".format(passed, len(results) - passed, phrase_rate),
+        "- Human review: {} pass, {} needs review, {} fail, {} not reviewed ({:.1f}% reviewed)".format(
+            human_pass, human_needs_review, human_fail, len(results) - reviewed, review_rate
+        ), "",
         "> **Important:** This report performs case-insensitive literal phrase matching only. It does not understand meaning, validate facts, run an AI model, or certify a skill. A phrase match can be misleading; a missing phrase may be expressed in different words. Read the actual output and complete a human review.", "",
         "## Scenario results", "",
         "| Case | Skill | Agent | Model | OS | Phrase screen | Human review |",

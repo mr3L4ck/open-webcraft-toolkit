@@ -61,6 +61,16 @@ class OutputEvaluatorTests(unittest.TestCase):
         self.assertIn("literal phrase matching only", report)
         self.assertIn("human review", report.lower())
         self.assertIn("| OS |", report)
+        self.assertIn("Human review: 0 pass, 0 needs review, 0 fail, 1 not reviewed", report)
+        self.assertIn("0.0% reviewed", report)
+
+    def test_report_counts_human_review_outcomes(self):
+        result = evaluator.evaluate_records(self.cases, [
+            {"case_id": "demo-positive", "output": "Verified evidence and test results.", "human_review": "pass"}
+        ])
+        report = evaluator.build_report(result, created_at="2026-12-09T00:00:00Z")
+        self.assertIn("1 pass, 0 needs review, 0 fail, 0 not reviewed", report)
+        self.assertIn("100.0% reviewed", report)
 
 
 if __name__ == "__main__":
