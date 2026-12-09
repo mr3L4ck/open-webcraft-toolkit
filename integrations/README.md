@@ -1,26 +1,51 @@
 # Agent integrations
 
-The `skills/` directory is the canonical source of skill content. The Skill Manager can install packages into the discovery folders documented in [Skill Manager](../docs/skill-manager.md).
+The canonical source for each capability is `skills/<skill-id>/SKILL.md`. The Skill Manager copies these packages into agent discovery directories without maintaining divergent copies of skill instructions.
 
-## Supported targets
+## Primary installation targets
 
-| Target | Project path | User path |
+| Agent target / harness | Project path | User path | Notes |
+|---|---|---|---|
+| OpenAI Codex | `.agents/skills` | `~/.agents/skills` | Project and user skill locations. |
+| Anthropic Claude Code | `.claude/skills` | `~/.claude/skills` | Native Claude Code skill locations. |
+| OpenCode | `.opencode/skills` | `~/.config/opencode/skills` | Native locations, plus compatibility directories. |
+| Cursor | `.cursor/skills` | `~/.cursor/skills` | Dedicated Cursor skill directories. |
+| VS Code (GitHub Copilot harness) | `.github/skills` | `~/.copilot/skills` | This row specifically means the Copilot harness, not every VS Code agent harness. |
+| Google Antigravity CLI | `.agents/skills` | `~/.gemini/config/skills` | Shares the project-level directory with Codex. |
+
+## Shared discovery directories
+
+Some hosts also read compatibility paths:
+
+| Directory | Project consumers tracked | User consumers tracked |
 |---|---|---|
-| Codex | `.agents/skills` | `~/.agents/skills` |
-| Claude Code | `.claude/skills` | `~/.claude/skills` |
-| OpenCode | `.opencode/skills` | `~/.config/opencode/skills` |
-| Cursor | `.cursor/skills` | `~/.cursor/skills` |
-| VS Code (GitHub Copilot) | `.github/skills` | `~/.copilot/skills` |
-| Antigravity CLI | `.agents/skills` | `~/.gemini/config/skills` |
+| `.agents/skills` | Codex, OpenCode, Cursor, Antigravity CLI | Codex, OpenCode, Cursor |
+| `.claude/skills` | Claude Code, OpenCode | Claude Code, OpenCode |
+| `.github/skills` | VS Code Copilot harness | VS Code Copilot harness |
 
-These are documented target conventions, not a claim that all six hosts have been runtime-tested. Check each host's current documentation because paths and discovery behavior may change. Codex and Antigravity CLI share the project-level `.agents/skills` directory.
+The Skill Manager records every known consumer for the directory selected by an install command. Uninstall retains a shared package until all of its recorded consumers are selected together. This avoids removing a skill from a directory that another supported host still discovers.
 
 ## Compatibility states
 
-- **Documented:** public host documentation describes the format/path.
-- **Installer-tested:** automated tests cover the toolkit's installation logic and host mapping.
+We distinguish three states and do not conflate them:
+
+- **Documented:** a current public host document describes the relevant skill format or discovery path.
+- **Installer-tested:** automated tests exercise this toolkit's path mapping, installation, integrity checks, shared ownership, and removal behavior.
 - **Runtime-tested:** a named host version has actually discovered and invoked a toolkit skill in a recorded test.
 
-Do not claim runtime compatibility until the third condition is met.
+This repository currently claims documented and installer-level compatibility only. Runtime compatibility must name the agent version, operating system, test scenario, date, and observed result.
 
-A shared `SKILL.md` format does not imply identical discovery, invocation, frontmatter, or tool behavior. Skills cannot grant browser, terminal, filesystem, image, network, or deployment permissions; those remain controlled by the host and user. GitHub CLI is not an AI agent host and is intentionally excluded.
+## Official references
+
+- [OpenAI Codex skills](https://developers.openai.com/codex/skills)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [OpenCode skills](https://opencode.ai/docs/skills/)
+- [Cursor Agent Skills](https://cursor.com/docs/context/skills)
+- [VS Code Agent Skills](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
+- [Google Antigravity documentation](https://antigravity.google/docs)
+
+Paths, discovery behavior, and harness support can change. Recheck the relevant official documentation before changing a mapping and add or update a regression test.
+
+## Permission boundaries
+
+A shared `SKILL.md` format does not imply identical frontmatter support, invocation, or tool permissions. Skills cannot grant browser, terminal, filesystem, image, network, or deployment access. Those capabilities remain controlled by the host application, user configuration, and active session. GitHub CLI is not an AI agent host and is intentionally excluded.
