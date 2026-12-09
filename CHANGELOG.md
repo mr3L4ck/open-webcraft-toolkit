@@ -10,6 +10,7 @@
 - Added positive and boundary evaluation scenarios for all 18 skills (36 scenarios) and a static fixture validator.
 - Added an executable provider-neutral plan generator for one, selected, or all skills, with sequential hand-offs or combined workflows.
 - Added a no-terminal start prompt for non-technical users.
+- Added a local workflow runner with persistent progress, scoped approval gates, blockers, recovery/resume, skip reasons, and Markdown hand-off reports. It records operator-entered state and does not execute or verify AI-agent work.
 - Added a recorded-output evaluator with literal phrase screening and human-review metadata; it does not claim semantic grading.
 - Added regression tests for orchestration and recorded-output evaluation; total suite count is verified by CI.
 - CI covers Ubuntu, Windows, and macOS on Python 3.11-3.14, with orchestration/evaluation CLI smoke checks.

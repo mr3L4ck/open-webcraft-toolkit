@@ -70,9 +70,13 @@ Choose one skill, a selected group, or all 18 with a local plan:
 python scripts/orchestrator.py list
 python scripts/orchestrator.py plan --task "Review my SaaS login flow" --skills security-auditor
 python scripts/orchestrator.py plan --task "Prepare my website for launch" --all --mode combined --output owct-plan.md
+
+# Track approvals, blockers, progress, and hand-offs
+python scripts/workflow_runner.py init --task "Prepare my website for launch" --all
+python scripts/workflow_runner.py status
 ```
 
-Sequential mode creates separate hand-offs; combined mode coordinates selected skills in one plan. The selected AI agent performs the work. Non-technical users can copy the [start prompt](orchestrator/START-PROMPT.md) without using a terminal. See [Orchestrator docs](docs/orchestrator.md).
+Sequential mode creates separate hand-offs; combined mode coordinates selected skills in one plan. The selected AI agent performs the work. Non-technical users can copy the [start prompt](orchestrator/START-PROMPT.md) without using a terminal. See [Orchestrator docs](docs/orchestrator.md) and [Workflow Runner](docs/workflow-runner.md).
 
 ## Quality and evaluation
 
@@ -101,6 +105,7 @@ The validator checks package structure and the authoring contract. All 18 skills
 ```text
 skills/                  18 canonical Agent Skill packages
 orchestrator/            Workflow contract and beginner start prompt
+workflow state:           Local .owct/active-workflow.json (gitignored)
 scripts/                 Skill Manager, Orchestrator, output evaluator, validators
 tests/                   Standard-library regression tests
 evals/                   36 behavior scenarios and output-record template
@@ -115,10 +120,11 @@ docs/                     Beginner guide, architecture, installation, safety, au
 - Skill Manager: list, preview, install, verify, and safely uninstall packages.
 - Validators: check supported frontmatter, structure, authoring contract, and evaluation fixture coverage.
 - Orchestrator: create sequential or combined plans for one, selected, or all skills.
+- Workflow Runner: persist progress, approval scopes, blockers, resume state, and hand-off reports locally; it records operator input and does not verify agent execution.
 - Output evaluator: screen recorded agent outputs and record human-review status; it does not execute models or semantically grade responses.
 - Evaluation fixtures: positive and safety-boundary scenarios for every skill; model execution remains host-dependent.
 - GitHub Actions: validate skills, fixtures, all tests, and CLI smoke checks on Ubuntu, Windows, and macOS across Python 3.11–3.14.
-- The Orchestrator generates plans and hand-offs; it does not launch agents, call model APIs, or run background jobs.
+- The Orchestrator/Workflow Runner do not launch agents, call model APIs, or run background jobs; the chosen host agent performs the work.
 - Skills are instructions, not guaranteed capabilities. Browsing, editing, terminal, image, network, and deployment access depend on the host and its permissions.
 - The toolkit itself is free; an AI agent, model, hosting provider, domain, or external service you independently choose may have its own price or limits.
 - Security reviews do not prove an application bug-free or certify regulatory compliance.

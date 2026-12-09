@@ -45,6 +45,11 @@ jobs:
           python scripts/orchestrator.py list
           python scripts/orchestrator.py plan --task "Validate a selected skill" --skills project-memory
           python scripts/orchestrator.py plan --task "Validate all skills" --all --mode combined
+          python scripts/workflow_runner.py init --task "CI workflow smoke test" --skills project-memory security-auditor --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py status --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py start --skill project-memory --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py complete --skill project-memory --summary "CI smoke test" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py report --state .owct/ci-smoke.json
       - name: Check evaluation CLI
         run: python scripts/evaluate_skill_outputs.py --help
       - name: Verify Python syntax
