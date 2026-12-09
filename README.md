@@ -2,7 +2,7 @@
 
 **A modular, open-source AI skills + automation toolkit for improving, auditing, and documenting websites and web applications.**
 
-> Status: early scaffold (`0.1.0`). Skills provide guidance and workflows; automation scripts perform limited, local checks. No tool can guarantee that a website is bug-free, secure, or impossible to copy.
+> Status: early scaffold (`0.2.0`). Skills provide guidance and workflows; automation scripts perform limited, local checks. No tool can guarantee that a website is bug-free, secure, or impossible to copy.
 
 ## Core capabilities (18 skills)
 
