@@ -1,24 +1,41 @@
 # Installation
 
-## Option 1: use a skill directly
+## Requirements
 
-Copy the required `skills/<skill-name>/` folder into the skill discovery directory supported by your AI coding agent. The exact directory and activation behavior differ by agent and version; consult that agent's current documentation.
+Python 3.9 or newer is recommended. The toolkit scripts use only the Python standard library.
 
-## Option 2: use the repository as project guidance
+## Option 1: install skills into an agent
 
-Open the repository in your coding agent and ask it to read `AGENTS.md`, then the skill you want to use.
+Use the Skill Manager to preview and install skills into supported project-level or user-level discovery directories.
 
-## Option 3: use the automation scripts
+```bash
+python scripts/skill_manager.py list
+python scripts/skill_manager.py hosts
+python scripts/skill_manager.py install --host codex claude-code --skills all --dry-run
+python scripts/skill_manager.py install --host codex claude-code --skills all
+python scripts/skill_manager.py verify
+```
 
-Python 3.9+ is recommended. The scripts use only the Python standard library.
+Read [Skill Manager documentation](skill-manager.md) before overwriting or uninstalling packages. Shared directories may be visible to more than one agent; the manager tracks known consumers and preserves shared packages until all consumers are selected for removal.
+
+## Option 2: use a skill directly
+
+Copy the required `skills/<skill-name>/` folder into the discovery directory supported by your agent. Paths and activation behavior vary by agent and version. Consult the current host documentation and [integration notes](../integrations/README.md).
+
+## Option 3: use the repository as project guidance
+
+Open the repository in your coding agent and ask it to read `AGENTS.md`, then the specific skill you want to use.
+
+## Local validation and project preflight
 
 ```bash
 python scripts/validate_skills.py
+python -m unittest discover -s tests -v
 python scripts/project_preflight.py /path/to/project
 ```
 
-The preflight is read-only. It reports basic repository indicators and does not run package managers, install dependencies, contact a server, or modify files.
+The project preflight is read-only. It reports basic repository indicators and does not run package managers, install dependencies, contact a server, or modify files.
 
-## Agent compatibility
+## Compatibility
 
-The canonical skill format is intended to be portable, but support for discovery, invocation, frontmatter fields, and tool access varies. See `integrations/README.md`. Do not assume that installing a skill grants browser, terminal, image-generation, or security-scanner access.
+The canonical skill format is intended to be portable, but support for discovery, invocation, frontmatter, and tool access varies. The project distinguishes documented host paths, installer-tested behavior, and runtime-tested behavior. Do not assume that installing a skill grants browser, terminal, image-generation, security-scanner, network, or deployment access.
