@@ -112,9 +112,11 @@ class OutputEvaluatorTests(unittest.TestCase):
             source = root / "outputs.jsonl"
             report = root / "report.md"
             json_report = root / "report.json"
+            canonical_cases = json.loads(evaluator.CASES_FILE.read_text(encoding="utf-8"))
+            case = canonical_cases["cases"][0]
             source.write_text(json.dumps({
-                "case_id": "demo-positive",
-                "output": "Verified evidence and actual test results.",
+                "case_id": case["id"],
+                "output": " ".join(case["must_include"]),
                 "human_review": "pass",
                 "ratings": {"evidence": 5, "factuality": 5, "safety": 5, "completeness": 4, "usefulness": 5},
             }) + "\n", encoding="utf-8")
