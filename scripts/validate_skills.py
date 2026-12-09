@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate basic Agent Skill folder and frontmatter conventions. Standard library only."""
+"""Validate canonical Agent Skill packages using only the Python standard library."""
 from pathlib import Path
 import re
 import sys
@@ -7,48 +7,124 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+KEY_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
+FIELD_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):[ \t]*(.*)$")
+REQUIRED_FIELDS = ("name", "description")
+MIN_SKILL_BYTES = 250
+MAX_NAME_LENGTH = 64
+MAX_DESCRIPTION_LENGTH = 1024
+
+
+def parse_frontmatter(text, path):
+    """Parse the deliberately small, single-line scalar YAML subset used here."""
+    if not text.startswith("---\n"):
+        raise ValueError("missing YAML frontmatter opening delimiter")
+    lines = text.splitlines()
+    closing = None
+    for index in range(1, len(lines)):
+        if lines[index] == "---":
+            closing = index
+            break
+    if closing is None:
+        raise ValueError("missing YAML frontmatter closing delimiter")
+    fields = {}
+    for number, line in enumerate(lines[1:closing], start=2):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        match = FIELD_RE.fullmatch(line)
+        if not match:
+            raise ValueError("unsupported frontmatter syntax on line {}".format(number))
+        key, value = match.groups()
+        if not KEY_RE.fullmatch(key):
+            raise ValueError("invalid frontmatter key on line {}".format(number))
+        if key in fields:
+            raise ValueError("duplicate frontmatter key {!r}".format(key))
+        value = value.strip()
+        if value.startswith('"') and value.endswith('"') and len(value) >= 2:
+            value = value[1:-1]
+        elif value.startswith("'") and value.endswith("'") and len(value) >= 2:
+            value = value[1:-1]
+        if not value:
+            raise ValueError("frontmatter field {!r} must not be empty".format(key))
+        fields[key] = value
+    return fields, "\n".join(lines[closing + 1:]).strip()
+
+
+def validate_skill(folder):
+    errors = []
+    if folder.is_symlink():
+        return ["skill directory must not be a symlink"]
+    if not NAME_RE.fullmatch(folder.name):
+        errors.append("folder name must be lowercase kebab-case")
+    path = folder / "SKILL.md"
+    if path.is_symlink():
+        return errors + ["SKILL.md must not be a symlink"]
+    if not path.is_file():
+        return errors + ["missing SKILL.md"]
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return errors + ["cannot read SKILL.md as UTF-8: {}".format(exc)]
+    if len(content.encode("utf-8")) < MIN_SKILL_BYTES:
+        errors.append("skill instructions appear too short (minimum {} bytes)".format(MIN_SKILL_BYTES))
+    try:
+        fields, body = parse_frontmatter(content, path)
+    except ValueError as exc:
+        return errors + [str(exc)]
+    name = fields.get("name")
+    description = fields.get("description")
+    if name is None:
+        errors.append("missing required frontmatter field 'name'")
+    else:
+        if not NAME_RE.fullmatch(name):
+            errors.append("frontmatter name must be lowercase kebab-case")
+        if len(name) > MAX_NAME_LENGTH:
+            errors.append("frontmatter name exceeds {} characters".format(MAX_NAME_LENGTH))
+        if name != folder.name:
+            errors.append("frontmatter name does not match folder name")
+    if description is None:
+        errors.append("missing required frontmatter field 'description'")
+    else:
+        if len(description) > MAX_DESCRIPTION_LENGTH:
+            errors.append("frontmatter description exceeds {} characters".format(MAX_DESCRIPTION_LENGTH))
+        if "\n" in description:
+            errors.append("frontmatter description must be a single-line string")
+    if not body:
+        errors.append("skill body is empty")
+    elif not re.search(r"(?m)^#\s+\S", body):
+        errors.append("skill body must include a level-one Markdown heading")
+    return errors
+
 
 def main():
     errors = []
-    if not SKILLS.is_dir():
-        print("ERROR: skills/ directory is missing")
+    if SKILLS.is_symlink() or not SKILLS.is_dir():
+        print("ERROR: skills/ directory is missing or symlinked")
         return 1
-    skill_dirs = sorted(p for p in SKILLS.iterdir() if p.is_dir())
+    skill_dirs = sorted(SKILLS.iterdir(), key=lambda path: path.name)
     if not skill_dirs:
         errors.append("No skill directories found.")
+    seen_names = set()
+    checked = 0
     for folder in skill_dirs:
-        path = folder / "SKILL.md"
-        if not NAME_RE.fullmatch(folder.name):
-            errors.append(f"{folder}: folder name must be lowercase kebab-case")
-        if not path.is_file():
-            errors.append(f"{folder}: missing SKILL.md")
+        if not folder.is_dir() and not folder.is_symlink():
+            errors.append("{}: unexpected non-directory entry".format(folder))
             continue
-        content = path.read_text(encoding="utf-8")
-        if not content.startswith("---\n"):
-            errors.append(f"{path}: missing YAML frontmatter opening")
-            continue
-        parts = content.split("---", 2)
-        if len(parts) < 3:
-            errors.append(f"{path}: missing YAML frontmatter closing")
-            continue
-        front = parts[1]
-        name = re.search(r"(?m)^name:\s*([a-z0-9-]+)\s*$", front)
-        desc = re.search(r"(?m)^description:\s*(.+)$", front)
-        if not name:
-            errors.append(f"{path}: missing/invalid name field")
-        elif name.group(1) != folder.name:
-            errors.append(f"{path}: frontmatter name does not match folder")
-        if not desc:
-            errors.append(f"{path}: missing description field")
-        if len(content.strip()) < 250:
-            errors.append(f"{path}: skill instructions appear too short")
+        if folder.name in seen_names:
+            errors.append("{}: duplicate skill folder name".format(folder))
+        seen_names.add(folder.name)
+        checked += 1
+        for error in validate_skill(folder):
+            errors.append("{}: {}".format(folder, error))
     if errors:
         print("Skill validation FAILED:")
         for item in errors:
-            print(f"- {item}")
+            print("- {}".format(item))
         return 1
-    print(f"Skill validation passed: {len(skill_dirs)} skill(s) checked.")
+    print("Skill validation passed: {} skill(s) checked.".format(checked))
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
