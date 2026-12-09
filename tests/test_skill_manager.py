@@ -507,7 +507,7 @@ class SkillManagerTests(unittest.TestCase):
         with mock.patch.object(Path, "home", return_value=self.root):
             self.assertEqual(
                 skill_manager.base_for("user", self.root / "ignored-project"),
-                self.root,
+                self.root.resolve(),
             )
             self.assertEqual(
                 skill_manager.target_root(self.root, "codex", "user"),
