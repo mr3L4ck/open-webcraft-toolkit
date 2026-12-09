@@ -120,6 +120,10 @@ def build_report(evaluation, created_at=None):
             lines.append("  - Missing literal phrases: " + ", ".join(item["missing_must_include"]))
         if item["flagged_must_not"]:
             lines.append("  - Flagged literal phrases: " + ", ".join(item["flagged_must_not"]))
+        if item["ratings"]:
+            lines.append("  - Human ratings (1-5): " + ", ".join(
+                "{}={}".format(key, value) for key, value in sorted(item["ratings"].items())
+            ))
         if item["human_review_notes"]:
             lines.append("  - Human notes: " + str(item["human_review_notes"]).replace("\n", " "))
     if evaluation["missing_cases"]:
