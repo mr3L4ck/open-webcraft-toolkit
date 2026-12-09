@@ -8,7 +8,7 @@
 - Added shared-discovery consumer tracking and symlink/path-traversal protection.
 - Expanded Skill validation with portable frontmatter fields and authoring-contract checks.
 - Added positive and boundary evaluation scenarios for all 18 skills and a static fixture validator.
-- Added 46 Skill Manager tests, 20 Skill validator tests, and 8 evaluation-fixture tests.
+- Added 46 Skill Manager tests, 21 Skill validator tests, and 8 evaluation-fixture tests.
 - CI covers Linux and Windows on Python 3.11-3.14 and macOS on Python 3.13.
 - Runtime invocation has not yet been verified against all six live agent applications.
 

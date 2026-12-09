@@ -8,6 +8,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import validate_skills
 
 
+VALID_BODY = (
+    "# Example Skill\n\n"
+    "## Mission\n\nA focused skill with a clear purpose.\n\n"
+    "## When to Use\n\nUse for the stated task.\n\n"
+    "## Required Workflow\n\n1. Inspect the project.\n2. Verify evidence.\n\n"
+    "## Safety and Quality Rules\n\nProtect data and request approval.\n\n"
+    "## Deliverables\n\nProvide evidence and limitations.\n\n"
+    "## Inputs and Assumptions\n\nRecord the required context.\n\n"
+    "## Output Contract\n\nReturn a structured report.\n\n"
+    "## Acceptance Criteria\n\nVerify all required outcomes.\n\n"
+    "## Worked Example\n\nShow a grounded example.\n"
+)
+
+
 class SkillValidatorTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -26,15 +40,7 @@ class SkillValidatorTests(unittest.TestCase):
                 + "description: A clear, useful description of this skill.\n"
             )
         if body is None:
-            body = (
-                "# Example Skill\n\n"
-                "## Mission\n\n"
-                "A focused skill with a clear purpose.\n\n"
-                "## Workflow\n\n"
-                "1. Inspect the project.\n2. Make a safe change.\n3. Verify the result.\n\n"
-                "## Deliverables\n\n"
-                "Provide evidence and limitations.\n"
-            )
+            body = VALID_BODY
         (folder / "SKILL.md").write_text(
             "---\n" + frontmatter + "---\n\n" + body,
             encoding="utf-8",
@@ -82,10 +88,9 @@ class SkillValidatorTests(unittest.TestCase):
 
     def test_missing_description_is_rejected(self):
         folder = self.write_skill(frontmatter="name: example-skill\n")
-        self.assertIn(
-            "missing required frontmatter field 'description'",
-            validate_skills.validate_skill(folder),
-        )
+        errors = validate_skills.validate_skill(folder)
+        self.assertTrue(any("description" in item and "required" in item
+                            for item in errors))
 
     def test_description_length_limit_is_enforced(self):
         folder = self.write_skill(frontmatter=(
@@ -101,6 +106,14 @@ class SkillValidatorTests(unittest.TestCase):
             "description: A clear, useful description of this skill.\n"
         ))
         self.assertTrue(any("lowercase kebab-case" in x
+                            for x in validate_skills.validate_skill(folder)))
+
+    def test_consecutive_hyphens_are_rejected(self):
+        folder = self.write_skill(frontmatter=(
+            "name: example--skill\n"
+            "description: A clear, useful description of this skill.\n"
+        ))
+        self.assertTrue(any("consecutive hyphens" in x
                             for x in validate_skills.validate_skill(folder)))
 
     def test_missing_closing_delimiter_is_rejected(self):
@@ -119,11 +132,12 @@ class SkillValidatorTests(unittest.TestCase):
 
     def test_short_skill_is_rejected(self):
         folder = self.write_skill(body="# Tiny\n")
-        self.assertTrue(any("too short" in x for x in validate_skills.validate_skill(folder)))
+        self.assertTrue(any("too short" in x
+                            for x in validate_skills.validate_skill(folder)))
 
     def test_main_ignores_skill_catalog_readme(self):
         self.write_skill()
-        (self.root / "README.md").write_text("# Catalog\\n", encoding="utf-8")
+        (self.root / "README.md").write_text("# Catalog\n", encoding="utf-8")
         self.assertEqual(validate_skills.main(), 0)
 
     def test_main_rejects_unexpected_root_files(self):
@@ -139,6 +153,63 @@ class SkillValidatorTests(unittest.TestCase):
             self.assertEqual(validate_skills.main(), 0)
         finally:
             validate_skills.SKILLS = temporary
+
+    def test_standard_optional_frontmatter_fields_are_supported(self):
+        folder = self.write_skill(frontmatter=(
+            "name: example-skill\n"
+            "description: A clear, useful description of this skill.\n"
+            "license: MIT\n"
+            "compatibility: Python 3.11 or newer.\n"
+            "allowed-tools: Bash(git status:*)\n"
+            "metadata:\n"
+            "  author: example-org\n"
+            "  version: '1.0'\n"
+        ))
+        self.assertEqual(validate_skills.validate_skill(folder), [])
+
+    def test_compatibility_length_limit_is_enforced(self):
+        folder = self.write_skill(frontmatter=(
+            "name: example-skill\n"
+            "description: A clear, useful description of this skill.\n"
+            "compatibility: " + ("x" * 501) + "\n"
+        ))
+        self.assertTrue(any("compatibility exceeds" in x
+                            for x in validate_skills.validate_skill(folder)))
+
+    def test_unknown_frontmatter_field_is_rejected(self):
+        folder = self.write_skill(frontmatter=(
+            "name: example-skill\n"
+            "description: A clear, useful description of this skill.\n"
+            "custom-field: not part of the portable specification\n"
+        ))
+        self.assertTrue(any("unsupported frontmatter field" in x
+                            for x in validate_skills.validate_skill(folder)))
+
+    def test_malformed_quoted_scalar_is_rejected(self):
+        folder = self.write_skill(frontmatter=(
+            'name: "example-skill\n'
+            "description: A clear, useful description of this skill.\n"
+        ))
+        self.assertTrue(any("malformed double-quoted scalar" in x
+                            for x in validate_skills.validate_skill(folder)))
+
+    def test_metadata_values_must_be_strings(self):
+        folder = self.write_skill(frontmatter=(
+            "name: example-skill\n"
+            "description: A clear, useful description of this skill.\n"
+            "metadata:\n"
+            "  version: 1.0\n"
+        ))
+        self.assertTrue(any("must be strings" in x
+                            for x in validate_skills.validate_skill(folder)))
+
+    def test_required_quality_contract_sections_are_enforced(self):
+        folder = self.write_skill(body=(
+            "# Example Skill\n\n## Mission\n\nDo a task.\n\n"
+            "## When to Use\n\nFor a task.\n"
+        ))
+        errors = validate_skills.validate_skill(folder)
+        self.assertTrue(any("missing required toolkit section" in x for x in errors))
 
 
 if __name__ == "__main__":
