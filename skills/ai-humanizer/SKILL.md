@@ -37,3 +37,26 @@ Use this skill when the user explicitly requests this task or when the orchestra
 ## Deliverables
 
 Provide a concise summary, evidence, proposed or completed changes, verification performed, and remaining risks.
+
+## Inputs and assumptions
+
+- Identify the target journey, intended audience, primary device sizes, brand constraints, and whether the task is an audit, redesign proposal, or approved implementation.
+- Use screenshots, routes, source files, or reproducible steps as evidence. If only partial evidence exists, label the review as partial.
+- Preserve the product's actual purpose and existing working behavior unless a change is explicitly requested.
+
+## Output contract
+
+For each issue, report: screen or component, observed behavior, evidence, user impact, priority, recommendation, and verification method. Separate visual polish from usability, accessibility, and functional defects. For implementation work, list changed files and note preserved behavior.
+
+## Acceptance criteria
+
+- Recommendations address identifiable user problems rather than personal taste.
+- Desktop, mobile, keyboard, responsive states, and loading/empty/error states are considered when relevant.
+- No feature is removed, hidden, or materially changed without explaining the trade-off.
+- Visual improvements do not reduce contrast, focus visibility, readability, or interaction clarity.
+
+## Worked example
+
+**Input:** A dashboard screenshot and a request to make it feel less generic.
+
+**Expected result:** A prioritized audit of hierarchy, spacing, typography, component consistency, and meaningful brand cues; then a small set of specific design changes with affected components and a before/after verification checklist.
