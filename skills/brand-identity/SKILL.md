@@ -1,61 +1,64 @@
 ---
 name: brand-identity
-description: Create a distinctive, coherent brand identity direction and implementation brief for a website, web application, or digital product.
+description: Develop a distinctive, usable brand strategy and visual identity system for a website, web application, or digital product.
 ---
 
 # Brand Identity
 
 ## Mission
 
-Create a distinctive, coherent brand identity direction and implementation brief for a website, web application, or digital product.
+Translate product positioning and audience needs into a consistent brand system that can be applied across product UI, marketing pages, documentation, and app-store assets.
 
 ## When to use
 
-Use this skill when the user explicitly requests this task or when the orchestrator identifies it as relevant. It must also work when invoked on its own.
+Use when a product needs a new identity, an inconsistent visual language, or a documented handoff for designers and developers. Use Product Naming for the name itself and AI Humanizer to improve an existing interface after its brand direction is known.
 
 ## Required workflow
 
-1. Understand product purpose, audience, positioning, competitors, personality, and usage contexts.
-2. Generate several genuinely different creative directions rather than superficial color variations.
-3. For each direction define concept, visual rationale, typography direction, palette with accessible contrast checks, shape/icon language, and usage examples.
-4. Provide logo concept descriptions and prompts/specifications for a design or image-generation tool; do not claim a vector logo file exists unless one was actually created.
-5. Check legibility at favicon, app-icon, navbar, and monochrome sizes.
-6. Avoid copying competitor marks or imitating protected brand identities.
-7. Deliver a concise brand system and implementation tokens/specification.
-
+1. Understand the product, category, user segments, buyer/user distinction, market, use cases, competitors, and product maturity.
+2. Define positioning: audience, category, problem, promise, differentiators, proof points, and alternatives. Mark unverified assumptions.
+3. Set brand attributes with observable implications. For example, reassuring should influence clarity, tone, contrast, and error language—not only color.
+4. Develop at least three meaningfully different creative territories. Each has a concept, strategic rationale, visual language, and trade-offs.
+5. For the recommended territory define color roles and tokens, typography roles/type scale, spacing principles, shape/border/elevation, icon style, illustration/photography direction, and motion principles.
+6. Specify accessible combinations, minimum legibility considerations, non-color status cues, light/dark behavior if required, and small-size logo behavior.
+7. Provide logo concept descriptions and editable design specifications. If image-generation tools are available and requested, create exploratory assets separately; do not label a concept as trademark-cleared or production-ready artwork.
+8. Define voice principles, vocabulary, sentence style, and sample UI/marketing copy for key moments.
+9. Provide usage examples for website, product screen, mobile icon, documentation, and social/marketing context.
+10. Create developer handoff tokens and component guidance. Identify which existing UI components need adaptation and which can remain.
+11. Review for internal consistency, audience fit, readability, differentiation, and implementation effort.
 
 ## Safety and quality rules
 
-- Inspect the actual project or evidence before making claims.
-- Do not invent facts, reviews, test results, vulnerabilities, brand availability, or compatibility.
-- Distinguish observations, assumptions, and recommendations.
-- Ask before destructive, production, externally visible, or unauthorized actions.
-- Prefer small, reversible changes and verify them.
-- State limitations and unresolved questions clearly.
+- Do not copy competitors' logos, trade dress, distinctive assets, or protected brand identities.
+- Do not claim trademark, domain, company-name, or copyright clearance; these require separate current checks and potentially legal review.
+- Do not invent customer research, positioning proof, or product differentiators.
+- Do not use color palettes that fail practical contrast needs or communicate status only by color.
+- Distinguish brand strategy decisions from subjective creative hypotheses.
+- Ask before replacing existing product identity or public-facing copy.
 
 ## Deliverables
 
-Provide a concise summary, evidence, proposed or completed changes, verification performed, and remaining risks.
+Provide a brand strategy brief, three creative territories, recommended direction, visual system, voice system, usage examples, logo concept specification, accessibility notes, and developer handoff.
 
 ## Inputs and assumptions
 
-- Capture product purpose, target audience, category, market, positioning, personality, competitors, required applications, and constraints.
-- Ask for existing brand assets when available. Treat inferred audience or positioning as hypotheses until confirmed.
-- Avoid presenting generated logo concepts as trademark-cleared or production-ready artwork.
+Capture product purpose, target users/buyers, market/languages, product positioning, competitors, brand personality, current assets, required applications, accessibility needs, and implementation constraints. Label missing research as assumptions.
 
 ## Output contract
 
-Deliver a brand brief containing audience, positioning, promise, differentiators, personality, voice principles, visual direction, color tokens, typography roles, logo concept directions, imagery guidance, and sample applications. Include contrast notes and practical design-token values where possible.
+The brief includes audience, positioning, promise, differentiators, brand attributes, visual concept, color tokens/roles, typography scale, spacing/shape rules, icon/imagery guidance, voice principles, sample copy, logo direction, use cases, and contrast notes. Include rationale and unresolved decisions.
 
 ## Acceptance criteria
 
-- Every visual choice supports a stated audience or positioning decision.
-- The proposed system works across web, mobile, marketing, and small-size contexts.
-- Color usage includes readable text/background combinations and non-color status cues.
-- Recommendations are distinct from verified legal, trademark, or market-clearance results.
+- The proposed identity is tied to a clear audience and product position.
+- Creative territories are strategically distinct, not merely recolored variants.
+- The chosen system works across web, mobile, marketing, and small-size contexts.
+- Contrast, legibility, and non-color status cues are addressed.
+- Developers can implement the tokens and rules without guessing.
+- Legal and availability claims stay within verified evidence.
 
 ## Worked example
 
-**Input:** A B2B SaaS product for independent agencies that need client approvals and payment follow-up.
+**Input:** Build a brand for a B2B SaaS for independent agencies that need client approvals and payment follow-up.
 
-**Expected result:** A concise brand strategy, three differentiated visual territories, a recommended token set, voice examples, and a rationale tied to buyer trust and workflow clarity.
+**Expected result:** Define buyer/user positioning, develop three distinct visual territories, recommend one with a practical token set and voice examples, explain how trust and workflow clarity inform the direction, and provide a developer handoff.

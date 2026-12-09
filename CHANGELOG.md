@@ -10,6 +10,7 @@
 - Added positive and boundary evaluation scenarios for all 18 skills and a static fixture validator.
 - Added 46 Skill Manager tests, 21 Skill validator tests, and 8 evaluation-fixture tests.
 - CI covers Linux and Windows on Python 3.11-3.14 and macOS on Python 3.13.
+- Refined the four foundational design, security, branding, and naming skills and added dependency-aware orchestration/approval guidance.
 - Runtime invocation has not yet been verified against all six live agent applications.
 
 ## 0.2.0 - Expanded lifecycle toolkit
