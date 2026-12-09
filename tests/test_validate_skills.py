@@ -54,6 +54,23 @@ class SkillValidatorTests(unittest.TestCase):
             validate_skills.validate_skill(self.root / "example-skill"),
         )
 
+    def test_crlf_frontmatter_is_supported(self):
+        folder = self.write_skill()
+        path = folder / "SKILL.md"
+        path.write_bytes(path.read_bytes().replace(b"\\n", b"\\r\\n"))
+        self.assertEqual(validate_skills.validate_skill(folder), [])
+
+    def test_nested_symlink_is_rejected(self):
+        folder = self.write_skill()
+        external = self.root / "outside.txt"
+        external.write_text("external", encoding="utf-8")
+        try:
+            (folder / "linked.txt").symlink_to(external)
+        except (OSError, NotImplementedError) as exc:
+            self.skipTest("Symlink creation is unavailable: " + str(exc))
+        self.assertTrue(any("contains a symlink" in error
+                            for error in validate_skills.validate_skill(folder)))
+
     def test_duplicate_frontmatter_key_is_rejected(self):
         folder = self.write_skill(frontmatter=(
             "name: example-skill\n"
