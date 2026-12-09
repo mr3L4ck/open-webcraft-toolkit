@@ -130,9 +130,11 @@ def validate_manifest(data, scope):
             raise ValueError("Manifest skill name does not match its managed path.")
         if not isinstance(sha, str) or not SHA256_RE.fullmatch(sha):
             raise ValueError("Installer manifest contains an invalid SHA-256 hash.")
-        if not isinstance(hosts, list) or len(hosts) != len(set(hosts)):
+        if not isinstance(hosts, list) or any(not isinstance(host, str) for host in hosts):
             raise ValueError("Installer manifest contains an invalid host list.")
-        if any(not isinstance(host, str) or host not in HOSTS for host in hosts):
+        if len(hosts) != len(set(hosts)):
+            raise ValueError("Installer manifest contains duplicate host associations.")
+        if any(host not in HOSTS for host in hosts):
             raise ValueError("Installer manifest references an unsupported host.")
         allowed_paths = {
             (PurePosixPath(paths[index]) / skill).as_posix()
