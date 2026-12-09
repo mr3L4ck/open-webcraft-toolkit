@@ -203,7 +203,10 @@ class SkillManagerTests(unittest.TestCase):
         self.assertTrue((destination / "SKILL.md").is_file())
         manifest = skill_manager.load_manifest(self.root)
         self.assertEqual(len(manifest["managed"]), 1)
-        self.assertEqual(manifest["managed"][0]["hosts"], ["codex"])
+        self.assertEqual(
+            manifest["managed"][0]["hosts"],
+            ["antigravity-cli", "codex", "cursor", "opencode"],
+        )
         self.assertEqual(manifest["managed"][0]["hash"], skill_manager.digest(destination))
 
     def test_install_is_idempotent(self):
@@ -335,7 +338,7 @@ class SkillManagerTests(unittest.TestCase):
         )
         self.assertEqual(
             skill_manager.discovering_hosts(".claude/skills", "project"),
-            ["claude-code", "cursor", "opencode"],
+            ["claude-code", "opencode"],
         )
         self.assertEqual(
             skill_manager.discovering_hosts(".github/skills", "project"),
@@ -421,6 +424,16 @@ class SkillManagerTests(unittest.TestCase):
             )
             self.assertFalse(destination.with_name("example-skill.owct-backup").exists())
         self.assertFalse(skill_manager.manifest_file(self.root).exists())
+
+    def test_user_discovery_tracks_cursor_and_opencode_compatibility(self):
+        self.assertEqual(
+            skill_manager.discovering_hosts(".agents/skills", "user"),
+            ["codex", "cursor", "opencode"],
+        )
+        self.assertEqual(
+            skill_manager.discovering_hosts(".claude/skills", "user"),
+            ["claude-code", "opencode"],
+        )
 
     def test_user_scope_uses_home_directory(self):
         with mock.patch.object(Path, "home", return_value=self.root):
