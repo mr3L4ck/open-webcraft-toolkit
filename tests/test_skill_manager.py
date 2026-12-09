@@ -307,6 +307,17 @@ class SkillManagerTests(unittest.TestCase):
         self.assertFalse((self.root / ".agents" / "skills" / "example-skill").exists())
         self.assertEqual(skill_manager.load_manifest(self.root)["managed"], [])
 
+    def test_broad_uninstall_never_deletes_an_orphaned_modified_package(self):
+        skill_manager.install(install_args(self.root))
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        (destination / "SKILL.md").write_text("user customization", encoding="utf-8")
+        skill_manager.uninstall(uninstall_args(self.root))
+        self.assertEqual(skill_manager.load_manifest(self.root)["managed"][0]["hosts"], [])
+        (destination / "SKILL.md").write_bytes((self.source / "SKILL.md").read_bytes())
+        skill_manager.uninstall(uninstall_args(self.root))
+        self.assertTrue(destination.is_dir())
+        self.assertEqual(len(skill_manager.load_manifest(self.root)["managed"]), 1)
+
     def test_uninstall_rolls_back_if_manifest_write_fails(self):
         skill_manager.install(install_args(self.root))
         destination = self.root / ".agents" / "skills" / "example-skill"
@@ -324,10 +335,10 @@ class SkillManagerTests(unittest.TestCase):
 
     def test_uninstall_rolls_back_prior_moves_if_later_move_fails(self):
         skill_manager.install(
-            install_args(self.root, hosts=["codex", "claude-code"])
+            install_args(self.root, hosts=["claude-code", "vscode"])
         )
-        first = self.root / ".agents" / "skills" / "example-skill"
-        second = self.root / ".claude" / "skills" / "example-skill"
+        first = self.root / ".claude" / "skills" / "example-skill"
+        second = self.root / ".github" / "skills" / "example-skill"
         original_replace = skill_manager.os.replace
         calls = {"count": 0}
 
@@ -340,7 +351,7 @@ class SkillManagerTests(unittest.TestCase):
         with mock.patch.object(skill_manager.os, "replace", side_effect=fail_second_move):
             with self.assertRaises(OSError):
                 skill_manager.uninstall(
-                    uninstall_args(self.root, hosts=["claude-code", "opencode"])
+                    uninstall_args(self.root, hosts=["claude-code", "opencode", "vscode"])
                 )
         self.assertTrue(first.is_dir())
         self.assertTrue(second.is_dir())
