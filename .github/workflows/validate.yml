@@ -54,3 +54,19 @@ jobs:
         run: python scripts/evaluate_skill_outputs.py --help
       - name: Verify Python syntax
         run: python -m compileall -q scripts tests
+
+  required-gate:
+    name: Required CI gate
+    if: ${{ always() }}
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every platform and Python job to pass
+        env:
+          MATRIX_RESULT: ${{ needs.validate.result }}
+        run: |
+          if [ "$MATRIX_RESULT" != "success" ]; then
+            echo "Validation matrix result: $MATRIX_RESULT"
+            exit 1
+          fi
+          echo "All platform and Python matrix jobs passed."
