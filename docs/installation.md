@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Python 3.9 or newer is recommended. The toolkit scripts use only the Python standard library.
+Python 3.11 or newer is recommended. The toolkit scripts use only the Python standard library.
 
 ## Option 1: install skills into an agent
 
