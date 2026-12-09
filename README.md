@@ -9,6 +9,10 @@
 
 > **Project status:** v0.3.0 preview. Skills are structured instruction packages; local scripts provide narrowly scoped automation. Agent compatibility is tracked separately from installer tests and actual runtime evaluation.
 
+## New here? Start without coding
+
+You do not need programming experience or a terminal to try a skill. Open the [Beginner Start Guide](docs/START-HERE.md), choose a skill from the [catalog](skills/README.md), and copy its `SKILL.md` instructions into an AI agent you already use. The guide explains what the toolkit does, what it does not do, and how to start safely.
+
 ## Build better websites and web apps
 
 The toolkit brings together modular AI Skills and local tools for the full product lifecycle—from discovery and architecture through implementation, launch, growth, and maintenance.
@@ -39,7 +43,9 @@ The canonical skill source remains `skills/<skill-id>/`. See [Agent Integrations
 
 ## Quick start
 
-**Requirements:** Python 3.11 or newer. The Skill Manager and validators use only the Python standard library. No third-party package, API key, paid model, network request, or hosted service is required.
+**Beginner:** use the [GitHub browser method](docs/START-HERE.md#option-a--use-github-in-your-browser-no-terminal).
+
+**Automatic installation:** Python 3.11 or newer. The Skill Manager and validators use only the Python standard library. No third-party package, API key, paid model, network request, or hosted service is required by these local tools.
 
 ```bash
 python scripts/skill_manager.py list
@@ -69,6 +75,8 @@ The validator checks portable metadata, package structure, and the toolkit autho
 ## Design principles
 
 - **Free and provider-neutral:** no mandatory paid API, subscription, hosted service, or vendor lock-in.
+- **Open source and community-driven:** anyone can inspect, use, suggest, and contribute improvements under the MIT license.
+- **Beginner-friendly:** manual browser-based use is documented; terminal automation is optional.
 - **Modular:** every skill can be used independently.
 - **Composable:** combine only the skills relevant to a task.
 - **Evidence-first:** separate verified facts, assumptions, and recommendations.
@@ -86,8 +94,8 @@ tests/                   Standard-library regression tests
 evals/                   Positive and boundary behavior scenarios
 templates/               Portable project-memory templates
 integrations/             Agent-specific paths and compatibility notes
-docs/                     Architecture, installation, safety, authoring
-.github/workflows/        Continuous integration
+docs/                     Beginner guide, architecture, installation, safety, authoring
+.github/                  CI and community contribution templates
 ```
 
 ## Current capabilities and boundaries
@@ -98,6 +106,7 @@ docs/                     Architecture, installation, safety, authoring
 - GitHub Actions: validate skills, fixtures, tests, and CLI behavior across Python versions and operating systems.
 - The orchestrator is currently documented routing guidance, not an autonomous multi-agent runtime.
 - Skills are instructions, not guaranteed capabilities. Browsing, editing, terminal, image, network, and deployment access depend on the host and its permissions.
+- The toolkit itself is free; an AI agent, model, hosting provider, domain, or external service you independently choose may have its own price or limits.
 - Security reviews do not prove an application bug-free or certify regulatory compliance.
 - Domain availability is not trademark clearance.
 - Browser-delivered frontend code is inspectable; secrets and privileged logic belong server-side.
@@ -105,7 +114,7 @@ docs/                     Architecture, installation, safety, authoring
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [skill authoring](docs/skill-authoring.md), and [evaluation guidance](evals/README.md). For security reporting, see [SECURITY.md](SECURITY.md).
+Contributions are welcome from non-developers too. Suggest skills, report confusing instructions, improve docs, or contribute code. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [skill template](docs/skill-template.md). For security reporting, see [SECURITY.md](SECURITY.md).
 
 ## License
 

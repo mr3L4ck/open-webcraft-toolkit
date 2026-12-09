@@ -1,28 +1,41 @@
 # Installation
 
-## Requirements
+Choose the method that matches your comfort level. You can use a skill manually without installing anything.
 
-Python 3.11 or newer is recommended. The toolkit scripts use only the Python standard library.
+## Beginner path: GitHub website (no terminal)
 
-## Option 1: install skills into an agent
+1. Open the [Skill Catalog](../skills/README.md).
+2. Choose a skill and open its folder.
+3. Open `SKILL.md` and copy its contents.
+4. Open your preferred supported AI agent and paste the instructions with your task.
+5. Ask the agent to inspect your existing project and explain its plan before making edits.
 
-Use the Skill Manager to preview and install skills into supported project-level or user-level discovery directories.
+To get the complete toolkit, open the repository on GitHub, select **Code → Download ZIP**, and extract the archive. This method does not configure an agent automatically; follow that agent's own instructions for adding project guidance.
+
+## Automatic installation with Skill Manager
+
+### Requirements
+
+Python 3.11 or newer is recommended. The Skill Manager uses only the Python standard library.
+
+### Preview first
 
 ```bash
 python scripts/skill_manager.py list
 python scripts/skill_manager.py hosts
 python scripts/skill_manager.py install --host codex claude-code --skills all --dry-run
+```
+
+### Install after reviewing the preview
+
+```bash
 python scripts/skill_manager.py install --host codex claude-code --skills all
 python scripts/skill_manager.py verify
 ```
 
-Read [Skill Manager documentation](skill-manager.md) before overwriting or uninstalling packages. Shared directories may be visible to more than one agent; the manager tracks known consumers and preserves shared packages until all consumers are selected for removal.
+Use `--scope user` for a user-level installation or `--project /path/to/project` for an existing project. Read [Skill Manager documentation](skill-manager.md) before overwriting or uninstalling packages. Shared directories may be visible to more than one agent; the manager tracks known consumers and preserves shared packages until all consumers are selected for removal.
 
-## Option 2: use a skill directly
-
-Copy the required `skills/<skill-name>/` folder into the discovery directory supported by your agent. Paths and activation behavior vary by agent and version. Consult the current host documentation and [integration notes](../integrations/README.md).
-
-## Option 3: use the repository as project guidance
+## Use the repository as project guidance
 
 Open the repository in your coding agent and ask it to read `AGENTS.md`, then the specific skill you want to use.
 
@@ -30,6 +43,7 @@ Open the repository in your coding agent and ask it to read `AGENTS.md`, then th
 
 ```bash
 python scripts/validate_skills.py
+python scripts/validate_skill_evals.py
 python -m unittest discover -s tests -v
 python scripts/project_preflight.py /path/to/project
 ```
