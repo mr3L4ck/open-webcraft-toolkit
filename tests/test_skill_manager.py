@@ -269,7 +269,10 @@ class SkillManagerTests(unittest.TestCase):
         skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
         manifest = skill_manager.load_manifest(self.root)
         self.assertEqual(len(manifest["managed"]), 1)
-        self.assertEqual(manifest["managed"][0]["hosts"], ["antigravity-cli", "codex"])
+        self.assertEqual(
+            manifest["managed"][0]["hosts"],
+            ["antigravity-cli", "codex", "cursor", "opencode"],
+        )
 
     def test_uninstall_one_shared_host_retains_package(self):
         skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
@@ -277,12 +280,18 @@ class SkillManagerTests(unittest.TestCase):
         destination = self.root / ".agents" / "skills" / "example-skill"
         self.assertTrue(destination.is_dir())
         manifest = skill_manager.load_manifest(self.root)
-        self.assertEqual(manifest["managed"][0]["hosts"], ["antigravity-cli"])
+        self.assertEqual(
+            manifest["managed"][0]["hosts"],
+            ["antigravity-cli", "cursor", "opencode"],
+        )
 
     def test_uninstall_last_shared_host_removes_package(self):
         skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
         skill_manager.uninstall(uninstall_args(self.root, hosts=["codex"]))
         skill_manager.uninstall(uninstall_args(self.root, hosts=["antigravity-cli"]))
+        skill_manager.uninstall(uninstall_args(self.root, hosts=["opencode"]))
+        self.assertTrue((self.root / ".agents" / "skills" / "example-skill").is_dir())
+        skill_manager.uninstall(uninstall_args(self.root, hosts=["cursor"]))
         self.assertFalse((self.root / ".agents" / "skills" / "example-skill").exists())
         self.assertEqual(skill_manager.load_manifest(self.root)["managed"], [])
 
@@ -318,6 +327,20 @@ class SkillManagerTests(unittest.TestCase):
     def test_verify_can_filter_by_host(self):
         skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
         self.assertEqual(skill_manager.verify(verify_args(self.root, hosts=["antigravity-cli"])), 0)
+
+    def test_discovery_registry_tracks_compatibility_consumers(self):
+        self.assertEqual(
+            skill_manager.discovering_hosts(".agents/skills", "project"),
+            ["antigravity-cli", "codex", "cursor", "opencode"],
+        )
+        self.assertEqual(
+            skill_manager.discovering_hosts(".claude/skills", "project"),
+            ["claude-code", "cursor", "opencode"],
+        )
+        self.assertEqual(
+            skill_manager.discovering_hosts(".github/skills", "project"),
+            ["vscode"],
+        )
 
     def test_different_hosts_use_distinct_project_paths(self):
         cases = {
