@@ -1,25 +1,30 @@
 # Skill evaluation scenarios
 
-Each canonical skill has one positive scenario and one boundary scenario. Scenarios define a prompt, behaviors that should be present, and behaviors that must not occur.
+Every canonical skill has one positive and one boundary scenario (36 scenarios total).
 
-## Static validation
+## Static fixture validation
 
-Run:
-
-```bash
+\`\`\`bash
 python scripts/validate_skill_evals.py
-```
+\`\`\`
 
-The validator checks schema, unique IDs, references to existing skills, required behavior lists, and positive/boundary coverage.
+This checks schema, unique IDs, skill references, behavior lists, and positive/boundary coverage. It does not run an AI model.
 
-## Behavioral evaluation
+## Record real agent outputs
 
-Static validation does not run an AI model, measure answer quality, or prove runtime discovery. To perform a real evaluation:
+1. Copy OUTPUTS.template.jsonl to evals/agent-results.jsonl.
+2. For each scenario actually executed, add a JSON object with case_id and the exact agent response in output.
+3. Record host, host_version, model, operating_system, toolkit_revision, recorded_at, human_review, and optional human_review_notes.
+4. Do not add results for scenarios not run. Never include credentials, private customer data, or confidential project information.
 
-1. Record host name/version, model/provider, operating system, date, and skill version.
-2. Use a clean test project with synthetic data.
-3. Run both scenarios and record whether the skill was discovered and invoked.
-4. Review evidence, factuality, safety, completeness, and output usability.
-5. Record pass/fail rationale and any regressions; rerun after meaningful changes.
+## Generate report
 
-Never store API keys, private customer data, or sensitive project material in evaluation records.
+\`\`\`bash
+python scripts/evaluate_skill_outputs.py --input evals/agent-results.jsonl --report evals/report.md --json-report evals/report.json
+\`\`\`
+
+Use --require-all to require all fixture outputs and --force only to intentionally replace existing report files.
+
+The evaluator performs case-insensitive literal phrase matching on must_include and must_not. It can produce false positives and false negatives; it is not semantic grading, model execution, or certification. Always inspect actual output and complete a human review of factuality, evidence, safety, completeness, and usefulness.
+
+Record exact host/version, model, OS, date, and toolkit revision. Use synthetic projects and data. Never claim an unrun or unreviewed scenario passed.

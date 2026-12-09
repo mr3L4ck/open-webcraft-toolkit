@@ -2,37 +2,27 @@
 
 ## Layers
 
-1. **Agent interface:** Codex, Claude Code, OpenCode, Cursor, VS Code (Copilot harness), Antigravity CLI, and other hosts. Paths and tools vary by host/version.
-2. **Skill layer:** eighteen independent SKILL.md packages with workflow, safety boundaries, inputs, output contract, acceptance criteria, and worked example.
-3. **Evaluation layer:** provider-neutral positive and boundary scenarios in evals/. Static validation checks fixture coverage; behavioral evaluation requires actual host/model runs.
-4. **Orchestration layer:** routing/sequencing rules in orchestrator/. This is a workflow contract, not a daemon.
-5. **Automation layer:** scripts in scripts/. The Skill Manager writes only to selected installation targets; validators and project preflight are read-only.
+1. **Agent interface:** Codex, Claude Code, OpenCode, Cursor, VS Code Copilot harness, Antigravity CLI. Paths and tools vary by host/version.
+2. **Skill layer:** 18 independent SKILL.md packages with workflows, safety boundaries, inputs, output contracts, and acceptance criteria.
+3. **Evaluation layer:** 36 positive/boundary scenarios, static validation, and recorded-output phrase screening with human review.
+4. **Orchestration layer:** dependency-aware plan generation for one, selected, or all skills; no model API or background agent runtime.
+5. **Automation layer:** Skill Manager, validators, output evaluator, and read-only project preflight.
 6. **Memory layer:** owner-editable Markdown files under .project-memory/ in the user's project.
 
-## Lifecycle sequence
+## Lifecycle
 
-1. Project Memory: load context and record current state.
-2. Competitor Intelligence / Product Naming / Brand Identity: optional discovery.
-3. Architecture Diagrams and Database & Backend Architect: map verified systems and data.
-4. UX & Accessibility Auditor and AI Humanizer: assess experience.
-5. Automated QA & Testing: establish regression coverage.
-6. Security Auditor and IP Protection: review vulnerabilities and exposure.
-7. Performance and SEO/GEO: optimize measurable speed and discoverability.
-8. DevOps & Deployment: plan a safe release and recovery.
-9. Analytics & Conversion and SaaS Monetization: optional business tracks.
-10. API Documentation and Maintenance & Monitoring: prepare handover and operations.
-11. Apply approved changes in small batches; re-test and update memory.
+1. Project Memory and baseline inspection.
+2. Optional Competitor Intelligence, Product Naming, Brand Identity.
+3. Architecture Diagrams and Database & Backend Architect.
+4. AI Humanizer and UX & Accessibility Auditor.
+5. Security Auditor, IP Protection, Automated QA & Testing.
+6. Performance and SEO/GEO.
+7. DevOps & Deployment, API Documentation, Maintenance & Monitoring.
+8. Optional Analytics & Conversion and SaaS Monetization.
+9. Integrate, retest, update memory, and hand off.
 
-Skills remain individually invocable. Optional tracks must not be forced into unrelated tasks.
-
-## Shared artifacts
-
-- .project-memory/PROJECT.md: product, users, stack, setup, constraints.
-- .project-memory/DECISIONS.md: dated decision log.
-- .project-memory/STATUS.md: completed/in progress/blocked/next.
-- .project-memory/ARCHITECTURE.md: verified architecture.
-- .project-memory/SECURITY.md: risks and review status; never secrets.
+This is recommended routing, not a mandatory linear pipeline. Skills remain independently usable; irrelevant business tracks must not be forced into unrelated work.
 
 ## Implementation boundary
 
-The Skill Manager and validators are executable local tools. The multi-skill orchestrator remains documented routing guidance; it does not invoke agent APIs or coordinate background model calls. No mandatory provider key or hosted service is required.
+The Skill Manager and validators are executable local tools. The Orchestrator generates plans and hand-off prompts but does not invoke agent APIs, maintain background jobs, or autonomously coordinate model calls. No mandatory provider key or hosted service is required.

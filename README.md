@@ -7,11 +7,11 @@
 [![Skills: 18](https://img.shields.io/badge/Skills-18-0ea5a4.svg)](skills/README.md)
 [![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/)
 
-> **Project status:** v0.3.0 preview. Skills are structured instruction packages; local scripts provide narrowly scoped automation. Agent compatibility is tracked separately from installer tests and actual runtime evaluation.
+ > **Project status:** v0.3.0 preview. Includes 18 canonical skills, safe installation, a multi-skill plan generator, and recorded-output evaluation. Live agent runtime compatibility is still being verified.
 
 ## New here? Start without coding
 
-You do not need programming experience or a terminal to try a skill. Open the [Beginner Start Guide](docs/START-HERE.md), choose a skill from the [catalog](skills/README.md), and copy its `SKILL.md` instructions into an AI agent you already use. The guide explains what the toolkit does, what it does not do, and how to start safely.
+You do not need programming experience or a terminal. Open the [Beginner Start Guide](docs/START-HERE.md), choose one skill, or copy the [Orchestrator Start Prompt](orchestrator/START-PROMPT.md) to use one, selected, or all 18 skills together.
 
 ## Build better websites and web apps
 
@@ -62,6 +62,18 @@ python scripts/skill_manager.py verify
 
 Use `--scope user` for a user-level installation or `--project /path/to/project` for an existing project. Read the [Skill Manager guide](docs/skill-manager.md) before using `--overwrite` or uninstalling shared directories.
 
+## Multi-skill orchestration
+
+Choose one skill, a selected group, or all 18 with a local plan:
+
+```bash
+python scripts/orchestrator.py list
+python scripts/orchestrator.py plan --task "Review my SaaS login flow" --skills security-auditor
+python scripts/orchestrator.py plan --task "Prepare my website for launch" --all --mode combined --output owct-plan.md
+```
+
+Sequential mode creates separate hand-offs; combined mode coordinates selected skills in one plan. The selected AI agent performs the work. Non-technical users can copy the [start prompt](orchestrator/START-PROMPT.md) without using a terminal. See [Orchestrator docs](docs/orchestrator.md).
+
 ## Quality and evaluation
 
 ```bash
@@ -70,7 +82,7 @@ python scripts/validate_skill_evals.py
 python -m unittest discover -s tests -v
 ```
 
-The validator checks portable metadata, package structure, and the toolkit authoring contract. Evaluation fixtures define positive and boundary scenarios for all 18 skills. Static validation does not execute an AI model or prove runtime behavior; see [Evaluation Scenarios](evals/README.md).
+The validator checks package structure and the authoring contract. All 18 skills have positive and boundary scenarios (36 total). `scripts/evaluate_skill_outputs.py` screens real recorded outputs using literal phrase matching and produces Markdown/JSON reports; it is not semantic grading. Human review and real host tests are required. See [Evaluation Scenarios](evals/README.md).
 
 ## Design principles
 
@@ -78,7 +90,7 @@ The validator checks portable metadata, package structure, and the toolkit autho
 - **Open source and community-driven:** anyone can inspect, use, suggest, and contribute improvements under the MIT license.
 - **Beginner-friendly:** manual browser-based use is documented; terminal automation is optional.
 - **Modular:** every skill can be used independently.
-- **Composable:** combine only the skills relevant to a task.
+- **Composable:** use one skill, a selected group, or coordinate all 18.
 - **Evidence-first:** separate verified facts, assumptions, and recommendations.
 - **Safe by default:** preview changes, preserve user modifications, and gate destructive/production actions.
 - **Portable:** keep canonical skills in one place and install through host-specific paths.
@@ -88,10 +100,10 @@ The validator checks portable metadata, package structure, and the toolkit autho
 
 ```text
 skills/                  18 canonical Agent Skill packages
-orchestrator/            Multi-skill workflow contract
-scripts/                 Skill Manager, validators, read-only preflight
+orchestrator/            Workflow contract and beginner start prompt
+scripts/                 Skill Manager, Orchestrator, output evaluator, validators
 tests/                   Standard-library regression tests
-evals/                   Positive and boundary behavior scenarios
+evals/                   36 behavior scenarios and output-record template
 templates/               Portable project-memory templates
 integrations/             Agent-specific paths and compatibility notes
 docs/                     Beginner guide, architecture, installation, safety, authoring
@@ -101,10 +113,12 @@ docs/                     Beginner guide, architecture, installation, safety, au
 ## Current capabilities and boundaries
 
 - Skill Manager: list, preview, install, verify, and safely uninstall packages.
-- Validator: check supported frontmatter, structure, and the authoring contract.
+- Validators: check supported frontmatter, structure, authoring contract, and evaluation fixture coverage.
+- Orchestrator: create sequential or combined plans for one, selected, or all skills.
+- Output evaluator: screen recorded agent outputs and record human-review status; it does not execute models or semantically grade responses.
 - Evaluation fixtures: positive and safety-boundary scenarios for every skill; model execution remains host-dependent.
-- GitHub Actions: validate skills, fixtures, tests, and CLI behavior across Python versions and operating systems.
-- The orchestrator is currently documented routing guidance, not an autonomous multi-agent runtime.
+- GitHub Actions: validate skills, fixtures, all tests, and CLI smoke checks on Ubuntu, Windows, and macOS across Python 3.11–3.14.
+- The Orchestrator generates plans and hand-offs; it does not launch agents, call model APIs, or run background jobs.
 - Skills are instructions, not guaranteed capabilities. Browsing, editing, terminal, image, network, and deployment access depend on the host and its permissions.
 - The toolkit itself is free; an AI agent, model, hosting provider, domain, or external service you independently choose may have its own price or limits.
 - Security reviews do not prove an application bug-free or certify regulatory compliance.

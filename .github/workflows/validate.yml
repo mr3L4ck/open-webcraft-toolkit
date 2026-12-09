@@ -11,27 +11,24 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: validate-\${{ github.workflow }}-\${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    name: Python ${{ matrix.python-version }} · ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    name: Python \${{ matrix.python-version }} · \${{ matrix.os }}
+    runs-on: \${{ matrix.os }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
-        os: [ubuntu-latest, windows-latest]
-        include:
-          - os: macos-latest
-            python-version: "3.13"
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: \${{ matrix.python-version }}
       - name: Validate skill packages
         run: python scripts/validate_skills.py
       - name: Validate skill evaluation fixtures
@@ -43,5 +40,12 @@ jobs:
           python scripts/skill_manager.py list
           python scripts/skill_manager.py hosts
           python scripts/skill_manager.py install --host codex antigravity-cli --skills project-memory --dry-run
+      - name: Check Orchestrator CLI
+        run: |
+          python scripts/orchestrator.py list
+          python scripts/orchestrator.py plan --task "Validate a selected skill" --skills project-memory
+          python scripts/orchestrator.py plan --task "Validate all skills" --all --mode combined
+      - name: Check evaluation CLI
+        run: python scripts/evaluate_skill_outputs.py --help
       - name: Verify Python syntax
         run: python -m compileall -q scripts tests
