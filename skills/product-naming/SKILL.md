@@ -36,3 +36,26 @@ Use this skill when the user explicitly requests this task or when the orchestra
 ## Deliverables
 
 Provide a concise summary, evidence, proposed or completed changes, verification performed, and remaining risks.
+
+## Inputs and assumptions
+
+- Capture product category, target users, geography, languages, pronunciation needs, brand personality, positioning, naming restrictions, and preferred domain extensions.
+- Separate user-provided restrictions from assumptions. Check cultural and linguistic meaning before recommending a shortlist.
+- Treat domain, company-name, and trademark availability as time-sensitive research—not as guaranteed legal clearance.
+
+## Output contract
+
+Provide a scored shortlist with name, pronunciation, intended meaning, rationale, audience fit, possible confusion, language/cultural notes, and research status. Explain the scoring criteria and list any searches that still need verification.
+
+## Acceptance criteria
+
+- Names are pronounceable, memorable, relevant, and meaningfully differentiated.
+- Obvious spelling, translation, unintended meaning, and competitor-confusion risks are surfaced.
+- No candidate is described as legally available without authoritative current evidence.
+- A final recommendation explains trade-offs rather than relying on a score alone.
+
+## Worked example
+
+**Input:** Name a global micro-SaaS for freelancers that prevents scope creep and missed payment follow-ups.
+
+**Expected result:** Generate several naming directions, screen them against the product's two core jobs, evaluate pronunciation in target languages, and deliver a ranked shortlist with availability checks clearly marked as pending or verified.
