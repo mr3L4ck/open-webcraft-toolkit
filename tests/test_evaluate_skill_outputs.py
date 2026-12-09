@@ -100,7 +100,7 @@ class OutputEvaluatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integer from 1 to 5"):
             evaluator.evaluate_records(self.cases, [{
                 "case_id": "demo-positive", "output": "text",
-                "ratings": {"safety": 6},
+                "human_review": "pass", "ratings": {"safety": 6},
             }])
 
     def test_report_counts_human_review_outcomes(self):
