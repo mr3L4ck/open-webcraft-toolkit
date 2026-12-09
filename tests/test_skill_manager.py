@@ -285,16 +285,19 @@ class SkillManagerTests(unittest.TestCase):
         manifest = skill_manager.load_manifest(self.root)
         self.assertEqual(
             manifest["managed"][0]["hosts"],
-            ["antigravity-cli", "cursor", "opencode"],
+            ["antigravity-cli", "codex", "cursor", "opencode"],
         )
 
-    def test_uninstall_last_shared_host_removes_package(self):
+    def test_uninstall_removes_shared_package_only_when_all_consumers_are_selected(self):
         skill_manager.install(install_args(self.root, hosts=["codex", "antigravity-cli"]))
         skill_manager.uninstall(uninstall_args(self.root, hosts=["codex"]))
-        skill_manager.uninstall(uninstall_args(self.root, hosts=["antigravity-cli"]))
-        skill_manager.uninstall(uninstall_args(self.root, hosts=["opencode"]))
         self.assertTrue((self.root / ".agents" / "skills" / "example-skill").is_dir())
-        skill_manager.uninstall(uninstall_args(self.root, hosts=["cursor"]))
+        skill_manager.uninstall(
+            uninstall_args(
+                self.root,
+                hosts=["codex", "antigravity-cli", "cursor", "opencode"],
+            )
+        )
         self.assertFalse((self.root / ".agents" / "skills" / "example-skill").exists())
         self.assertEqual(skill_manager.load_manifest(self.root)["managed"], [])
 
