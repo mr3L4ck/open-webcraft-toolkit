@@ -5,7 +5,7 @@
 [![Validate toolkit](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/workflows/validate.yml/badge.svg)](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skills: 18](https://img.shields.io/badge/Skills-18-0ea5a4.svg)](skills/README.md)
-[![Python: 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776ab.svg)](https://www.python.org/)
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.9%2B-3776ab.svg)](https://www.python.org/)
 
 > **Project status:** v0.3.0 preview. The toolkit is actively evolving. Skill packages provide structured agent instructions; local scripts provide narrowly scoped automation. Agent compatibility is tracked separately from installer tests and actual runtime tests.
 
@@ -43,7 +43,7 @@ The canonical skill source remains `skills/<skill-id>/SKILL.md`. Host-specific d
 
 ## Quick start
 
-**Requirements:** Python 3.9 or newer. No third-party Python package, API key, paid model, network request, or hosted service is required by the local Skill Manager.
+**Requirements:** Python 3.11 or newer. No third-party Python package, API key, paid model, network request, or hosted service is required by the local Skill Manager.
 
 List the available skills and supported host targets:
 
