@@ -49,7 +49,7 @@ DISCOVERY_PATHS = {
         "codex": (".agents/skills",),
         "claude-code": (".claude/skills",),
         "opencode": (".config/opencode/skills", ".claude/skills", ".agents/skills"),
-        "cursor": (".cursor/skills",),
+        "cursor": (".cursor/skills", ".agents/skills"),
         "vscode": (".copilot/skills",),
         "antigravity-cli": (".gemini/config/skills",),
     },
@@ -227,8 +227,8 @@ def save_manifest(base, data, scope="project"):
 
 
 def skills_for(names):
-    if not SKILLS.is_dir():
-        raise ValueError("Canonical skills directory is missing: " + str(SKILLS))
+    if SKILLS.is_symlink() or not SKILLS.is_dir():
+        raise ValueError("Canonical skills directory is missing or symlinked: " + str(SKILLS))
     available = {}
     for folder in sorted(SKILLS.iterdir()):
         if folder.is_symlink():
@@ -499,6 +499,9 @@ def uninstall(args):
 
     for entry in manifest["managed"]:
         existing_hosts = set(entry["hosts"])
+        if requested and not existing_hosts.intersection(requested):
+            kept.append(entry)
+            continue
         if requested and not existing_hosts.issubset(requested):
             # A shared directory remains discoverable by every consumer until
             # every documented consumer is included in the same uninstall request.
