@@ -43,7 +43,7 @@ The canonical skill source remains `skills/<skill-id>/`. See [Agent Integrations
 
 ## Quick start
 
-**Beginner:** use the [GitHub browser method](docs/START-HERE.md#option-a--use-github-in-your-browser-no-terminal).
+**Beginner:** use the [GitHub browser method](docs/START-HERE.md#start-in-your-browser).
 
 **Automatic installation:** Python 3.11 or newer. The Skill Manager and validators use only the Python standard library. No third-party package, API key, paid model, network request, or hosted service is required by these local tools.
 

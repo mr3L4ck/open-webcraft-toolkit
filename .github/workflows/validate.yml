@@ -47,11 +47,18 @@ jobs:
         run: |
           python scripts/orchestrator.py list
           python scripts/orchestrator.py plan --task "Validate a selected skill" --skills project-memory
-          python scripts/orchestrator.py plan --task "Validate all skills" --all --mode combined
+          python scripts/orchestrator.py plan --task "Validate all skills sequentially" --all --mode sequential
+          python scripts/orchestrator.py plan --task "Validate all skills together" --all --mode combined
           python scripts/workflow_runner.py init --task "CI workflow smoke test" --skills project-memory security-auditor --state .owct/ci-smoke.json
-          python scripts/workflow_runner.py status --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py require-approval --skill project-memory --reason "Synthetic test scope" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py approve --skill project-memory --scope "Synthetic test data only" --note "CI approval-path test" --state .owct/ci-smoke.json
           python scripts/workflow_runner.py start --skill project-memory --state .owct/ci-smoke.json
-          python scripts/workflow_runner.py complete --skill project-memory --summary "CI smoke test" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py complete --skill project-memory --summary "CI smoke test" --handoff "Baseline verified" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py block --skill security-auditor --reason "Test blocker" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py resume --skill security-auditor --note "Test blocker resolved" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py start --skill security-auditor --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py complete --skill security-auditor --summary "CI recovery test passed" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py status --state .owct/ci-smoke.json
           python scripts/workflow_runner.py report --state .owct/ci-smoke.json
       - name: Check evaluation CLI
         run: python scripts/evaluate_skill_outputs.py --help

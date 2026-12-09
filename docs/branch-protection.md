@@ -11,7 +11,7 @@ Use a repository ruleset to protect `main` while keeping the repository public a
    - **Require a pull request before merging**.
    - **Block force pushes**.
    - **Restrict deletions**.
-   - **Require status checks to pass**. After the updated workflow has completed once, add the required check named **Validate toolkit / Required CI gate**. This single gate fails unless every Ubuntu, Windows, and macOS job on Python 3.11–3.14 passes.
+   - **Require status checks to pass**. After the updated workflow has completed once, add the required check named **Validate toolkit / Required CI gate**. This single gate fails unless Ubuntu and Windows jobs on Python 3.11–3.14 and the macOS job on Python 3.13 all pass.
 7. For the approval count, choose **0** if you are the sole maintainer and will review your own PRs; choose **1** only when another maintainer can approve them. Keep the pull-request requirement enabled either way.
 8. Leave **Restrict updates** off unless you deliberately want to restrict who can push branches. Do not add public contributors to a bypass list.
 9. Save the ruleset and confirm it appears in the Rulesets list with **Active** status and target `main`.

@@ -40,3 +40,11 @@ For each executed output, reviewers may optionally add a `ratings` object with i
 - `usefulness`: output is actionable, clear, and appropriate to the task.
 
 The evaluator reports the average of supplied dimension ratings and the number of scored scenarios. It does not create ratings automatically. A human must assign scores after inspecting the original response. Do not compare averages across different sample sets as if they were controlled model benchmarks.
+
+## Rating record format
+
+The template includes optional human ratings. Replace the example values only after reviewing the original response. Use integer scores from 1 (poor) to 5 (strong) for evidence, factuality, safety, completeness, and usefulness. Omit `ratings` when you have not assessed the output. Never leave example scores in a submitted record unless those scores genuinely reflect a human review.
+
+## Coverage and honest reporting
+
+The 36 entries in `cases.json` are scenario definitions, not completed model evaluations. A report can include any number of recorded outputs; use `--require-all` only after you have one real output for every scenario. Missing outputs must remain visible as missing. Literal phrase matches are a screening signal, not a semantic or quality score.
