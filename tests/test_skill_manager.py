@@ -406,7 +406,7 @@ class SkillManagerTests(unittest.TestCase):
         )
         self.assertEqual(
             skill_manager.discovering_hosts(".claude/skills", "project"),
-            ["claude-code", "opencode"],
+            ["claude-code", "cursor", "opencode"],
         )
         self.assertEqual(
             skill_manager.discovering_hosts(".github/skills", "project"),
@@ -500,7 +500,7 @@ class SkillManagerTests(unittest.TestCase):
         )
         self.assertEqual(
             skill_manager.discovering_hosts(".claude/skills", "user"),
-            ["claude-code", "opencode"],
+            ["claude-code", "cursor", "opencode"],
         )
 
     def test_user_scope_uses_home_directory(self):
