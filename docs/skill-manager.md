@@ -60,7 +60,7 @@ A shared directory can be discovered by more than one host, even when the instal
 | Directory | Project consumers tracked | User consumers tracked |
 |---|---|---|
 | `.agents/skills` | Codex, OpenCode, Cursor, Antigravity CLI | Codex, OpenCode, Cursor |
-| `.claude/skills` | Claude Code, OpenCode | Claude Code, OpenCode |
+| `.claude/skills` | Claude Code, Cursor, OpenCode | Claude Code, Cursor, OpenCode |
 | `.github/skills` | VS Code Copilot harness | VS Code Copilot harness |
 
 Because a shared directory is physically visible to all listed consumers, a host-specific uninstall request retains the package until every recorded consumer is included in the same request. For example:
