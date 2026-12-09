@@ -9,7 +9,7 @@
 - Added shared discovery consumer tracking for Codex, Claude Code, OpenCode, Cursor, VS Code Copilot, and Antigravity CLI.
 - Added protection for modified packages, symlinked paths, path traversal, and unsupported filesystem entries.
 - Expanded the skill validator to check metadata format, naming, lengths, duplicate fields, and package structure.
-- Added 42+ Skill Manager regression tests and a separate validator test suite.
+- Added 43 Skill Manager regression tests and 12 validator tests.
 - Expanded CI across Linux, Windows, macOS, and Python 3.9-3.13.
 - Improved README, Skill Manager, installation, and integration documentation.
 - Runtime invocation has not yet been verified against all six live agent applications.
