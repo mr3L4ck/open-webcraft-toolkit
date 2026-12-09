@@ -307,6 +307,45 @@ class SkillManagerTests(unittest.TestCase):
         self.assertFalse((self.root / ".agents" / "skills" / "example-skill").exists())
         self.assertEqual(skill_manager.load_manifest(self.root)["managed"], [])
 
+    def test_uninstall_rolls_back_if_manifest_write_fails(self):
+        skill_manager.install(install_args(self.root))
+        destination = self.root / ".agents" / "skills" / "example-skill"
+        original_save = skill_manager.save_manifest
+        with mock.patch.object(
+            skill_manager,
+            "save_manifest",
+            side_effect=OSError("simulated manifest write failure"),
+        ):
+            with self.assertRaises(OSError):
+                skill_manager.uninstall(uninstall_args(self.root))
+        self.assertTrue(destination.is_dir())
+        self.assertTrue((destination / "SKILL.md").is_file())
+        self.assertEqual(len(skill_manager.load_manifest(self.root)["managed"]), 1)
+
+    def test_uninstall_rolls_back_prior_moves_if_later_move_fails(self):
+        skill_manager.install(
+            install_args(self.root, hosts=["codex", "claude-code"])
+        )
+        first = self.root / ".agents" / "skills" / "example-skill"
+        second = self.root / ".claude" / "skills" / "example-skill"
+        original_replace = skill_manager.os.replace
+        calls = {"count": 0}
+
+        def fail_second_move(src, dst):
+            calls["count"] += 1
+            if calls["count"] == 2:
+                raise OSError("simulated second removal failure")
+            return original_replace(src, dst)
+
+        with mock.patch.object(skill_manager.os, "replace", side_effect=fail_second_move):
+            with self.assertRaises(OSError):
+                skill_manager.uninstall(
+                    uninstall_args(self.root, hosts=["claude-code", "opencode"])
+                )
+        self.assertTrue(first.is_dir())
+        self.assertTrue(second.is_dir())
+        self.assertEqual(len(skill_manager.load_manifest(self.root)["managed"]), 2)
+
     def test_uninstall_preserves_modified_package(self):
         skill_manager.install(install_args(self.root))
         destination = self.root / ".agents" / "skills" / "example-skill"
