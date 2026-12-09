@@ -2,6 +2,7 @@
 """Validate canonical Agent Skill packages using only the Python standard library."""
 from pathlib import Path
 import re
+import stat
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,17 +10,16 @@ SKILLS = ROOT / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 KEY_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 FIELD_RE = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*):[ \t]*(.*)$")
-REQUIRED_FIELDS = ("name", "description")
 MIN_SKILL_BYTES = 250
 MAX_NAME_LENGTH = 64
 MAX_DESCRIPTION_LENGTH = 1024
 
 
-def parse_frontmatter(text, path):
+def parse_frontmatter(text):
     """Parse the deliberately small, single-line scalar YAML subset used here."""
-    if not text.startswith("---\n"):
-        raise ValueError("missing YAML frontmatter opening delimiter")
     lines = text.splitlines()
+    if not lines or lines[0] != "---":
+        raise ValueError("missing YAML frontmatter opening delimiter")
     closing = None
     for index in range(1, len(lines)):
         if lines[index] == "---":
@@ -62,6 +62,11 @@ def validate_skill(folder):
         return errors + ["SKILL.md must not be a symlink"]
     if not path.is_file():
         return errors + ["missing SKILL.md"]
+    for item in folder.rglob("*"):
+        if item.is_symlink():
+            errors.append("{}: skill package contains a symlink".format(item.relative_to(folder)))
+        elif not (item.is_dir() or item.is_file()):
+            errors.append("{}: skill package contains a non-regular filesystem entry".format(item.relative_to(folder)))
     try:
         content = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
@@ -69,7 +74,7 @@ def validate_skill(folder):
     if len(content.encode("utf-8")) < MIN_SKILL_BYTES:
         errors.append("skill instructions appear too short (minimum {} bytes)".format(MIN_SKILL_BYTES))
     try:
-        fields, body = parse_frontmatter(content, path)
+        fields, body = parse_frontmatter(content)
     except ValueError as exc:
         return errors + [str(exc)]
     name = fields.get("name")
