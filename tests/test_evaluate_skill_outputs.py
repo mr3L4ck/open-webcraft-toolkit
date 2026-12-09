@@ -76,6 +76,26 @@ class OutputEvaluatorTests(unittest.TestCase):
         self.assertIn("4.60/5 across 1 scored scenarios", report)
         self.assertIn("evidence=5", report)
 
+    def test_ratings_require_human_review(self):
+        with self.assertRaisesRegex(ValueError, "require a completed human_review"):
+            evaluator.evaluate_records(self.cases, [{
+                "case_id": "demo-positive", "output": "text", "ratings": {"safety": 5},
+            }])
+
+    def test_non_string_metadata_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "must be a string"):
+            evaluator.evaluate_records(self.cases, [{
+                "case_id": "demo-positive", "output": "text", "host": ["Codex"],
+            }])
+
+    def test_report_escapes_markdown_table_metadata(self):
+        result = evaluator.evaluate_records(self.cases, [{
+            "case_id": "demo-positive", "output": "Verified evidence and test results.",
+            "human_review": "pass", "host": "Codex | Preview",
+        }])
+        report = evaluator.build_report(result, created_at="2026-12-09T00:00:00Z")
+        self.assertIn("Codex \\| Preview", report)
+
     def test_invalid_human_quality_rating_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "integer from 1 to 5"):
             evaluator.evaluate_records(self.cases, [{

@@ -97,6 +97,17 @@ class SkillManagerTests(unittest.TestCase):
             skill_manager.HOSTS["antigravity-cli"][0],
         )
 
+    def test_all_six_install_destinations_match_documented_host_paths(self):
+        expected = {
+            "codex": (".agents/skills", ".agents/skills"),
+            "claude-code": (".claude/skills", ".claude/skills"),
+            "opencode": (".opencode/skills", ".config/opencode/skills"),
+            "cursor": (".cursor/skills", ".cursor/skills"),
+            "vscode": (".github/skills", ".copilot/skills"),
+            "antigravity-cli": (".agents/skills", ".gemini/config/skills"),
+        }
+        self.assertEqual(skill_manager.HOSTS, expected)
+
     def test_all_six_host_targets_are_present(self):
         self.assertEqual(
             set(skill_manager.HOSTS),

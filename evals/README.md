@@ -48,3 +48,5 @@ The template includes optional human ratings. Replace the example values only af
 ## Coverage and honest reporting
 
 The 36 entries in `cases.json` are scenario definitions, not completed model evaluations. A report can include any number of recorded outputs; use `--require-all` only after you have one real output for every scenario. Missing outputs must remain visible as missing. Literal phrase matches are a screening signal, not a semantic or quality score.
+
+Ratings must only be supplied after an actual human review. A record with non-empty `ratings` and `human_review: "not-reviewed"` is rejected. The template intentionally leaves `ratings` empty; replace it with assessed 1–5 values only after reviewing the output.

@@ -40,11 +40,11 @@ This repository currently claims documented and installer-level compatibility on
 - [OpenAI Codex skills](https://developers.openai.com/codex/skills)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [OpenCode skills](https://opencode.ai/docs/skills/)
-- [Cursor Agent Skills](https://cursor.com/docs/context/skills)
+- [Cursor Agent Skills](https://cursor.com/docs/skills)
 - [VS Code Agent Skills](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
 - [Google Antigravity documentation](https://antigravity.google/docs)
 
-Paths, discovery behavior, and harness support can change. Recheck the relevant official documentation before changing a mapping and add or update a regression test.
+Paths, discovery behavior, and harness support can change. The Cursor documentation URL has changed from the older `/docs/context/skills` location; recheck the live product documentation before changing a mapping. References checked 2026-12-09. Add or update a regression test whenever a mapping changes.
 
 ## Permission boundaries
 

@@ -54,10 +54,19 @@ def evaluate_records(cases_data, records, require_all=False):
         review = record.get("human_review", "not-reviewed")
         if not isinstance(review, str) or review not in REVIEW_STATES:
             raise ValueError("record {} human_review must be one of: {}".format(index, ", ".join(sorted(REVIEW_STATES))))
+        metadata_fields = ("host", "host_version", "model", "operating_system", "toolkit_revision", "recorded_at", "human_review_notes")
+        for field in metadata_fields:
+            value = record.get(field)
+            if value is not None and not isinstance(value, str):
+                raise ValueError("record {} field '{}' must be a string".format(index, field))
+            if field != "human_review_notes" and value is not None and not value.strip():
+                raise ValueError("record {} field '{}' must not be empty".format(index, field))
         ratings = record.get("ratings", {})
         dimensions = ("evidence", "factuality", "safety", "completeness", "usefulness")
         if not isinstance(ratings, dict) or any(key not in dimensions for key in ratings):
             raise ValueError("record {} ratings must be an object with supported dimensions".format(index))
+        if ratings and review == "not-reviewed":
+            raise ValueError("record {} quality ratings require a completed human_review".format(index))
         for dimension, rating in ratings.items():
             if isinstance(rating, bool) or not isinstance(rating, int) or not 1 <= rating <= 5:
                 raise ValueError("record {} rating '{}' must be an integer from 1 to 5".format(index, dimension))
@@ -87,6 +96,11 @@ def evaluate_records(cases_data, records, require_all=False):
     return {"results": results, "missing_cases": missing_cases, "case_count": len(cases), "evaluated_count": len(results)}
 
 
+def markdown_cell(value):
+    """Keep untrusted metadata from breaking the Markdown report table."""
+    return str(value).replace("\\", "\\\\").replace("|", "\\|").replace("\r", " ").replace("\n", " ")
+
+
 def build_report(evaluation, created_at=None):
     results = evaluation["results"]
     passed = sum(item["mechanical_status"] == "pass" for item in results)
@@ -113,7 +127,12 @@ def build_report(evaluation, created_at=None):
         "|---|---|---|---|---|---|---|",
     ]
     for item in results:
-        lines.append("| {case_id} | {skill} | {host} {host_version} | {model} | {operating_system} | {mechanical_status} ({matched_must_include}/{must_include_total}) | {human_review} |".format(**item))
+        cells = {key: markdown_cell(item[key]) for key in (
+            "case_id", "skill", "host", "host_version", "model", "operating_system", "mechanical_status", "human_review"
+        )}
+        lines.append("| {case_id} | {skill} | {host} {host_version} | {model} | {operating_system} | {mechanical_status} ({matched}/{total}) | {human_review} |".format(
+            matched=item["matched_must_include"], total=item["must_include_total"], **cells
+        ))
         if item["toolkit_revision"] != "unspecified" or item["recorded_at"] != "unspecified":
             lines.append("  - Toolkit revision: {}; recorded at: {}".format(item["toolkit_revision"], item["recorded_at"]))
         if item["missing_must_include"]:

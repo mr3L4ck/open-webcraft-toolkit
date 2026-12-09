@@ -1,8 +1,25 @@
 # Six-agent compatibility test protocol
 
-## What is currently verified
+## Compatibility levels
 
-The installer unit tests verify path mapping, safe installation, integrity checks, shared-directory ownership, and guarded uninstall for all six configured targets. CI verifies the installer on Ubuntu, Windows, and macOS (macOS Python 3.13). These are **installer tests**, not proof that an installed application discovers or invokes a skill.
+- **Documented:** the expected host skill format and discovery path are described in current product documentation.
+- **Installer-tested:** automated toolkit tests verify the path mapping, install/uninstall safety, integrity checks, and shared-directory ownership.
+- **Runtime-tested:** a specific installed host version has actually discovered and invoked a skill, with a reproducible evidence record.
+
+The first two levels are covered by this repository's source and CI. Runtime tests are not yet recorded for any of the six hosts. Do not describe installer tests as proof of runtime discovery.
+
+## Documented native locations
+
+| Host / harness | Project skill location | User skill location | Installer-tested |
+|---|---|---|---|
+| OpenAI Codex | `.agents/skills/<id>/SKILL.md` | `~/.agents/skills/<id>/SKILL.md` | Yes |
+| Anthropic Claude Code | `.claude/skills/<id>/SKILL.md` | `~/.claude/skills/<id>/SKILL.md` | Yes |
+| OpenCode | `.opencode/skills/<id>/SKILL.md` | `~/.config/opencode/skills/<id>/SKILL.md` | Yes |
+| Cursor | `.cursor/skills/<id>/SKILL.md` | `~/.cursor/skills/<id>/SKILL.md` | Yes |
+| VS Code (GitHub Copilot harness) | `.github/skills/<id>/SKILL.md` | `~/.copilot/skills/<id>/SKILL.md` | Yes |
+| Google Antigravity CLI | `.agents/skills/<id>/SKILL.md` | `~/.gemini/config/skills/<id>/SKILL.md` | Yes |
+
+These are native install destinations, not an assertion that every compatibility directory is supported by every harness. OpenCode, Cursor, and Antigravity also document selected compatibility or additional locations. The project installer uses one canonical destination per selected host and tracks shared consumers where their discovery paths overlap.
 
 ## Required runtime test record
 
@@ -32,24 +49,28 @@ Never record API keys, private customer data, personal data, or unredacted repos
 7. Repeat with a second skill and with the all-skills orchestrator prompt. Confirm all selected skills are read and the host reconciles hand-offs without silently skipping stages.
 8. Uninstall only after verifying the manifest behavior; confirm user-created or modified files remain untouched.
 
-## Host-specific verification checklist
+## Current runtime status
 
-| Host | Installer target | Discovery evidence | Invocation evidence | Current status |
-|---|---|---|---|---|
-| OpenAI Codex | `.agents/skills` | Not yet recorded | Not yet recorded | Installer-tested only |
-| Anthropic Claude Code | `.claude/skills` | Not yet recorded | Not yet recorded | Installer-tested only |
-| OpenCode | `.opencode/skills` | Not yet recorded | Not yet recorded | Installer-tested only |
-| Cursor | `.cursor/skills` | Not yet recorded | Not yet recorded | Installer-tested only |
-| VS Code GitHub Copilot harness | `.github/skills` | Not yet recorded | Not yet recorded | Installer-tested only |
-| Google Antigravity CLI | `.agents/skills` | Not yet recorded | Not yet recorded | Installer-tested only |
+| Host | Discovery evidence | Invocation evidence | Current status |
+|---|---|---|---|
+| OpenAI Codex | Not recorded | Not recorded | Installer-tested only |
+| Anthropic Claude Code | Not recorded | Not recorded | Installer-tested only |
+| OpenCode | Not recorded | Not recorded | Installer-tested only |
+| Cursor | Not recorded | Not recorded | Installer-tested only |
+| VS Code GitHub Copilot harness | Not recorded | Not recorded | Installer-tested only |
+| Google Antigravity CLI | Not recorded | Not recorded | Installer-tested only |
 
-Do not change a row to runtime-tested without a complete reproducible record. A passing installer test or CI job is not runtime compatibility evidence.
+## Official host documentation
 
-## Running the output evaluator
+- [OpenAI Codex skills](https://developers.openai.com/codex/skills)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [OpenCode skills](https://opencode.ai/docs/skills/)
+- [Cursor Agent Skills](https://cursor.com/docs/skills)
+- [VS Code Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
+- [Google Antigravity skills](https://antigravity.google/docs/skills/)
 
-```bash
-python scripts/validate_skill_evals.py
-python scripts/evaluate_skill_outputs.py --input evals/agent-results.jsonl --report evals/report.md --json-report evals/report.json
-```
+Host behavior changes over time. Recheck the relevant product documentation before changing a mapping, and record the exact version used for runtime validation.
 
-The evaluator reports literal phrase matching and human-review outcomes separately. Phrase matches are not semantic scores. A release claim must be based on reviewed source outputs and the recorded host/version matrix, not the mechanical percentage alone.
+## Permission boundaries
+
+A shared `SKILL.md` format does not imply identical frontmatter support, invocation, or tool permissions. Skills cannot grant browser, terminal, filesystem, image, network, or deployment access. Those capabilities remain controlled by the host application, user configuration, and active session. GitHub CLI is not an AI agent host and is intentionally excluded.
