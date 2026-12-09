@@ -13,7 +13,9 @@ class WorkflowRunnerTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        # macOS exposes the system temporary directory through /var -> /private/var.
+        # Use its canonical path so the symlink guard tests only explicit test-created links.
+        self.root = Path(self.temp.name).resolve()
         self.skills = self.root / "skills"
         self.skills.mkdir()
         for name in ("project-memory", "security-auditor", "devops-deployment-engineer"):
