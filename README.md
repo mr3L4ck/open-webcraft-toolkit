@@ -1,86 +1,106 @@
 # Open WebCraft Toolkit
 
-**A modular, open-source AI skills + automation toolkit for improving, auditing, and documenting websites and web applications.**
+**A free, open-source, provider-neutral toolkit of reusable AI skills and local automation for the complete website and web-app lifecycle.**
 
-> Status: early scaffold (`0.2.0`). Skills provide guidance and workflows; automation scripts perform limited, local checks. No tool can guarantee that a website is bug-free, secure, or impossible to copy.
+> Development status: v0.3.0 preview. This project is actively evolving. Skills provide structured guidance; local scripts perform narrowly scoped automation. Runtime compatibility must be verified per agent and version.
 
-## Core capabilities (18 skills)
+## What it helps with
 
-1. **AI Humanizer** — review UI quality, remove generic patterns, and improve usability without blindly rewriting the product.
-2. **Security Auditor** — run safe, local checks and guide a permission-based security review.
-3. **Brand Identity** — develop distinctive visual identity concepts and implementation guidance.
-4. **Product Naming** — generate and screen names; domain and trademark checks require current external sources.
-5. **Competitor Intelligence** — analyze public product information and authentic customer feedback with source tracking.
-6. **IP Protection Advisor** — identify exposed secrets and recommend server-side protection; browser-delivered code cannot be made fully secret.
-7. **Architecture Diagrams** — create Mermaid diagrams from verified project structure and requirements.
-8. **Project Memory** — maintain portable, human-readable project context and decision records.
-9. **UX & Accessibility Auditor** — usability, keyboard, semantic, and WCAG-oriented review.
-10. **Automated QA & Testing** — risk-based unit, integration, end-to-end, and regression testing.
-11. **SEO & GEO Optimizer** — technical SEO, structured data, indexing, and discoverability.
-12. **Performance Optimizer** — Core Web Vitals, bundle, rendering, and asset optimization.
-13. **Database & Backend Architect** — schemas, APIs, migrations, indexing, and data access.
-14. **DevOps & Deployment Engineer** — CI/CD, environments, releases, and rollback planning.
-15. **Analytics & Conversion Optimizer** — event design, funnels, and experiment planning.
-16. **SaaS & Monetization Architect** — pricing, entitlements, subscription lifecycle, and billing design.
-17. **API & Documentation Engineer** — OpenAPI specifications and developer documentation.
-18. **Maintenance & Monitoring Engineer** — uptime, errors, backups, dependency updates, and incident response.
+Open WebCraft Toolkit brings reusable workflows for product discovery, branding, architecture, implementation review, quality, security, SEO, performance, deployment, monetization, documentation, and ongoing maintenance.
 
-## Design principles
+### 18 independent skills
 
-- **Modular:** each skill can be invoked independently.
-- **Composable:** the orchestrator can coordinate several skills in a controlled sequence.
-- **Portable:** skills use the Agent Skills `SKILL.md` convention; adapters may be added for agent-specific discovery paths.
-- **Evidence-first:** distinguish observed facts, assumptions, and recommendations.
-- **Safe by default:** inspect before editing; request approval before destructive, production, network, or externally visible actions.
-- **No fake certainty:** report test coverage and limitations honestly.
+| Area | Skills |
+|---|---|
+| Product & discovery | Product Naming, Competitor Intelligence, Brand Identity |
+| Design & experience | AI Humanizer, UX & Accessibility Auditor |
+| Architecture & engineering | Architecture Diagrams, Database & Backend Architect, API & Documentation Engineer |
+| Quality & protection | Automated QA & Testing, Security Auditor, IP Protection Advisor |
+| Growth & business | SEO & GEO Optimizer, Performance Optimizer, Analytics & Conversion Optimizer, SaaS & Monetization Architect |
+| Delivery & operations | DevOps & Deployment Engineer, Maintenance & Monitoring Engineer, Project Memory |
+
+See the complete [Skill Catalog](skills/README.md).
+
+## Supported agent targets
+
+The toolkit provides installation targets for:
+
+- Codex
+- Claude Code
+- OpenCode
+- Cursor
+- VS Code (GitHub Copilot skill discovery)
+- Antigravity CLI
+
+The canonical skill source remains `skills/<skill-id>/SKILL.md`. Host paths and discovery behavior vary by product/version. These targets are not a claim of runtime testing; see [integration compatibility notes](integrations/README.md).
 
 ## Quick start
 
-1. Open this repository in a supported coding agent.
-2. Ask it to read `AGENTS.md` and the relevant `skills/<skill-name>/SKILL.md`.
-3. Run the local validator:
+Requirements: Python 3.9+; no third-party Python packages and no API key required for the local installer.
 
-   ```bash
-   python scripts/validate_skills.py
-   ```
+List skills and host paths:
 
-4. Run the read-only project preflight:
+```bash
+python scripts/skill_manager.py list
+python scripts/skill_manager.py hosts
+```
 
-   ```bash
-   python scripts/project_preflight.py /path/to/your/project
-   ```
+Preview installing one skill for Codex and Antigravity CLI in the current project:
 
-5. Copy `templates/project-memory/` into your project as `.project-memory/` if you want portable project memory.
+```bash
+python scripts/skill_manager.py install --host codex antigravity-cli --skills project-memory --dry-run
+```
 
-See [Installation](docs/installation.md), [Architecture](docs/architecture.md), and [Safety](docs/safety.md).
+Install all skills for selected agents:
+
+```bash
+python scripts/skill_manager.py install --host codex claude-code opencode --skills all
+```
+
+Verify or safely uninstall:
+
+```bash
+python scripts/skill_manager.py verify
+python scripts/skill_manager.py uninstall --host codex
+```
+
+Use `--scope user` for user-level installation or `--project /path/to/project` to choose an existing project directory. Read [Skill Manager documentation](docs/skill-manager.md) before using `--overwrite` or uninstalling.
+
+## Design principles
+
+- **Free and provider-neutral:** no mandatory paid API, subscription, hosted service, or vendor lock-in.
+- **Modular:** invoke each skill independently.
+- **Composable:** combine relevant skills through a documented workflow.
+- **Evidence-first:** distinguish verified facts, assumptions, and recommendations.
+- **Safe by default:** inspect before editing; seek approval before destructive, production, externally visible, or out-of-scope actions.
+- **Portable:** keep canonical skill content in one place and use documented host-specific discovery paths.
+- **Honest compatibility:** distinguish documented paths, installer tests, and actual runtime tests.
 
 ## Repository map
 
 ```text
-skills/             18 independent agent skills
-orchestrator/       Multi-skill workflow and routing rules
-scripts/            Local validation and read-only automation
-templates/          Portable project-memory and report templates
-integrations/       Agent-specific installation notes
-docs/               Architecture, setup, safety, contribution guides
-.github/workflows/  CI validation
+skills/                 18 canonical skill packages
+orchestrator/           Multi-skill workflow and routing rules
+scripts/                Skill Manager, validator, read-only preflight
+tests/                  Standard-library unit tests
+templates/              Portable project-memory templates
+integrations/            Agent-specific installation and compatibility notes
+docs/                    Architecture, safety, setup, Skill Manager
+.github/workflows/       Continuous integration
 ```
-
-## Full product lifecycle
-
-The toolkit is designed to support discovery, naming, brand direction, architecture, UX, implementation review, testing, security, SEO, performance, deployment planning, monetization, analytics, documentation, and ongoing maintenance. It does not replace hosting providers, payment processors, legal review, human QA, or incident responders.
 
 ## Important limitations
 
-- A skill is an instruction package, not a magical capability. Its ability to browse, run tests, edit files, or inspect a repository depends on the host agent and its enabled tools.
-- Security checks are not a penetration test and do not certify compliance.
-- Public review research must cite URLs, dates, and exact source context; never invent reviews.
+- A skill is an instruction package, not a magical capability. Browsing, editing, terminal, image, and deployment abilities depend on the host agent and its permissions.
+- The orchestrator is currently a documented workflow, not a background daemon or autonomous runtime.
+- Security checks are not penetration tests and do not certify compliance.
 - Domain availability is not trademark clearance.
-- Frontend source delivered to a browser can be inspected. Keep secrets and sensitive business logic server-side.
+- Browser-delivered frontend code can be inspected; keep secrets and sensitive business logic server-side.
+- The installer does not install agent applications, configure models, or grant permissions.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
