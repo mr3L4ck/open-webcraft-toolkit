@@ -41,8 +41,8 @@ DISCOVERY_PATHS = {
         "codex": (".agents/skills",),
         "claude-code": (".claude/skills",),
         "opencode": (".opencode/skills", ".claude/skills", ".agents/skills"),
-        "cursor": (".cursor/skills",),
-        "vscode": (".github/skills", ".claude/skills"),
+        "cursor": (".cursor/skills", ".agents/skills"),
+        "vscode": (".github/skills",),
         "antigravity-cli": (".agents/skills",),
     },
     "user": {
@@ -50,7 +50,7 @@ DISCOVERY_PATHS = {
         "claude-code": (".claude/skills",),
         "opencode": (".config/opencode/skills", ".claude/skills", ".agents/skills"),
         "cursor": (".cursor/skills",),
-        "vscode": (".copilot/skills", ".claude/skills"),
+        "vscode": (".copilot/skills",),
         "antigravity-cli": (".gemini/config/skills",),
     },
 }
