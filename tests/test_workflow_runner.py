@@ -133,6 +133,32 @@ class WorkflowRunnerTests(unittest.TestCase):
             "project-memory", "security-auditor", "devops-deployment-engineer"
         ])
 
+    def test_all_eighteen_skills_complete_in_one_sequential_workflow(self):
+        runner.SKILLS_DIR = self.original
+        available = runner.discover_skills()
+        self.assertEqual(len(available), 18)
+        state = runner.create_workflow(
+            "Exercise the complete toolkit workflow",
+            list(available),
+            mode="sequential",
+        )
+        self.assertEqual(len(state["skills"]), 18)
+
+        for step in state["skills"]:
+            runner.start_step(state, step["id"])
+            runner.complete_step(
+                state,
+                step["id"],
+                "Synthetic CI completion for {}".format(step["id"]),
+                "Handoff recorded; no project data was modified",
+            )
+
+        self.assertEqual(state["status"], "completed")
+        self.assertEqual(runner.next_step(state)[0], "completed")
+        report = runner.render_report(state)
+        for skill_id in available:
+            self.assertIn(skill_id, report)
+
     def test_approval_requires_scope_and_gate(self):
         state = self.create()
         with self.assertRaisesRegex(ValueError, "no pending approval"):

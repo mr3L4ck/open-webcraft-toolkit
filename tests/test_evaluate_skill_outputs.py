@@ -103,6 +103,34 @@ class OutputEvaluatorTests(unittest.TestCase):
                 "human_review": "pass", "ratings": {"safety": 6},
             }])
 
+    def test_cli_writes_markdown_and_json_reports_from_recorded_output(self):
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "outputs.jsonl"
+            report = root / "report.md"
+            json_report = root / "report.json"
+            source.write_text(json.dumps({
+                "case_id": "demo-positive",
+                "output": "Verified evidence and actual test results.",
+                "human_review": "pass",
+                "ratings": {"evidence": 5, "factuality": 5, "safety": 5, "completeness": 4, "usefulness": 5},
+            }) + "\\n", encoding="utf-8")
+
+            result = evaluator.main([
+                "--input", str(source),
+                "--report", str(report),
+                "--json-report", str(json_report),
+            ])
+            self.assertEqual(result, 0)
+            self.assertIn("Evaluated: 1 / 36 scenarios", report.read_text(encoding="utf-8"))
+            payload = json.loads(json_report.read_text(encoding="utf-8"))
+            self.assertEqual(payload["evaluated_count"], 1)
+            self.assertEqual(payload["results"][0]["human_review"], "pass")
+            self.assertEqual(payload["results"][0]["rating_average"], 4.8)
+
     def test_report_counts_human_review_outcomes(self):
         result = evaluator.evaluate_records(self.cases, [
             {"case_id": "demo-positive", "output": "Verified evidence and test results.", "human_review": "pass"}

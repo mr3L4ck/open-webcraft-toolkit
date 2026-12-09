@@ -43,6 +43,7 @@ jobs:
           python scripts/skill_manager.py list
           python scripts/skill_manager.py hosts
           python scripts/skill_manager.py install --host codex antigravity-cli --skills project-memory --dry-run
+          python scripts/skill_manager.py install --host codex claude-code opencode cursor vscode antigravity-cli --skills project-memory --dry-run
       - name: Check Orchestrator CLI
         run: |
           python scripts/orchestrator.py list

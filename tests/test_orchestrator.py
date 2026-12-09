@@ -49,6 +49,29 @@ class OrchestratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must not be empty"):
             orchestrator.build_plan("  ", ["project-memory"], skills_dir=self.skills)
 
+    def test_all_eighteen_repository_skills_plan_in_both_modes(self):
+        repository_skills = Path(__file__).resolve().parents[1] / "skills"
+        available = orchestrator.discover_skills(repository_skills)
+        self.assertEqual(len(available), 18)
+
+        sequential = orchestrator.build_plan(
+            "Prepare the complete website lifecycle",
+            list(available),
+            skills_dir=repository_skills,
+            mode="sequential",
+        )
+        combined = orchestrator.build_plan(
+            "Prepare the complete website lifecycle",
+            list(available),
+            skills_dir=repository_skills,
+            mode="combined",
+        )
+        for skill_id in available:
+            self.assertIn("skills/{}/SKILL.md".format(skill_id), sequential)
+            self.assertIn("skills/{}/SKILL.md".format(skill_id), combined)
+        self.assertEqual(sequential.count("#### Step "), 18)
+        self.assertIn("One coordinated workflow", combined)
+
     def test_symlinked_skill_package_is_rejected(self):
         outside = Path(self.temp.name) / "outside"
         outside.mkdir()
