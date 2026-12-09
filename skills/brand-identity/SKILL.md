@@ -36,3 +36,26 @@ Use this skill when the user explicitly requests this task or when the orchestra
 ## Deliverables
 
 Provide a concise summary, evidence, proposed or completed changes, verification performed, and remaining risks.
+
+## Inputs and assumptions
+
+- Capture product purpose, target audience, category, market, positioning, personality, competitors, required applications, and constraints.
+- Ask for existing brand assets when available. Treat inferred audience or positioning as hypotheses until confirmed.
+- Avoid presenting generated logo concepts as trademark-cleared or production-ready artwork.
+
+## Output contract
+
+Deliver a brand brief containing audience, positioning, promise, differentiators, personality, voice principles, visual direction, color tokens, typography roles, logo concept directions, imagery guidance, and sample applications. Include contrast notes and practical design-token values where possible.
+
+## Acceptance criteria
+
+- Every visual choice supports a stated audience or positioning decision.
+- The proposed system works across web, mobile, marketing, and small-size contexts.
+- Color usage includes readable text/background combinations and non-color status cues.
+- Recommendations are distinct from verified legal, trademark, or market-clearance results.
+
+## Worked example
+
+**Input:** A B2B SaaS product for independent agencies that need client approvals and payment follow-up.
+
+**Expected result:** A concise brand strategy, three differentiated visual territories, a recommended token set, voice examples, and a rationale tied to buyer trust and workflow clarity.
