@@ -1,6 +1,6 @@
 # Skill evaluation scenarios
 
-The evaluation set contains 48 scenario definitions across 18 skills. Every skill has positive and boundary scenarios; Project Memory has 14 focused scenarios covering existing projects, greenfield, conflicting/stale state, cross-agent handoff, incremental maintenance, monorepo boundaries, sensitive data, public-repository privacy, decision approval, and memory-scope boundaries.
+The evaluation set contains 53 scenario definitions across 18 skills. Every skill has positive and boundary scenarios; Project Memory has 19 focused scenarios covering existing projects, greenfield, conflicting/stale state, cross-agent handoff, incremental maintenance, monorepo boundaries, sensitive data, public-repository privacy, decision approval, and memory-scope boundaries.
 
 ## Static fixture validation
 
@@ -27,7 +27,7 @@ Use --require-all to require all fixture outputs and --force only to intentional
 
 The evaluator performs case-insensitive literal phrase matching on must_include and must_not. It can produce false positives and false negatives; it is not semantic grading, model execution, or certification. Always inspect actual output and complete a human review of factuality, evidence, safety, completeness, and usefulness.
 
-Record exact host/version, model, OS, date, and toolkit revision. Use synthetic projects and data. Never claim an unrun or unreviewed scenario passed. Project Memory's existing BookNest read-only audit is preliminary runtime evidence only; it does not certify the expanded package or all 14 scenarios.
+Record exact host/version, model, OS, date, and toolkit revision. Use synthetic projects and data. Never claim an unrun or unreviewed scenario passed. Project Memory's existing BookNest read-only audit is preliminary runtime evidence only; it does not certify the expanded package or all 19 scenarios.
 
 ## Human quality scoring
 
@@ -47,6 +47,6 @@ The template includes optional human ratings. Replace the example values only af
 
 ## Coverage and honest reporting
 
-The 48 entries in cases.json are scenario definitions, not completed model evaluations. Project Memory's focused cases test existing-project inspection, greenfield uncertainty, conflicting/stale status, cross-agent handoff, sensitive-data boundaries, append-only decision history, incremental updates, root ambiguity, public-repository handling, and owner-approval boundaries. A report can include any number of recorded outputs; use --require-all only after you have one real output for every scenario. Missing outputs must remain visible as missing. Literal phrase matches are a screening signal, not a semantic or quality score.
+The 53 entries in cases.json are scenario definitions, not completed model evaluations. Project Memory's focused cases also test end-to-end system tracing, AI-generated-code skepticism, task-boundary refresh, lifecycle-stage evidence gates, and the limits of background monitoring. A report can include any number of recorded outputs; use --require-all only after you have one real output for every scenario. Missing outputs must remain visible as missing. Literal phrase matches are a screening signal, not a semantic or quality score.
 
 Ratings must only be supplied after an actual human review. A record with non-empty ratings and human_review: not-reviewed is rejected. The template intentionally leaves ratings empty; replace them with assessed 1–5 values only after reviewing the original response.
