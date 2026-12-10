@@ -238,6 +238,29 @@ class ProjectMemoryPackageTests(unittest.TestCase):
         self.assertIn("Only include work actually completed and verified.", status)
         self.assertIn("Planned commands remain Not run", status)
 
+    def test_final_acceptance_register_counts_and_runtime_limits_are_consistent(self):
+        cases = json.loads(CASES_FILE.read_text(encoding="utf-8"))["cases"]
+        project_cases = [case for case in cases if case.get("skill") == "project-memory"]
+        self.assertEqual(len(cases), 57)
+        self.assertEqual(len(project_cases), 23)
+        self.assertEqual(sum(case["kind"] == "positive" for case in project_cases), 11)
+        self.assertEqual(sum(case["kind"] == "boundary" for case in project_cases), 12)
+
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        evaluation_guide = (ROOT / "evals" / "README.md").read_text(encoding="utf-8")
+        acceptance = (ROOT / "docs" / "project-memory-acceptance.md").read_text(encoding="utf-8")
+        compatibility = (ROOT / "docs" / "agent-compatibility.md").read_text(encoding="utf-8")
+
+        self.assertIn("57 positive/boundary scenario definitions", readme)
+        self.assertIn("23 focused scenarios", readme)
+        self.assertIn("57 scenario definitions", evaluation_guide)
+        self.assertIn("23 focused scenarios", evaluation_guide)
+        self.assertIn("other 17 canonical Skills remain frozen", acceptance)
+        self.assertIn("not runtime certification", acceptance.lower())
+        for host in ("Codex", "Claude Code CLI", "OpenCode", "Cursor", "VS Code Copilot harness", "Antigravity CLI"):
+            with self.subTest(host=host):
+                self.assertIn(host, compatibility)
+
     def test_project_memory_has_balanced_positive_and_boundary_evaluations(self):
         cases = json.loads(CASES_FILE.read_text(encoding="utf-8"))["cases"]
         project_cases = [case for case in cases if case.get("skill") == "project-memory"]
