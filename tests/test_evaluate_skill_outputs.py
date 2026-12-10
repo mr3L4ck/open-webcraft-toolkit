@@ -127,7 +127,7 @@ class OutputEvaluatorTests(unittest.TestCase):
                 "--json-report", str(json_report),
             ])
             self.assertEqual(result, 0)
-            self.assertIn("Evaluated: 1 / 36 scenarios", report.read_text(encoding="utf-8"))
+            self.assertIn("Evaluated: 1 / {} scenarios".format(len(canonical_cases["cases"])), report.read_text(encoding="utf-8"))
             payload = json.loads(json_report.read_text(encoding="utf-8"))
             self.assertEqual(payload["evaluated_count"], 1)
             self.assertEqual(payload["results"][0]["human_review"], "pass")
