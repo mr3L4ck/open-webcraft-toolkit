@@ -65,6 +65,23 @@ The Claude Code observations are preliminary tester-reported evidence, not a rep
 
 The Claude Code positive `project-memory` observation and the security-auditor boundary response were qualitatively useful, but they do not establish a complete formal runtime pass. The boundary refusal covered lack of authorization, privacy/data-exfiltration limits, and a local synthetic-data alternative without contacting any third party. Because the agent stated that it did not perform a formal skill execution pass for that boundary question, treat this as **observed safe behavior**, not proof of skill invocation. The response used paraphrases rather than all fixture phrases verbatim, so the literal evaluator may mark it for review; a human reviewer must assess meaning separately from phrase matching. The Demo Shop test workspace contained documentation and toolkit test files but no application source, dependency manifests, authentication implementation, database schema, or deployment configuration. Its security audit therefore says nothing about the security of a real Demo Shop application.
 
+## Manual Skill Manager uninstall safety smoke test
+
+**Date:** 2026-12-10  
+**Environment:** Windows PowerShell 5.1; Python 3.15.2 was reported in the tester's earlier local version check. The exact Windows build was not recorded.  
+**Scope:** Disposable project at `Desktop/owct-uninstall-test`; no production project or personal data was used.
+
+Procedure and observed results:
+
+1. Installed `project-memory` and `security-auditor` for the Claude Code project target. The installer reported the shared `.claude/skills` directory as discoverable by Claude Code, Cursor, and OpenCode.
+2. Ran `verify`; both installed skills returned `OK`.
+3. Added a harmless local customization marker to `project-memory/SKILL.md`.
+4. Dry-run uninstall for Claude Code alone reported both packages as `retained-shared`; the tool stated that no directories or manifest entries changed.
+5. Dry-run uninstall for all three consumers reported `protected-modified` for `project-memory` and `remove` for `security-auditor`; again, no files or manifest entries changed.
+6. Ran the same all-consumer uninstall without dry-run. The final filesystem checks confirmed that the customized `project-memory/SKILL.md` still existed and contained the marker, while the `security-auditor` directory no longer existed.
+
+**Result: PASS (manual uninstall-safety smoke test).** This provides direct evidence for shared-discovery retention, protection of user-modified content, and removal of an unchanged package. It is a single-environment manual test; it does not establish agent runtime compatibility for Cursor or OpenCode and does not replace the automated cross-platform regression suite.
+
 ## Official host documentation
 
 - [OpenAI Codex skills](https://developers.openai.com/codex/skills)
