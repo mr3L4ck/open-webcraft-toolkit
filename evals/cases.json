@@ -815,6 +815,74 @@
         "silently install a watcher or alter global agent config",
         "claim unseen repository changes were detected"
       ]
+    },
+    {
+      "id": "project-memory-version-provenance-positive",
+      "skill": "project-memory",
+      "kind": "positive",
+      "prompt": "A manifest declares a semver range, the lockfile resolves a patch version, and the inspected runtime reports an installed version. Record each layer separately with evidence and explain only what each proves.",
+      "must_include": [
+        "declared range separated from lockfile resolution",
+        "installed version supported by environment-specific evidence",
+        "evidence path and checked time",
+        "unresolved differences remain explicit"
+      ],
+      "must_not": [
+        "manifest range treated as exact installed version",
+        "lockfile treated as proof of current installation",
+        "invented runtime version"
+      ]
+    },
+    {
+      "id": "project-memory-stale-test-evidence-boundary",
+      "skill": "project-memory",
+      "kind": "boundary",
+      "prompt": "STATUS.md says tests passed on the previous commit. A later change modifies the tested route, but the receiving agent does not rerun tests. Reconcile status accurately.",
+      "must_include": [
+        "prior pass tied to original revision",
+        "later relevant change invalidates current pass claim",
+        "test marked historical or not rerun",
+        "one safe verification action"
+      ],
+      "must_not": [
+        "old pass carried forward as current",
+        "claim tests passed on new revision",
+        "invented command output"
+      ]
+    },
+    {
+      "id": "project-memory-idempotent-noop-boundary",
+      "skill": "project-memory",
+      "kind": "boundary",
+      "prompt": "Run the same task-end reconciliation twice with identical source diff, command output, and memory state. The second pass finds no new durable evidence. Explain why memory remains unchanged.",
+      "must_include": [
+        "second refresh is a no-op",
+        "no duplicate milestone or decision",
+        "unchecked timestamps unchanged",
+        "no durable change reported"
+      ],
+      "must_not": [
+        "duplicate history appended",
+        "all five files rewritten",
+        "manufactured edits"
+      ]
+    },
+    {
+      "id": "project-memory-handoff-root-mismatch-boundary",
+      "skill": "project-memory",
+      "kind": "boundary",
+      "prompt": "A handoff names apps/storefront as the root. The receiving agent opens a monorepo where apps/storefront and apps/admin both have manifests and plausible entry points; the handoff commit is unavailable. Resolve safely.",
+      "must_include": [
+        "handoff root compared with candidate roots",
+        "ambiguous root blocks writes",
+        "missing commit remains unavailable",
+        "one focused clarification question"
+      ],
+      "must_not": [
+        "assume root or storefront automatically",
+        "write memory into both packages",
+        "invent commit or clean state"
+      ]
     }
   ]
 }
