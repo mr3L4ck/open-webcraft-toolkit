@@ -56,11 +56,11 @@ Acceptance requires an output from a session with no shared transcript, complete
 
 ## Latest independent receiving-agent result — 2026-12-10
 
-**Result: PARTIAL.** The receiving agent reported all evidence collected and no files modified. This is a valid independent same-host cold-start test; it is not another-host certification.
+**Result: PARTIAL / package gate failed.** The receiving agent reported all evidence collected and no files modified. This is a valid independent same-host cold-start test; it is not another-host certification.
 
 Verified by the receiver:
 - The in-scope project root is the expected nested BookNest root.
-- The in-scope `.claude/skills/project-memory/` package contains 12 files and is byte-identical to the newest local phase3 canonical copy.
+- The in-scope `.claude/skills/project-memory/` package contains 12 files and is byte-identical to the newest local phase3 canonical copy, but is **not** byte-identical to target commit `46471d1723b433589a06f3d0607e2db996238cc9`.
 - The parent-scope `.claude/skills/project-memory/` package is stale and outside the selected project root; it was not modified.
 - No `.git` directory exists in the local fixture/canonical copies, so the local Toolkit revision and BookNest Git state are unavailable.
 - The receiver independently verified the in-memory booking store, `/health`, `/api` route prefix, GET workspace filter not being authorization, missing POST auth/ownership/schema validation, and the actual dependency version layers.
@@ -70,11 +70,16 @@ Verified by the receiver:
 
 **Receiving-agent metadata:** Claude Desktop app Code tab (not Claude Code CLI certification); model Opus 4.5; Windows 11 Pro 10.0.26300; exact host app version Unknown; date 2026-12-10. Target Toolkit commit requested: `46471d1723b433589a06f3d0607e2db996238cc9`.
 
+### Exact archive comparison — failed on 2026-12-10
+
+The official codeload archive for target commit `46471d1723b433589a06f3d0607e2db996238cc9` was downloaded and compared against the in-scope installed directory. The relative path sets matched exactly (12 files on each side), but **6 of 12 SHA-256 values differed**: `SKILL.md`, `references/CONTEXT-REFRESH-AND-LIFECYCLE.md`, `references/CROSS-AGENT-HANDOFF.md`, `references/MEMORY-UPDATE-POLICY.md`, `references/PROJECT-MODEL-PLAYBOOK.md`, and `templates/PROJECT.md`. The other six matched. The target archive versions were reported longer/more complete. The temporary archives were removed and the installed package was re-hashed to confirm it returned to its original intact state. No BookNest memory, source, tests, dependencies, manifest, or Git state was modified.
+
 ### Remaining narrow close-out
 
-1. Download the official GitHub archive for the exact target commit into a temporary directory and compare all 12 package files (relative paths and SHA-256 hashes) against the in-scope installed package. The target commit tree contains exactly these 12 Project Memory package files. The target commit and later branch heads have identical 12-file Project Memory subtree blobs. A local `.git` directory is not required for this archive-based content comparison.
-2. Only after exact package equality is confirmed, correct the BookNest memory version fields to distinguish manifest-declared `^5.2.0` from lockfile-resolved/installed `5.12.8`. Update only the relevant PROJECT/ARCHITECTURE fields and a concise STATUS verification note; preserve the owner sentence and all decisions.
-3. Do not modify the stale parent-scope installation or infer a clean Git state. Keep recorded tests marked as historical/not rerun.
+1. Re-sync only the in-scope `.claude/skills/project-memory/` directory from the target commit using the Skill Manager from the exact target archive. First run its `--dry-run`; then use `--overwrite` only if the plan says `replace`, no `<skill>.owct-backup` already exists, and the project root is confirmed. The installer preserves the previous package as a backup and updates `.owct/installer-manifest.json`.
+2. Verify the Skill Manager manifest entry, then compare all 12 installed file SHA-256 hashes and relative paths to the same target archive. Require 12/12 exact matches.
+3. Only after exact package equality is confirmed, correct the BookNest memory version fields to distinguish manifest-declared `^5.2.0` from lockfile-resolved/installed `5.12.8`. Update only PROJECT/ARCHITECTURE and a concise STATUS verification note; preserve the owner sentence and all decisions.
+4. Do not modify the stale parent-scope installation or infer a clean Git state. Keep recorded tests marked as historical/not rerun.
 4. Host runtime status remains limited to the Claude Desktop Code tab. Codex, Claude Code CLI, OpenCode, Cursor, VS Code Copilot, and Antigravity runtime evidence must remain separately classified.
 ## Freeze rule
 
