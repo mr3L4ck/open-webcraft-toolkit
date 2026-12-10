@@ -93,7 +93,7 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 ## Active skill and status
 
 - **Active skill:** `project-memory`
-- **Status:** Audit completed; first Project Memory upgrade batch implemented; CI/runtime/human acceptance pending.
+- **Status:** Project Memory upgrade and dedicated regression batch implemented; full CI matrix passed on `1e0f08cf23098cfa64bf4bd0480815e9645a24c9` (run [#48651433707](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48651433707)); independent Claude Desktop Code-tab cold-start handoff returned PARTIAL; exact local package/archive comparison, targeted BookNest memory correction, actual diff review, and remaining host runtime evidence are pending.
 - **Frozen skills:** None of the 18 has passed the new programme-level acceptance gate yet. Existing preliminary runtime observations are retained as evidence but are not treated as a freeze.
 - **Other 17 skills:** Frozen from incidental edits while `project-memory` is active.
 
