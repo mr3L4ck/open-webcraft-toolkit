@@ -228,7 +228,7 @@ A task passes only when applicable criteria are met:
 10. Hand-off states what is verified, unknown, and the next safe action.
 11. Works for human-built and AI-generated/vibe-coded projects without assuming either origin is safe or correct.
 
-## Worked examples
+## Worked Example
 
 ### Existing human-built or AI-generated application
 
