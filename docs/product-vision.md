@@ -22,8 +22,8 @@ The intended setup experience is:
 
 1. The agent checks whether the toolkit is already available in the current workspace. If not, it obtains the public repository only after the host permits the necessary network operation.
 2. The setup flow identifies the active host from reliable host context. If it cannot identify the host confidently, it asks one concise question instead of guessing.
-3. It explains the selected installation scope and target paths. Project-level installation is the safe default; user-level installation is an explicit option.
-4. It previews the changes, installs all 18 canonical skills to the correct host discovery location, and verifies the result.
+3. **Global/user-level installation is the default and primary experience.** The 18 skills are installed once into the selected agent's user-level discovery directory, so they are available across the user's projects. Project-level installation remains an explicit advanced alternative only when requested.
+4. It previews the changes, installs all 18 canonical skills to the correct user-level host discovery location, and verifies the result.
 5. It reports the host, scope, installed skill count, destination, verification results, and any limitation.
 6. Re-running setup is idempotent. It must not duplicate packages, overwrite user changes without explicit authorization, or remove files it does not own.
 
@@ -105,7 +105,7 @@ The setup layer should have a host-specific or reliably detected entry path, wit
 
 ## Safety and reliability requirements
 
-- Default to project-scoped installation; offer user-scoped installation as an explicit choice.
+- Default to global/user-level installation so skills are available across projects; retain project-scoped installation only as an explicit alternative.
 - Preview filesystem changes before applying them.
 - Preserve user-modified or unowned files.
 - Provide a tested restore/rollback path for guarded replacements, including consistent ownership-manifest state.
@@ -133,17 +133,18 @@ No skill or host should be called production-ready solely because its Markdown f
 ### P0 — Establish a dependable foundation
 
 - Correct the documented and implemented backup/restore contract. Add an explicit, tested rollback operation that restores both package files and matching manifest metadata, or clearly limit and rename the feature until this is supported.
-- Add an agent-driven setup entry flow that can obtain the repository, identify the host safely, preview installation, install all 18 skills, and verify them.
-- Keep project scope as the default and offer user scope explicitly.
+- Add an agent-driven setup entry flow that can obtain the repository, identify the host safely, preview installation, install all 18 skills globally at user scope, and verify them.
+- Make global/user-level setup the standard path; keep project scope as an explicit advanced alternative.
 - Test setup and recovery on clean disposable projects.
 
 ### P1 — Professionalize the 18 skills, one at a time
 
-- Define and enforce the shared skill quality standard.
-- Review each skill against its actual domain responsibilities.
-- Expand weak or generic workflows into actionable, evidence-driven procedures and domain-specific deliverables.
-- Add relevant templates, references, examples, positive tests, boundary tests, and acceptance criteria.
-- Run and review each skill before moving it to the completed state.
+- Audit all 18 skills and define a dependency-aware development order before editing them.
+- Develop exactly one skill at a time. Only the active skill's canonical file, supporting resources, and dedicated tests/evals may change in that work cycle; the other 17 skills remain frozen and untouched.
+- Expand the active skill into an evidence-driven, domain-specific professional capability, with reusable deliverables, failure handling, practical examples, and concrete acceptance tests.
+- Validate the active skill against both AI-generated/vibe-coded projects and human-built existing projects where applicable.
+- Freeze a skill only after its dedicated tests, boundary checks, real-agent invocation, and human review pass. Record the completed revision and evidence.
+- Reopen a frozen skill only through an explicit, documented change request with regression testing.
 - Keep the canonical source in `skills/<skill-id>/`.
 
 ### P2 — Make orchestration genuinely useful
