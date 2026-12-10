@@ -243,6 +243,22 @@ Do not force a full five-file rewrite after every task. Avoid noisy updates when
 
 See references/CROSS-AGENT-HANDOFF.md for the handoff structure.
 
+## Bundled resources
+
+These paths are relative to this Skill's installed directory. Read the relevant resource when its workflow applies; do not copy bundled resources into the project root or overwrite existing project memory.
+
+- `templates/README.md` — how to use the project-memory templates.
+- `templates/PROJECT.md` — project profile template.
+- `templates/ARCHITECTURE.md` — architecture notes template.
+- `templates/DECISIONS.md` — append-only decision log template.
+- `templates/STATUS.md` — operational status and handoff template.
+- `templates/SECURITY.md` — sanitized security context template.
+- `references/MEMORY-UPDATE-POLICY.md` — routine update autonomy and owner-approval matrix.
+- `references/PROJECT-INSPECTION-CHECKLIST.md` — bounded evidence-discovery checklist.
+- `references/CROSS-AGENT-HANDOFF.md` — provider-neutral handoff structure.
+
+The copies under `templates/project-memory/` at the repository root are maintainer-facing mirrors. When installed, use the files bundled beside this `SKILL.md`.
+
 ## Memory file contract
 
 ### PROJECT.md
