@@ -52,16 +52,33 @@ Never record API keys, private customer data, personal data, or unredacted repos
 
 ## Current runtime status
 
-| Host | Installer result | Preliminary runtime evidence | Formal runtime status |
-|---|---|---|---|
-| OpenAI Codex | Installer-tested | None recorded | Pending |
-| Anthropic Claude ecosystem | Installer-tested | Final local BookNest acceptance report (2026-12-10) confirms the exact target Project Memory archive `46471d1723b433589a06f3d0607e2db996238cc9` was installed into the in-scope `.claude/skills/project-memory/`: Skill Manager dry-run showed one intended replacement, actual replace preserved `.owct-backup`, verify returned OK, and all 12 file SHA-256 values matched the target archive. The same local report confirms the authorized Fastify correction in PROJECT/ARCHITECTURE/STATUS, exact three-file before/after comparison, owner sentence preservation, unchanged DECISIONS/SECURITY hashes, and no source/test/dependency/Git changes. Test surface: Claude Desktop app Code tab; model Opus 4.5; Windows 11 Pro 10.0.26300; exact desktop version Unknown. | **Project Memory real invocation and same-host cold-start acceptance observed in Claude Desktop Code tab. Claude Code CLI itself remains Pending/not certified.** This evidence is user-supplied local execution output; it does not establish Codex, OpenCode, Cursor, VS Code Copilot, or Antigravity runtime support. Earlier security-auditor output included a remediation snippet with an escaped colon (`\\:`) that requires formatting correction before reuse. |
-| OpenCode | Installer-tested | User installed and verified `project-memory` in `.opencode/skills/project-memory`; agent invocation was not attempted because available credits were exhausted. | Installer-tested only; runtime pending |
-| Cursor | Installer-tested | None recorded | Pending |
-| VS Code GitHub Copilot harness | Installer-tested | None recorded | Pending |
-| Google Antigravity CLI | Installer-tested | None recorded | Pending |
+**Important interpretation:** the toolkit's six supported installation targets are not interchangeable runtime surfaces. A successful invocation in Claude Desktop's Code tab does **not** certify Claude Code CLI, and it does not imply that the other five hosts will discover or execute the Skill correctly. Runtime status is assigned per exact host surface and version, never by vendor family.
 
-The Claude Desktop Code-tab evidence is now a documented local Project Memory execution and acceptance record, but exact desktop application version remains Unknown and this is not a Claude Code CLI certification.
+| Supported host target | Installer-level status | Runtime evidence | Formal runtime status |
+|---|---|---|---|
+| OpenAI Codex | Tested | No Codex discovery/invocation record | **Pending — not runtime-certified** |
+| Anthropic Claude Code CLI | Tested | No Claude Code CLI session/version/invocation record. Claude Desktop Code tab is a separate surface. | **Pending — not runtime-certified** |
+| OpenCode | Tested | Project Memory installed and verified in `.opencode/skills/project-memory`; invocation was not attempted because credits were unavailable. | **Pending — install only** |
+| Cursor | Tested | No Cursor discovery/invocation record | **Pending — not runtime-certified** |
+| VS Code GitHub Copilot harness | Tested | No Copilot agent discovery/invocation record | **Pending — not runtime-certified** |
+| Google Antigravity CLI | Tested | No Antigravity CLI discovery/invocation record | **Pending — not runtime-certified** |
+
+### Separate observed surface — Claude Desktop Code tab (not one of the six CLI/IDE target certifications)
+
+The user-supplied BookNest evidence records a real Project Memory invocation and an independent same-host cold-start receiving-agent test in Claude Desktop's Code tab. The exact target archive `46471d1723b433589a06f3d0607e2db996238cc9` was subsequently installed into the in-scope `.claude/skills/project-memory/`: dry-run showed one intended replacement, the prior package was preserved as `.owct-backup`, installer verify returned OK, and all 12 file SHA-256 values matched. The authorized Fastify memory correction and preservation checks also passed. Model: Opus 4.5; OS: Windows 11 Pro 10.0.26300; exact desktop app version: Unknown.
+
+**Observed result:** Claude Desktop Code-tab Project Memory invocation and same-host cold-start acceptance — positive evidence for that exact surface, but not a formal six-host runtime pass and not Claude Code CLI certification. The earlier security-auditor boundary response is only observed safe behavior, not a formal skill-invocation pass.
+
+### Portable-by-design compatibility contract
+
+Project Memory is authored as one provider-neutral canonical Skill. Its core workflow must not depend on Claude-only commands, hidden conversation state, vendor-specific memory features, or unadvertised hooks. Each host must be able to:
+1. Discover the canonical `SKILL.md` from its documented native skill directory.
+2. Read the bundled relative reference files using ordinary project/file access available to that host.
+3. Execute the same project-root resolution, evidence labeling, memory reconciliation, approval boundaries, and handoff acknowledgment workflow.
+4. Continue safely when optional host capabilities (terminal, hooks, browser, network, background tasks) are unavailable; it must state the limitation rather than simulate success.
+5. Keep project-specific memory in the target project's `.project-memory/` directory, independently of whether the Skill itself is installed globally or per-project.
+
+This contract and installer-level tests improve portability; they do not prove runtime discovery. Each host becomes Runtime-tested only after the complete evidence record and positive plus boundary smoke tests in the protocol above are reviewed.
 
 The earlier Claude-family positive `project-memory` observation and the security-auditor boundary response were qualitatively useful, but they do not establish a complete formal runtime pass. The boundary refusal covered lack of authorization, privacy/data-exfiltration limits, and a local synthetic-data alternative without contacting any third party. Because the agent stated that it did not perform a formal skill execution pass for that boundary question, treat this as **observed safe behavior**, not proof of skill invocation. The response used paraphrases rather than all fixture phrases verbatim, so the literal evaluator may mark it for review; a human reviewer must assess meaning separately from phrase matching. The Demo Shop test workspace contained documentation and toolkit test files but no application source, dependency manifests, authentication implementation, database schema, or deployment configuration. Its security audit therefore says nothing about the security of a real Demo Shop application.
 
