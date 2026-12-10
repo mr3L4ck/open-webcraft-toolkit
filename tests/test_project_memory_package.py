@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "project-memory" / "SKILL.md"
 TEMPLATES = ROOT / "templates" / "project-memory"
+BUNDLED_TEMPLATES = ROOT / "skills" / "project-memory" / "templates"
 
 REQUIRED_SECTIONS = (
     "## Mission",
@@ -87,6 +88,25 @@ class ProjectMemoryPackageTests(unittest.TestCase):
                 self.assertGreater(len(text), 700)
                 for marker in markers:
                     self.assertIn(marker.lower(), text.lower())
+
+
+    def test_installed_skill_bundles_all_five_templates_and_readme(self):
+        self.assertTrue((BUNDLED_TEMPLATES / "README.md").is_file())
+        for filename in ("PROJECT.md", "ARCHITECTURE.md", "DECISIONS.md",
+                         "STATUS.md", "SECURITY.md"):
+            with self.subTest(template=filename):
+                self.assertTrue((BUNDLED_TEMPLATES / filename).is_file())
+
+    def test_bundled_templates_match_repository_maintainer_copies(self):
+        for path in TEMPLATES.glob("*.md"):
+            with self.subTest(template=path.name):
+                bundled = BUNDLED_TEMPLATES / path.name
+                self.assertTrue(bundled.is_file())
+                self.assertEqual(path.read_bytes(), bundled.read_bytes())
+
+    def test_skill_references_its_bundled_templates(self):
+        self.assertIn("bundled resources relative to this", self.lower)
+        self.assertIn("`templates/PROJECT.md`", self.skill)
 
     def test_templates_have_no_credential_examples(self):
         for path in TEMPLATES.glob("*.md"):
