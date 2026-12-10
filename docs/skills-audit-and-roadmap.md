@@ -1,0 +1,100 @@
+# 18-Skill Audit and Sequential Development Register
+
+**Audit basis:** Direct review of all 18 canonical `skills/<id>/SKILL.md` files on the feature branch as of 2026-12-10. This is a repository-content audit, not a claim that every skill has been executed or independently quality-certified.
+
+## Audit conclusion
+
+All 18 skills are real, distinct starting packages. Each reviewed file has a mission, usage guidance, workflow, safety rules, deliverables, inputs, output contract, acceptance criteria, and a worked example. Most also contain meaningful domain-specific safeguards. This is substantially more than a list of names.
+
+However, the current files are still compact instruction briefs. Their common structure does not yet establish expert-level performance. The repository has 36 positive/boundary scenario definitions, but those are not completed agent executions and do not prove task quality. There are not yet adequate real-world, framework-diverse, multi-step execution records to call the 18 skills professionally complete.
+
+## Skill-by-skill audit
+
+The assessments below identify useful existing strengths and the main development work still required. “Gap” means an area to strengthen and test; it does not imply that the skill is unusable.
+
+| Skill | Existing strengths observed | Main development focus |
+|---|---|---|
+| `project-memory` | Verifies memory against source/Git, keeps dated decisions and status, protects secrets, and defines five portable Markdown artifacts. | Define distinct onboarding paths for greenfield, existing, and partially documented projects; robust idempotent updates; conflict/stale-fact handling; append/supersede decision policy; templates and concrete file examples; verify that one agent can hand off to another without inventing context. |
+| `architecture-diagrams` | Requires source inspection, verified/inferred/proposed labels, Mermaid source, trust boundaries, and open questions. | Add repeatable diagram selection rules, richer patterns for monoliths, services, queues, auth, data flow, deployment, and failure paths; renderer validation/fallback; larger-system decomposition and source-to-diagram traceability. |
+| `database-backend-architect` | Covers data ownership, tenant authorization, constraints, API boundaries, transactions, query concerns, migrations, and regression tests. | Add concrete patterns for relational/document databases and common ORM styles; authorization matrix examples; migration preflight and recovery playbooks; concurrency, tenancy, indexing, data lifecycle, and migration test scenarios. |
+| `security-auditor` | Strong authorization boundaries, trust/data mapping, broad web risk categories, safe evidence, severity/confidence, and retesting. | Add repeatable framework-aware inspection/testing playbooks, finding evidence templates, severity rationale, false-positive handling, dependency/config review procedures, and safe validation examples without widening authorization. |
+| `automated-qa-testing` | Risk-based testing, baseline, regression, isolation, exact command/result reporting, and environment/data safety. | Add actionable stack-specific test discovery, unit/integration/API/browser E2E and visual test patterns, fixtures/factories, flaky test triage, CI integration, accessibility/security test links, and release exit criteria. |
+| `ux-accessibility-auditor` | Covers task journeys, semantics, keyboard/focus, contrast, reflow, reduced motion, validation, and WCAG 2.2 AA as a target rather than certification. | Add reproducible manual and assistive-technology test protocols, component/state matrices, responsive breakpoints, evidence capture, severity model, browser/AT coverage, and retest reporting. |
+| `ai-humanizer` | Connects visual choices to real screens, reusable tokens, existing behavior, responsive states, and interaction checks. | Sharpen separation from accessibility auditing; add a repeatable critique rubric, design-system/token migration patterns, component-level implementation steps, content density guidance, and before/after evidence requirements. |
+| `performance-optimizer` | Starts with measurements, distinguishes lab from field data, targets real bottlenecks, and demands comparable retesting. | Add practical profiling recipes and fallbacks by common browser/framework/build stack; metric interpretation, attribution, bundle/asset/server analysis, caching/CDN trade-offs, budgets, and reproducible before/after reports. |
+| `seo-geo-optimizer` | Covers technical crawl/indexing, metadata, structured data, locale handling, search guidance, and labels GEO hypotheses. | Add route-crawl and rendering procedures, robots/canonical/hreflang/schema validation cases, content quality checks, migration playbooks, Search Console evidence handling, and explicit no-tool/partial-crawl fallbacks. |
+| `api-documentation-engineer` | Insists on implementation-derived API truth, auth/permissions, schemas, errors, OpenAPI, synthetic examples, and validation. | Add source-framework adapters, schema/handler traceability, OpenAPI version and breaking-change workflow, security review links, contract-diff CI, examples tested against actual endpoints, and unpublished/internal API handling. |
+| `devops-deployment-engineer` | Covers environment separation, CI permissions, secrets, rollout, migration sequencing, health checks, and recovery. | Add reusable pipeline/release patterns, build provenance, deployment verification and rollback drills, provider-neutral then provider-specific recipes, environment parity, artifact promotion, and approval evidence. |
+| `maintenance-monitoring-engineer` | Includes indicators, alert ownership, redaction, backup/restore, dependency maintenance, incidents, and RPO/RTO honesty. | Add runbook templates, actionable alert design examples, SLI/SLO calculation, restore-drill evidence, incident roles/comms, backup threat model, recovery exercises, and maintenance calendar outputs. |
+| `ip-protection` | Correctly treats browser-delivered code as inspectable, redacts secrets, distinguishes public keys, and separates technical review from legal conclusions. | Add artifact/history/source-map inspection procedures, safe secret scanning and validation, asset/license provenance records, exposure severity, remediation ownership, and post-fix verification workflows. |
+| `competitor-intelligence` | Requires current sources, dated evidence, direct/indirect distinctions, sampling limits, customer-problem clusters, and validation steps. | Add repeatable research matrices, source-quality/confidence rubric, review sampling/coding method, geography/segment comparisons, change tracking, evidence freshness, and concise strategic synthesis. |
+| `product-naming` | Uses distinct naming territories, pronunciation/language checks, source-dated domain/trademark research limits, and a scorecard. | Add target-language screening worksheets, confusing-similarity taxonomy, evidence registers by jurisdiction/class, domain registrar evidence, candidate elimination rules, and a customer recall test plan. |
+| `brand-identity` | Provides three strategic territories, accessible token roles, typography/voice, logo concept guidance, and developer handoff. | Add more precise design-system mapping, responsive/light-dark token application, scalable logo specification, component examples, real asset provenance, implementation validation, and measurable differentiation review. |
+| `saas-monetization-architect` | Separates billing state from entitlements; covers lifecycle states, idempotency, webhooks, reconciliation, retries, and post-cancellation data. | Add executable state/event matrices, permission enforcement examples, provider adapter boundaries, proration/tax responsibility boundaries, failure/replay tests, pricing validation methods, and billing-to-entitlement reconciliation procedures. |
+| `analytics-conversion-optimizer` | Defines decision-linked events, data minimization, funnels, experiments, guardrails, and statistical caution. | Add event-schema/versioning examples, consent-aware implementation patterns, identity/attribution edge cases, data QA, experiment power/decision limitations, provider-neutral adapters, and privacy-retention test plans. |
+
+## Shared gaps to address across the programme
+
+These cross-cutting gaps should be addressed inside the active skill only when relevant; they do not authorize mass-editing all 18 files.
+
+1. **Greenfield and existing-project parity:** Instructions should distinguish a new build (no implementation exists) from an existing human-built or AI-generated project. They must inspect before replacing and avoid treating missing files as defects when a project is intentionally greenfield.
+2. **Concrete execution:** Each skill needs actionable procedures, decision points, expected evidence, example artifacts, and fallbacks—not just advice to “inspect” or “review.”
+3. **Capability-aware behavior:** State which host tools are needed (filesystem, terminal, browser, network, image, etc.), how to request permission, and how to continue honestly when a capability is absent.
+4. **Completion discipline:** Distinguish proposed, approved, implemented, tested, and verified work. Never report a planned action as completed.
+5. **Domain-specific tests:** A positive and a boundary prompt are only a beginning. Add regression, malformed/incomplete input, tool-unavailable, partial-project, adversarial-input, and cross-skill hand-off cases where relevant.
+6. **Real execution evidence:** Record actual host/model/version/OS/toolkit revision, redacted transcript, objective review, test evidence, and known limitations. Mechanical phrase matching alone is not quality certification.
+7. **Human-built and vibe-coded codebases:** Validate with both project origins. Quality criteria should be based on application behavior and evidence, not assumptions about how code was authored.
+
+## Sequential development order
+
+The order below is a proposed implementation order, not a claim that users must invoke skills in this order. Users remain free to choose any one skill or subset at runtime.
+
+| Order | Skill | Why it is developed at this point | Freeze gate |
+|---:|---|---|---|
+| 1 | `project-memory` | Establishes reliable project context, decisions, and hand-offs for subsequent work; also has preliminary real-host observations to build upon. | Greenfield/existing-project tests, privacy and stale-memory boundaries, cross-agent hand-off, real invocation, human review. |
+| 2 | `architecture-diagrams` | Creates evidence-based system understanding used by backend, security, docs, and operations skills. | Multiple diagram types, source traceability, syntax/render validation, unknowns/failure-path tests. |
+| 3 | `database-backend-architect` | Deepens data and API foundations before security and implementation testing. | Schema/authorization/migration/transaction scenarios, tenant-boundary and recovery tests. |
+| 4 | `security-auditor` | Provides a critical quality gate for real applications and protects the later implementation/launch stages. | Authorized synthetic lab, positive and boundary execution, reproducible findings, regression/retest evidence. |
+| 5 | `automated-qa-testing` | Establishes reliable test design and verification practices for the rest of the toolkit. | Unit/API/E2E/regression strategy, failure/flaky/tool-unavailable cases, real test report. |
+| 6 | `ux-accessibility-auditor` | Establishes behavior, usability, responsive and accessibility acceptance criteria. | Real browser/keyboard/AT evidence, critical journey coverage, WCAG limits accurately stated. |
+| 7 | `ai-humanizer` | Improves visual quality while using UX/accessibility requirements as guardrails. | Real component-level change, visual/responsive review, preserved functionality and tokens. |
+| 8 | `performance-optimizer` | Uses a stable application and test baseline to perform measured optimization. | Comparable baseline/retest, field/lab distinction, no functional/accessibility regressions. |
+| 9 | `seo-geo-optimizer` | Applies discoverability and indexing checks to stable routes/content. | Crawl/metadata/schema/localization evidence and migration/partial-crawl tests. |
+| 10 | `api-documentation-engineer` | Documents implementation and data contracts once API boundaries are well established. | Generated/validated spec, source traceability, tested examples and error/auth contract. |
+| 11 | `devops-deployment-engineer` | Prepares reproducible builds and controlled delivery from verified project configuration. | Safe CI/release gates, artifact evidence, staging and recovery drills. |
+| 12 | `maintenance-monitoring-engineer` | Builds actionable operations and recovery practices around the delivery architecture. | Alert/runbook ownership, restore drill, incident/recovery scenario evidence. |
+| 13 | `ip-protection` | Reviews browser/server exposure, build artifacts, repository history, and asset provenance. | Synthetic secret fixtures, redacted evidence, source map/history cases, license/provenance review. |
+| 14 | `competitor-intelligence` | Develops research rigor for product decisions and evidence-based differentiation. | Dated source corpus, sampling/confidence rubric, reproducible opportunity synthesis. |
+| 15 | `product-naming` | Applies research methodology to candidate names and market/language suitability. | Language checks, dated domain/registry research scope, similarity and uncertainty tests. |
+| 16 | `brand-identity` | Converts validated product/audience positioning into a usable and implementable identity system. | Distinct territories, token implementation, accessibility, responsive and asset checks. |
+| 17 | `saas-monetization-architect` | Designs commercial packaging and robust billing/entitlement behavior. | State/event matrix, idempotent webhook and failure tests, entitlement enforcement boundaries. |
+| 18 | `analytics-conversion-optimizer` | Instruments measurable product outcomes after behavior, events, privacy, and business model are understood. | Event contract, consent/privacy, data QA, experiment decision and statistics boundary tests. |
+
+## One-skill-at-a-time freeze protocol
+
+Only one skill is active at a time.
+
+For each cycle:
+
+1. Record the active skill ID and exact starting commit.
+2. Inspect only that skill, its necessary supporting resources, and relevant tests/evaluation files.
+3. Write the skill-specific acceptance plan before changing the canonical instructions.
+4. Improve the active skill and its supporting material. Do not edit the other 17 canonical skill directories.
+5. Run relevant repository checks plus the active skill's focused tests.
+6. Execute positive, boundary, and realistic task tests on an authorized disposable or human-built project.
+7. Record exact host/model/version/OS/toolkit revision, outputs, evidence, test results, human review, and limitations.
+8. Freeze the skill only when all required gates pass. Record the frozen commit/hash and evidence. If it fails, keep it active and fix it; do not move on.
+9. Start the next skill only after the freeze record is complete.
+
+A frozen skill is not casually changed during another skill's cycle. Any required correction must be an explicit change request, with impact analysis and regression tests against its freeze evidence.
+
+## Active skill and status
+
+- **Active skill:** `project-memory`
+- **Status:** Audit completed; professional upgrade not yet started.
+- **Frozen skills:** None of the 18 has passed the new programme-level acceptance gate yet. Existing preliminary runtime observations are retained as evidence but are not treated as a freeze.
+- **Other 17 skills:** Frozen from incidental edits while `project-memory` is active.
+
+## Important release rule
+
+Do not merge the preview PR or publish v1.0 merely because the audit and skill files exist. The full release, branding, README polish, license review, installation guide, and host support claims should follow the skill-development programme and use verified evidence. Security and licensing review must still be completed before release; an MIT licence does not grant ownership of third-party assets or waive licence obligations.
