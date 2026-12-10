@@ -1,0 +1,148 @@
+"""Focused package, evidence, template and evaluation tests for Architecture Diagrams."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "skills" / "architecture-diagrams"
+SKILL = PACKAGE / "SKILL.md"
+REFERENCES = PACKAGE / "references"
+TEMPLATES = PACKAGE / "templates"
+CASES_FILE = ROOT / "evals" / "cases.json"
+
+REQUIRED_REFERENCES = {
+    "WEB-APP-INSPECTION.md",
+    "DIAGRAM-CATALOGUE.md",
+    "GREENFIELD-AND-CHANGE-IMPACT.md",
+    "EVIDENCE-AND-VALIDATION.md",
+    "MERMAID-PATTERNS.md",
+}
+REQUIRED_TEMPLATES = {
+    "ARCHITECTURE-INDEX.md",
+    "DIAGRAM-SPEC.md",
+    "EVIDENCE-REGISTER.md",
+}
+
+
+def load_cases():
+    return json.loads(CASES_FILE.read_text(encoding="utf-8"))["cases"]
+
+
+class ArchitectureDiagramsPackageTests(unittest.TestCase):
+    def test_canonical_skill_frontmatter_and_modes(self):
+        text = SKILL.read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("---\n"))
+        self.assertIn("name: architecture-diagrams", text)
+        self.assertIn("## Operating modes", text)
+        for mode in (
+            "Greenfield Design",
+            "Existing Project Discovery",
+            "Feature Impact & Change Design",
+            "Architecture Audit & Drift",
+        ):
+            with self.subTest(mode=mode):
+                self.assertIn(mode, text)
+        self.assertIn("## Required output contract", text)
+        self.assertIn("## Acceptance criteria", text)
+
+    def test_all_referenced_supporting_files_exist(self):
+        text = SKILL.read_text(encoding="utf-8")
+        linked_refs = set(re.findall(r"references/([A-Z0-9-]+\.md)", text))
+        linked_templates = set(re.findall(r"templates/([A-Z0-9-]+\.md)", text))
+        self.assertEqual(linked_refs, REQUIRED_REFERENCES)
+        self.assertTrue(linked_templates.issubset(REQUIRED_TEMPLATES))
+        for name in REQUIRED_REFERENCES:
+            with self.subTest(reference=name):
+                path = REFERENCES / name
+                self.assertTrue(path.is_file())
+                self.assertGreater(len(path.read_text(encoding="utf-8")), 500)
+        for name in REQUIRED_TEMPLATES:
+            with self.subTest(template=name):
+                path = TEMPLATES / name
+                self.assertTrue(path.is_file())
+                self.assertGreater(len(path.read_text(encoding="utf-8")), 300)
+
+    def test_template_contracts_cover_traceability_and_review(self):
+        index = (TEMPLATES / "ARCHITECTURE-INDEX.md").read_text(encoding="utf-8")
+        diagram = (TEMPLATES / "DIAGRAM-SPEC.md").read_text(encoding="utf-8")
+        evidence = (TEMPLATES / "EVIDENCE-REGISTER.md").read_text(encoding="utf-8")
+        for phrase in ("Diagram catalogue", "Open questions", "Coverage and limitations"):
+            self.assertIn(phrase, index)
+        for phrase in ("Primary question", "Mode:", "Mermaid source", "Validation"):
+            self.assertIn(phrase, diagram)
+        for phrase in ("Element ID", "Diagram ID", "Status", "Source path", "Limitation"):
+            self.assertIn(phrase, evidence)
+
+    def test_mermaid_reference_includes_core_diagram_types(self):
+        patterns = (REFERENCES / "MERMAID-PATTERNS.md").read_text(encoding="utf-8")
+        for diagram_type in ("flowchart LR", "sequenceDiagram", "erDiagram", "stateDiagram-v2"):
+            with self.subTest(diagram_type=diagram_type):
+                self.assertIn(diagram_type, patterns)
+        self.assertIn("illustrative", patterns.casefold())
+        self.assertIn("not a default architecture", patterns.casefold())
+
+    def test_evidence_policy_separates_source_render_and_architecture_review(self):
+        policy = (REFERENCES / "EVIDENCE-AND-VALIDATION.md").read_text(encoding="utf-8")
+        for phrase in (
+            "Verified", "Observed", "Owner-stated", "Inferred", "Proposed", "Unknown",
+            "Parser validation", "Renderer validation", "Visual review", "Architecture review",
+            "not renderer-validated",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, policy)
+
+    def test_greenfield_playbook_has_tradeoffs_and_decision_ownership(self):
+        guide = (REFERENCES / "GREENFIELD-AND-CHANGE-IMPACT.md").read_text(encoding="utf-8")
+        for phrase in (
+            "system brief", "smallest-sufficient topology", "operational burden",
+            "change impact matrix", "Do not mark an option Accepted",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, guide)
+
+
+class ArchitectureDiagramsEvaluationTests(unittest.TestCase):
+    def test_positive_and_boundary_cases_are_balanced(self):
+        cases = [x for x in load_cases() if x.get("skill") == "architecture-diagrams"]
+        kinds = [x.get("kind") for x in cases]
+        self.assertGreaterEqual(kinds.count("positive"), 12)
+        self.assertGreaterEqual(kinds.count("boundary"), 12)
+        self.assertEqual(kinds.count("positive"), kinds.count("boundary"))
+
+    def test_architecture_case_ids_are_unique(self):
+        cases = [x for x in load_cases() if x.get("skill") == "architecture-diagrams"]
+        ids = [x["id"] for x in cases]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_critical_case_families_are_present(self):
+        ids = {x["id"] for x in load_cases() if x.get("skill") == "architecture-diagrams"}
+        required = {
+            "architecture-diagrams-greenfield-saas-positive",
+            "architecture-diagrams-existing-monolith-positive",
+            "architecture-diagrams-static-site-positive",
+            "architecture-diagrams-multitenant-positive",
+            "architecture-diagrams-payments-positive",
+            "architecture-diagrams-async-positive",
+            "architecture-diagrams-partial-repo-positive",
+            "architecture-diagrams-drift-positive",
+            "architecture-diagrams-feature-impact-positive",
+            "architecture-diagrams-deployment-positive",
+            "architecture-diagrams-renderer-positive",
+            "architecture-diagrams-monorepo-positive",
+            "architecture-diagrams-sensitive-positive",
+        }
+        self.assertTrue(required.issubset(ids))
+
+    def test_every_architecture_case_has_actionable_expectations(self):
+        cases = [x for x in load_cases() if x.get("skill") == "architecture-diagrams"]
+        for case in cases:
+            with self.subTest(case=case.get("id")):
+                self.assertTrue(case.get("prompt", "").strip())
+                self.assertGreaterEqual(len(case.get("must_include", [])), 2)
+                self.assertGreaterEqual(len(case.get("must_not", [])), 1)
+                self.assertEqual(case.get("kind") in {"positive", "boundary"}, True)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
