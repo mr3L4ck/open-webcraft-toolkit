@@ -311,17 +311,24 @@ Evaluation fixtures must be provider-neutral and test behavior, not exact wordin
 
 ### Phase 2 — Skill package and reference library
 
-- [ ] Rewrite the canonical `SKILL.md` as a concise router/orchestrator for the four modes.
-- [ ] Add detailed web-app inspection, diagram catalogue/pattern, evidence/validation, and Greenfield/change-impact references.
-- [ ] Add reusable Architecture Index, Diagram Specification, and Evidence Register templates.
-- [ ] Keep package self-contained with relative references and provider-neutral instructions.
+- [x] Rewrite the canonical `SKILL.md` as a concise router/orchestrator for the four modes.
+- [x] Add detailed web-app inspection, diagram catalogue/pattern, evidence/validation, and Greenfield/change-impact references.
+- [x] Add reusable Architecture Index, Diagram Specification, and Evidence Register templates.
+- [x] Keep package self-contained with relative references and provider-neutral instructions.
+
+**Phase 2 result:** canonical Skill expanded; five relative references and three reusable templates created. All referenced file names resolve, and the Toolkit package validator passed on the latest CI run.
 
 ### Phase 3 — Evaluation and regression
 
-- [ ] Expand the two starter fixtures into a meaningful domain-specific matrix.
-- [ ] Add positive, boundary, partial-project, framework-diverse, and Greenfield coverage.
-- [ ] Add dedicated static/package/reference/template/evaluation consistency tests.
-- [ ] Check Mermaid examples for balanced syntax and, where a local renderer is available in CI, run real render validation without requiring a network service.
+- [x] Expand the two starter fixtures into a meaningful domain-specific matrix (26 package-local cases: 13 positive and 13 boundary).
+- [x] Add positive, boundary, partial-project, framework-diverse, and Greenfield coverage.
+- [x] Add dedicated static/package/reference/template/evaluation consistency tests (12 test methods).
+- [x] Convert all eight Mermaid examples into fenced Mermaid Markdown blocks and add structural checks.
+- [ ] Run an actual Mermaid parser/renderer in CI or a permitted local environment and record its exact version/result. No real renderer result is claimed yet.
+
+**Fixture isolation:** the canonical shared `evals/cases.json` remains at its frozen 57-case baseline. Architecture Diagrams scenarios live under `skills/architecture-diagrams/evals/cases.json`; the new tests validate that package-local fixture with the existing schema validator. This avoids changing Project Memory or other Skills' shared regression baseline.
+
+**Latest available CI evidence (2026-12-10):** run [#48673605186](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48673605186) on commit `7bbc379b78df374e6e51d75c10b035b9059f67b8` — Skill package validation PASS; shared evaluation-fixture validation PASS; 150 unit tests executed, 149 passed and one failed. The sole failure is the frozen Project Memory register test `test_final_acceptance_register_counts_and_runtime_limits_are_consistent`, which expects the literal phrase "not runtime certification" in Project Memory's acceptance register. Project Memory files and tests are outside this cycle's scope and remain untouched. The Architecture Diagrams-specific tests did not appear in the failure list. Full Required CI therefore remains failed until the separate frozen-register/test mismatch is reconciled through an explicit Project Memory change request; it is not represented as an Architecture Diagrams test failure.
 
 ### Phase 4 — Real-agent and realistic-project validation
 
