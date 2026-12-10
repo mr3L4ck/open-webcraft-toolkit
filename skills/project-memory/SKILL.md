@@ -117,7 +117,7 @@ Use `templates/project-memory/` as a starting structure only. Copy templates int
 - Create missing files only when initialization/update is authorized.
 - Update existing files selectively and preserve custom content.
 - Link to authoritative code/reports instead of duplicating source code or long logs.
-- Keep `DECISIONS.md` append-oriented. Supersede earlier decisions with a new linked entry.
+- Keep `DECISIONS.md` append-oriented. When a new decision replaces an earlier one, explicitly state which decision ID it supersedes; retain both entries and their evidence.
 - Keep `STATUS.md` operational, with last-verified timestamp and branch/commit when available.
 - If writing is interrupted or unsafe, stop and report exactly what changed and remains.
 
