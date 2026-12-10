@@ -257,7 +257,7 @@ class ProjectMemoryPackageTests(unittest.TestCase):
         self.assertIn("23 focused scenarios", evaluation_guide)
         self.assertIn("other 17 canonical Skills remain frozen", acceptance)
         self.assertIn("not runtime certification", acceptance.lower())
-        for host in ("Codex", "Claude Code CLI", "OpenCode", "Cursor", "VS Code Copilot harness", "Antigravity CLI"):
+        for host in ("Codex", "Claude Code CLI", "OpenCode", "Cursor", "VS Code GitHub Copilot harness", "Antigravity CLI"):
             with self.subTest(host=host):
                 self.assertIn(host, compatibility)
 
