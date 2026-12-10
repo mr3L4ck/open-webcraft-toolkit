@@ -117,7 +117,7 @@ The setup layer should have a host-specific or reliably detected entry path, wit
 
 ## Evaluation and release evidence
 
-The current 36 positive/boundary fixtures are scenario definitions, not completed agent outputs. The next quality system must add:
+The current 42 positive/boundary fixtures are scenario definitions, not completed agent outputs. The next quality system must add:
 
 - Skill-specific acceptance tests and boundary tests.
 - Cross-skill integration scenarios for ALL and SELECTED modes.
