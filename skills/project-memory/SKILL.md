@@ -170,13 +170,17 @@ For an initial snapshot, inspect relevant parts of:
 - Operations: environment examples (never secret values), deployment manifests, hosting, logging, monitoring, and recovery.
 - History: relevant commits, pull requests, decision records, and change notes when accessible.
 
-Do not recursively dump the repository. Follow references from key entry points. Record inspected paths and meaningful uninspected areas. A sample-based inspection is partial, not a complete audit.
+Do not recursively dump the repository. Follow references from key entry points. Record inspected paths and meaningful uninspected areas. A sample-based inspection is partial, not a complete audit. For multi-layer applications or unfamiliar architecture, use `references/PROJECT-MODEL-PLAYBOOK.md` to trace real execution paths and record coverage gaps.
 
 ### 4. Build a compact project model
 
 Establish internally: project purpose and users; lifecycle stage; confirmed stack and entry points; major frontend/backend/data/external components; important journeys and business invariants; auth, authorization, tenant ownership, and trust boundaries; current tests and operations; accepted decisions, proposals, constraints, unresolved questions, risks, blockers, and next milestone.
 
 Keep facts linked to evidence. If an area was not inspected, leave it Unknown rather than extrapolating from filenames or conventions.
+
+### 4A. Validate the end-to-end system model
+
+For meaningful web applications, do not stop at a component inventory. Select critical user journeys and trace UI/client → request contract → registered route → middleware → server-side authorization → handler/service → data store or external integration → response/UI state → tests. Use `references/PROJECT-MODEL-PLAYBOOK.md` and its trace, authorization, data-lineage, and coverage tables. A trace is Complete only when every material link is evidenced; otherwise it is Partial and must name where it stops. Map important nodes and relationships, not just files. Distinguish source inspection from executed tests and runtime observations. This is especially important for AI-generated code, mock adapters, scaffolds, and claims of completed authentication or payments.
 
 ### 5. Reconcile current memory
 
@@ -231,6 +235,12 @@ Never label a planned command as executed or a proposal as approved.
 
 Do not force a full five-file rewrite after every task. Avoid noisy updates when nothing durable changed.
 
+## Task-boundary refresh and lifecycle awareness
+
+Use `references/CONTEXT-REFRESH-AND-LIFECYCLE.md` for the complete trigger matrix, task-start/task-end procedure, and lifecycle evidence gates. When the Skill is active for a non-trivial authorized task, reconcile relevant memory at task start and inspect the final diff before task completion. Refresh only facts affected by actual changes; preserve pre-existing owner edits and make repeated refreshes idempotent. Track the overall project stage separately from individual feature states, and do not promote Testing, Staging, Launch, Production, Maintenance, or Archived without relevant evidence and approvals.
+
+A Skill is not a background watcher. It cannot detect changes while no agent session or authorized host hook is running. Use host-native hooks only when the host supports them, after inspecting its contract and obtaining approval for configuration changes. Without an active session or compatible hook, refresh occurs at the next Skill invocation; state that limitation honestly.
+
 ## Cross-agent handoff protocol
 
 - Use plain Markdown and repository-relative paths so the handoff is host-neutral.
@@ -256,6 +266,8 @@ These paths are relative to this Skill's installed directory. Read the relevant 
 - `references/MEMORY-UPDATE-POLICY.md` — routine update autonomy and owner-approval matrix.
 - `references/PROJECT-INSPECTION-CHECKLIST.md` — bounded evidence-discovery checklist.
 - `references/CROSS-AGENT-HANDOFF.md` — provider-neutral handoff structure.
+- `references/PROJECT-MODEL-PLAYBOOK.md` — deep component, route, authorization, data-flow, test, and evidence-coverage tracing.
+- `references/CONTEXT-REFRESH-AND-LIFECYCLE.md` — task-boundary refresh triggers, idempotence, host-hook limits, and lifecycle evidence gates.
 
 The copies under `templates/project-memory/` at the repository root are maintainer-facing mirrors. When installed, use the files bundled beside this `SKILL.md`.
 
@@ -340,6 +352,8 @@ A task is complete only when applicable criteria pass:
 11. Handoffs are self-contained and identify one safe next action.
 12. Behavior works for human-built and AI-generated/vibe-coded projects without assuming either is correct or safe.
 13. Memory remains concise, navigable, and useful rather than duplicating the repository.
+14. Critical journeys and architecture relationships are traced end to end or explicitly marked Partial/Not inspected, with authorization, data lineage, tests, and evidence coverage linked.
+15. Task-boundary refreshes are idempotent, preserve unrelated owner changes, and lifecycle stage changes are backed by their evidence gates.
 
 ## Worked Example
 
