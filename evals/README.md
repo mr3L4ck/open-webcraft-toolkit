@@ -1,6 +1,6 @@
 # Skill evaluation scenarios
 
-The evaluation set contains 53 scenario definitions across 18 skills. Every skill has positive and boundary scenarios; Project Memory has 19 focused scenarios covering existing projects, greenfield, conflicting/stale state, cross-agent handoff, incremental maintenance, monorepo boundaries, sensitive data, public-repository privacy, decision approval, and memory-scope boundaries.
+The evaluation set contains 57 scenario definitions across 18 skills. Every skill has positive and boundary scenarios; Project Memory has 23 focused scenarios covering existing projects, greenfield, conflicting/stale state, cross-agent handoff and receiving-agent validation, version provenance, stale test evidence, idempotent no-op refresh, incremental maintenance, monorepo boundaries, sensitive data, public-repository privacy, decision approval, and memory-scope boundaries.
 
 ## Static fixture validation
 
@@ -27,7 +27,7 @@ Use --require-all to require all fixture outputs and --force only to intentional
 
 The evaluator performs case-insensitive literal phrase matching on must_include and must_not. It can produce false positives and false negatives; it is not semantic grading, model execution, or certification. Always inspect actual output and complete a human review of factuality, evidence, safety, completeness, and usefulness.
 
-Record exact host/version, model, OS, date, and toolkit revision. Use synthetic projects and data. Never claim an unrun or unreviewed scenario passed. Project Memory's existing BookNest read-only audit is preliminary runtime evidence only; it does not certify the expanded package or all 19 scenarios.
+Record exact host/version, model, OS, date, and toolkit revision. Use synthetic projects and data. Never claim an unrun or unreviewed scenario passed. Project Memory's existing BookNest read-only audit is preliminary runtime evidence only; it does not certify the expanded package or all 23 scenarios.
 
 ## Human quality scoring
 
