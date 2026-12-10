@@ -73,6 +73,16 @@ Infrastructure-dependent behavior remains Unknown or Not runtime verified unless
 
 Distinguish: test exists; test inspected; test executed; test passed on a stated revision/environment; integration/staging/production behavior observed. A passing unit test supports only its covered unit and assertions, not an entire workflow, integration, tenant boundary, or production release.
 
+## Dependency and toolchain provenance
+
+When framework or tool versions affect behavior, record the layers separately:
+
+| Package/tool | Declared range | Lockfile-resolved | Installed in inspected environment | Runtime-observed | Evidence/date |
+|---|---|---|---|---|---|
+| | | | Unknown | Unknown | |
+
+A manifest proves the declared constraint, not the installed version. A lockfile proves its resolution, not that the current environment installed it. A package-manager listing proves the installed version only for the inspected environment. Runtime-observed requires explicit process/runtime evidence. If layers differ, explain whether the difference is expected or unresolved; do not guess.
+
 ## Evidence and coverage model
 
 Use both a claim status and coverage state.
