@@ -91,7 +91,7 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
         self.assertEqual(len(blocks), 8)
         for block in blocks:
             with self.subTest(first_line=block.splitlines()[0]):
-                self.assertRegex(block, r"^(flowchart(?:\s+\w+)?|sequenceDiagram|erDiagram|stateDiagram-v2)\s*$")
+                self.assertRegex(block.splitlines()[0], r"^(flowchart(?:\s+\w+)?|sequenceDiagram|erDiagram|stateDiagram-v2)$")
 
     def test_evidence_policy_separates_source_render_and_architecture_review(self):
         policy = (REFERENCES / "EVIDENCE-AND-VALIDATION.md").read_text(encoding="utf-8")
