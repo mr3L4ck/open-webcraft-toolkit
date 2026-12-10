@@ -38,11 +38,12 @@ A formal runtime pass needs exact host surface/version, OS, toolkit revision, in
 
 ## External acceptance still required
 
-- Independent review of the BookNest before/after file diff.
-- A genuinely fresh receiving-agent session; ideally a second host where available.
+- Compare the in-scope installed package against the official codeload archive for target commit `46471d1723b433589a06f3d0607e2db996238cc9` using relative paths and SHA-256. A local `.git` directory is not needed; GitHub confirms the commit tree contains 12 Project Memory package files and the Project Memory subtree is unchanged through the later branch head.
+- Apply the narrowly scoped BookNest Fastify version correction to PROJECT/ARCHITECTURE/STATUS after the archive comparison passes. Preserve the owner sentence; do not touch DECISIONS/SECURITY, tests, or source code.
+- Review the exact memory change diff if a usable before-image/Git baseline exists. If not, state that limitation rather than claiming an independent before/after diff.
 - Runtime evidence for hosts the maintainer can access. Unavailable hosts remain Pending.
 - Human review of actual agent outputs; literal phrase matching is only a screening signal.
-- Full CI pass on the exact final branch head. The previous code-and-test head `3c6bf0a51703a668b59654dc8ea25ccc0042b955` passed all 10 matrix jobs (run [#48647755807](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48647755807)); the present documentation follow-up requires its own rerun.
+- Full CI pass on the exact final branch head. The latest completed full matrix [run #48652018379](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48652018379) passed all 10 jobs on `ccf16355c17e3ba54c31e7969c0e5178c315c557`; rerun after this acceptance-register update.
 - Maintainer review of the PR diff. Merge and release are separate approvals.
 
 ## Independent receiving-agent test procedure
@@ -55,7 +56,7 @@ Acceptance requires an output from a session with no shared transcript, complete
 
 ## Latest independent receiving-agent result — 2026-12-10
 
-**Result: PARTIAL.** The receiving agent reported all evidence collected and no files modified.
+**Result: PARTIAL.** The receiving agent reported all evidence collected and no files modified. This is a valid independent same-host cold-start test; it is not another-host certification.
 
 Verified by the receiver:
 - The in-scope project root is the expected nested BookNest root.
@@ -71,7 +72,7 @@ Verified by the receiver:
 
 ### Remaining narrow close-out
 
-1. Download the official GitHub archive for the exact target commit into a temporary directory and compare all 12 package files (relative paths and SHA-256 hashes) against the in-scope installed package. The repository confirms the target SHA is the branch head and its commit tree contains exactly these 12 Project Memory package files. A local `.git` directory is not required for this archive-based content comparison.
+1. Download the official GitHub archive for the exact target commit into a temporary directory and compare all 12 package files (relative paths and SHA-256 hashes) against the in-scope installed package. The target commit tree contains exactly these 12 Project Memory package files. The target commit and later branch heads have identical 12-file Project Memory subtree blobs. A local `.git` directory is not required for this archive-based content comparison.
 2. Only after exact package equality is confirmed, correct the BookNest memory version fields to distinguish manifest-declared `^5.2.0` from lockfile-resolved/installed `5.12.8`. Update only the relevant PROJECT/ARCHITECTURE fields and a concise STATUS verification note; preserve the owner sentence and all decisions.
 3. Do not modify the stale parent-scope installation or infer a clean Git state. Keep recorded tests marked as historical/not rerun.
 4. Host runtime status remains limited to the Claude Desktop Code tab. Codex, Claude Code CLI, OpenCode, Cursor, VS Code Copilot, and Antigravity runtime evidence must remain separately classified.
