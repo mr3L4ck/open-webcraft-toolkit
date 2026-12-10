@@ -182,6 +182,23 @@ class ProjectMemoryPackageTests(unittest.TestCase):
             with self.subTest(marker=marker):
                 self.assertIn(marker, handoff)
 
+    def test_version_provenance_layers_are_distinct(self):
+        policy = (REFERENCES / "MEMORY-UPDATE-POLICY.md").read_text(encoding="utf-8").lower()
+        model = (REFERENCES / "PROJECT-MODEL-PLAYBOOK.md").read_text(encoding="utf-8").lower()
+        for marker in ("declared constraint", "resolved dependency", "installed version", "runtime-observed version"):
+            with self.subTest(source="policy", marker=marker):
+                self.assertIn(marker, policy)
+        for marker in ("dependency and toolchain provenance", "declared range", "lockfile-resolved", "installed in inspected environment"):
+            with self.subTest(source="model", marker=marker):
+                self.assertIn(marker, model)
+
+    def test_refresh_idempotence_and_production_gate_are_explicit(self):
+        refresh = (REFERENCES / "CONTEXT-REFRESH-AND-LIFECYCLE.md").read_text(encoding="utf-8").lower()
+        self.assertIn("no content change", refresh)
+        self.assertIn("no durable change", refresh)
+        self.assertIn("identified live target", refresh)
+        self.assertIn("monitoring/incident/rollback evidence", refresh)
+
     def test_architecture_template_models_journeys_authz_data_and_coverage(self):
         architecture = (BUNDLED_TEMPLATES / "ARCHITECTURE.md").read_text(encoding="utf-8")
         for marker in ("End-to-end user journey traces", "Authorization matrix", "Data lineage", "Evidence coverage", "Middleware/authz"):
