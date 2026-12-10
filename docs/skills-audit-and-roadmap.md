@@ -90,6 +90,15 @@ For each cycle:
 
 A frozen skill is not casually changed during another skill's cycle. Any required correction must be an explicit change request, with impact analysis and regression tests against its freeze evidence.
 
+## Architecture Diagrams development status
+
+- **Phase:** 1 — specification baseline completed.
+- **Specification:** [Architecture Diagrams — Development Specification & Acceptance Plan](architecture-diagrams-acceptance.md).
+- **Primary modes:** Existing Project (As-Is), Greenfield (To-Be), Feature Impact, and Architecture Audit / Drift Reconciliation.
+- **Next phase:** Build the canonical Skill router, supporting web-app inspection/diagram/evidence references, and reusable templates.
+- **Freeze boundary:** Only Architecture Diagrams package files, its dedicated evaluation/tests, and directly related acceptance documentation may change. Project Memory and the other 16 Skills remain frozen.
+- **No implementation claim yet:** The current canonical Skill remains the pre-development baseline until Phase 2 rewrites it. The current evaluation file contains only two starter Architecture Diagrams cases.
+
 ## Active skill and status
 
 - **Active skill:** `architecture-diagrams` (order 2).
