@@ -9,7 +9,7 @@ PACKAGE = ROOT / "skills" / "architecture-diagrams"
 SKILL = PACKAGE / "SKILL.md"
 REFERENCES = PACKAGE / "references"
 TEMPLATES = PACKAGE / "templates"
-CASES_FILE = ROOT / "evals" / "cases.json"
+CASES_FILE = PACKAGE / "evals" / "cases.json"
 
 REQUIRED_REFERENCES = {
     "WEB-APP-INSPECTION.md",
@@ -43,7 +43,7 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
         ):
             with self.subTest(mode=mode):
                 self.assertIn(mode, text)
-        self.assertIn("## Required output contract", text)
+        self.assertIn("## Output Contract", text)
         self.assertIn("## Acceptance criteria", text)
 
     def test_all_referenced_supporting_files_exist(self):
@@ -95,7 +95,7 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
     def test_greenfield_playbook_has_tradeoffs_and_decision_ownership(self):
         guide = (REFERENCES / "GREENFIELD-AND-CHANGE-IMPACT.md").read_text(encoding="utf-8")
         for phrase in (
-            "system brief", "smallest-sufficient topology", "operational burden",
+            "system brief", "smallest-sufficient topology", "Operational burden",
             "change impact matrix", "Do not mark an option Accepted",
         ):
             with self.subTest(phrase=phrase):
