@@ -6,7 +6,7 @@
 
 All 18 skills are real, distinct starting packages. Each reviewed file has a mission, usage guidance, workflow, safety rules, deliverables, inputs, output contract, acceptance criteria, and a worked example. Most also contain meaningful domain-specific safeguards. This is substantially more than a list of names. A repository tree audit also found that each skill package currently contains only its single `SKILL.md`; no skill package yet has its own reference guides, detailed task templates, sample deliverables, or domain-specific helper resources. Project Memory is the first skill receiving a supporting resource pack through the shared five-file templates.
 
-However, the current files are still compact instruction briefs. Their common structure does not yet establish expert-level performance. The repository has 48 positive/boundary scenario definitions, but those are not completed agent executions and do not prove task quality. There are not yet adequate real-world, framework-diverse, multi-step execution records to call the 18 skills professionally complete.
+However, the current files are still compact instruction briefs. Their common structure does not yet establish expert-level performance. The repository has 53 positive/boundary scenario definitions, but those are not completed agent executions and do not prove task quality. There are not yet adequate real-world, framework-diverse, multi-step execution records to call the 18 skills professionally complete.
 
 ## Skill-by-skill audit
 
@@ -113,7 +113,8 @@ Upgrade content:
 - Clarified global skill installation versus project-local memory storage.
 - Added an evidence/freshness/conflict model and incremental-maintenance triggers.
 - Expanded all five project-memory templates and synchronized the installed bundle with maintainer copies.
+- Added dedicated deep-inspection and task-boundary/lifecycle playbooks: end-to-end journey tracing, server-side authorization and data-lineage maps, evidence coverage, idempotent refresh, explicit background-hook limitations, and stage evidence gates.
 - Added bundled references for update authorization, project inspection, and provider-neutral cross-agent handoff.
-- Expanded Project Memory evaluations to 14 focused scenarios; total scenario definitions are now 48.
+- Expanded Project Memory evaluations to 19 focused scenarios; total scenario definitions are now 53.
 
 This is a development batch, not a freeze certification. Required next evidence: run dedicated tests/validators on the exact resulting branch head, conduct updated real-agent tests for the changed package, review actual outputs, and close any remaining defects before marking Project Memory Frozen.
