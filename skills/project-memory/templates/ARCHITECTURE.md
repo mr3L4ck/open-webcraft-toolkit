@@ -24,6 +24,42 @@
 |---|---|---|---|---|---|
 | | | | | Unknown | |
 
+## End-to-end user journey traces
+
+Trace critical paths across the full implementation rather than listing isolated components. Mark a trace Complete only when all material links are evidenced; otherwise use Partial and name the gap.
+
+| Journey | UI/client | Contract/route | Middleware/authz | Domain/service | Data/integration | Result/tests | Status/gaps |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | Not inspected |
+
+## Authorization matrix
+
+| Actor | Resource | Operation | Expected rule | Server-side enforcement | Test/evidence | Status |
+|---|---|---|---|---|---|---|
+| | | | | | | Unknown |
+
+Do not infer authorization from frontend route guards, hidden controls, caller-supplied IDs, or naming conventions.
+
+## Data lineage
+
+| Data class/entity | Entry/source | Validation | Store | Readers/processors | Retention/deletion | Evidence/status |
+|---|---|---|---|---|---|---|
+| | | | | | | Unknown |
+
+Do not record live values, customer records, credentials, or secret-bearing environment values.
+
+## Evidence coverage
+
+| Area | Scope inspected | Coverage (Complete/Partial/Not inspected/Blocked/Not applicable) | Evidence | Known gap / next inspection |
+|---|---|---|---|---|
+| Frontend journeys | | Not inspected | | |
+| Route/API registration | | Not inspected | | |
+| Authentication/authorization | | Not inspected | | |
+| Data model/migrations | | Not inspected | | |
+| Integrations/jobs | | Not inspected | | |
+| Tests/CI | | Not inspected | | |
+| Deployment/operations | | Not inspected | | |
+
 ## Frontend and client
 - Framework/runtime:
 - Entry points and routes:
