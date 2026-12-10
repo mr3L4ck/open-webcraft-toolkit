@@ -7,7 +7,11 @@
 [![Skills: 18](https://img.shields.io/badge/Skills-18-0ea5a4.svg)](skills/README.md)
 [![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/)
 
- > **Project status:** v0.3.0 preview. Includes 18 canonical skills, safe installation, a multi-skill plan generator, and recorded-output evaluation. Live agent runtime compatibility is still being verified.
+ > **Project status:** v0.3.0 preview. Includes 18 canonical skills, a safe installer, multi-skill plan generation, workflow tracking, and recorded-output review. One-prompt repository bootstrap, autonomous orchestration, and complete runtime proof across all six hosts are not yet implemented. See the [product vision and release requirements](docs/product-vision.md).
+
+## Product direction
+
+The long-term goal is a cohesive agent-native toolkit: set it up once from this repository in a supported agent, then ask that agent to build or improve a real website/web app using one skill, a selected group, or all 18. The current preview provides the core skill packages and local planning/installation tools; the [product vision](docs/product-vision.md) tracks the work still required to deliver that complete experience.
 
 ## New here? Start without coding
 
