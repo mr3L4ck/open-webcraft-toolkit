@@ -112,7 +112,7 @@ Cite key facts in memory with repository-relative paths and line references when
 
 ### 5. Create or update the five files
 
-Use `templates/project-memory/` as a starting structure only. Copy templates into the user's project; never edit the canonical templates to customize one project.
+Use the bundled resources relative to this `SKILL.md`: `templates/PROJECT.md`, `templates/ARCHITECTURE.md`, `templates/DECISIONS.md`, `templates/STATUS.md`, and `templates/SECURITY.md`. These files travel with the installed skill, including a global/user-level installation. The repository-level `templates/project-memory/` directory mirrors the bundled resources for maintainers and browser-based readers; do not assume that repository-level directory exists on a user's machine. Copy the bundled templates into the user's project only when authorized, and never edit the bundled originals to customize one project.
 
 - Create missing files only when initialization/update is authorized.
 - Update existing files selectively and preserve custom content.
