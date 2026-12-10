@@ -50,10 +50,12 @@ A Skill is an instruction package loaded and executed by an AI agent. By itself 
 
 ## Idempotence and change control
 
-- Repeated refreshes with no new durable evidence should produce no change.
-- Check stable decision IDs before appending to avoid duplicates.
-- Before recording a milestone, check whether it already exists and whether evidence/revision changed.
+- Repeated refreshes with no new durable evidence should produce no content change and no new history entry.
+- Compare normalized facts before editing; use stable decision IDs, milestone IDs, source paths, and evidence revision to detect duplicates.
+- Append a milestone only when its identity is new or evidence/revision materially changed. A repeated task prompt alone is not new evidence.
 - Do not change Last verified at for sections not actually rechecked.
+- A no-op reconciliation is a valid success: report no durable change and leave memory unchanged.
+- If the final diff is unavailable, do not claim idempotence or exact changed-file coverage.
 - Preserve owner local/uncommitted edits; stop on write conflicts.
 - Update only sections affected by actual changed paths and dependency links.
 - A source diff does not automatically mean an accepted product or architecture decision changed.
