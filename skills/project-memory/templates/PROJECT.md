@@ -55,6 +55,7 @@
 | Hosting/deployment | | | Unknown | |
 | Integrations | | | Unknown | |
 
+For versioned tools/frameworks, distinguish manifest-declared range, lockfile-resolved version, installed version in the inspected environment, and runtime-observed version. Record separate evidence for each; do not fill one layer from another.
 Do not mark a technology Verified from a README claim alone when current source/configuration can be checked.
 
 ## Feature inventory
