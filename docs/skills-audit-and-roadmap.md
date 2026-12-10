@@ -6,7 +6,7 @@
 
 All 18 skills are real, distinct starting packages. Each reviewed file has a mission, usage guidance, workflow, safety rules, deliverables, inputs, output contract, acceptance criteria, and a worked example. Most also contain meaningful domain-specific safeguards. This is substantially more than a list of names. A repository tree audit also found that each skill package currently contains only its single `SKILL.md`; no skill package yet has its own reference guides, detailed task templates, sample deliverables, or domain-specific helper resources. Project Memory is the first skill receiving a supporting resource pack through the shared five-file templates.
 
-However, the current files are still compact instruction briefs. Their common structure does not yet establish expert-level performance. The repository has 42 positive/boundary scenario definitions, but those are not completed agent executions and do not prove task quality. There are not yet adequate real-world, framework-diverse, multi-step execution records to call the 18 skills professionally complete.
+However, the current files are still compact instruction briefs. Their common structure does not yet establish expert-level performance. The repository has 48 positive/boundary scenario definitions, but those are not completed agent executions and do not prove task quality. There are not yet adequate real-world, framework-diverse, multi-step execution records to call the 18 skills professionally complete.
 
 ## Skill-by-skill audit
 
@@ -100,3 +100,20 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 ## Important release rule
 
 Do not merge the preview PR or publish v1.0 merely because the audit and skill files exist. The full release, branding, README polish, license review, installation guide, and host support claims should follow the skill-development programme and use verified evidence. Security and licensing review must still be completed before release; an MIT licence does not grant ownership of third-party assets or waive licence obligations.
+
+
+## Project Memory upgrade batch — 2026-12-10
+
+The first Project Memory capability expansion is in progress on the feature branch. Scope is restricted to `skills/project-memory/`, the synchronized maintainer templates in `templates/project-memory/`, its dedicated test, its evaluation cases, and directly related product/readiness documentation. The other 17 canonical skills and their supporting files remain frozen and unchanged.
+
+Upgrade content:
+- Reframed the skill as a project-context lifecycle manager, not merely a five-file generator.
+- Added operating modes for existing-project initialization, greenfield initialization, resume/reconciliation, incremental maintenance, read-only audit, and cross-agent handoff.
+- Added bounded automatic updates for routine evidence-backed memory changes and explicit owner-approval boundaries for accepted decisions, destructive history/file actions, owner customizations, public-repository disclosure, and sensitive details.
+- Clarified global skill installation versus project-local memory storage.
+- Added an evidence/freshness/conflict model and incremental-maintenance triggers.
+- Expanded all five project-memory templates and synchronized the installed bundle with maintainer copies.
+- Added bundled references for update authorization, project inspection, and provider-neutral cross-agent handoff.
+- Expanded Project Memory evaluations to 14 focused scenarios; total scenario definitions are now 48.
+
+This is a development batch, not a freeze certification. Required next evidence: run dedicated tests/validators on the exact resulting branch head, conduct updated real-agent tests for the changed package, review actual outputs, and close any remaining defects before marking Project Memory Frozen.

@@ -1,4 +1,5 @@
-"""Static regression tests for Project Memory instructions and reusable templates."""
+"""Static regression tests for the Project Memory skill package and its bundled resources."""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -7,14 +8,19 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "project-memory" / "SKILL.md"
 TEMPLATES = ROOT / "templates" / "project-memory"
 BUNDLED_TEMPLATES = ROOT / "skills" / "project-memory" / "templates"
+REFERENCES = ROOT / "skills" / "project-memory" / "references"
+CASES_FILE = ROOT / "evals" / "cases.json"
 
 REQUIRED_SECTIONS = (
     "## Mission",
+    "## Core operating promise",
     "## When to use",
-    "## Scope boundaries",
     "## Operating modes",
+    "## Update authorization and autonomy",
+    "## Evidence and source-of-truth model",
     "## Required workflow",
-    "## Evidence and source-of-truth rules",
+    "## Incremental maintenance triggers",
+    "## Cross-agent handoff protocol",
     "## Memory file contract",
     "## Safety and quality rules",
     "## Failure handling",
@@ -26,11 +32,17 @@ REQUIRED_SECTIONS = (
 )
 
 TEMPLATE_REQUIREMENTS = {
-    "PROJECT.md": ("Product overview", "Verified technology choices", "Unknowns and assumptions"),
+    "PROJECT.md": ("Product overview", "Verified technology choices", "Unknowns and assumptions", "Feature inventory"),
     "ARCHITECTURE.md": ("Component inventory", "Authentication and authorization", "Failure paths"),
-    "DECISIONS.md": ("append-only", "Decision entry template", "Supersedes decision ID"),
-    "STATUS.md": ("Verification metadata", "Completed and verified", "Next-agent hand-off"),
-    "SECURITY.md": ("Review metadata and authorization", "Sanitized findings", "Never paste a token"),
+    "DECISIONS.md": ("Append-only", "Decision entry template", "Supersedes decision ID", "Approval evidence"),
+    "STATUS.md": ("Verification metadata", "Completed and verified", "Next-agent hand-off", "One next safe action"),
+    "SECURITY.md": ("Review metadata and authorization", "Sanitized findings", "Never paste a token", "Not checked"),
+}
+
+REFERENCE_REQUIREMENTS = {
+    "MEMORY-UPDATE-POLICY.md": ("Action matrix", "Ask owner", "Append new entries", "public/shared repository"),
+    "PROJECT-INSPECTION-CHECKLIST.md": ("Project boundary", "Security and trust boundaries", "Memory reconciliation", "Write and verify"),
+    "CROSS-AGENT-HANDOFF.md": ("Handoff metadata", "Verified current state", "Approval boundaries", "One next safe action"),
 }
 
 
@@ -40,43 +52,66 @@ class ProjectMemoryPackageTests(unittest.TestCase):
         cls.skill = SKILL.read_text(encoding="utf-8")
         cls.lower = cls.skill.lower()
 
-    def test_skill_contains_full_operating_contract(self):
+    def test_skill_contains_complete_lifecycle_contract(self):
         for heading in REQUIRED_SECTIONS:
             with self.subTest(heading=heading):
                 self.assertIn(heading, self.skill)
 
-    def test_existing_greenfield_resume_and_handoff_modes_are_explicit(self):
+    def test_all_operating_modes_are_explicit(self):
         for phrase in (
             "Existing-project initialization",
             "Greenfield initialization",
-            "Resume / hand-off",
-            "Milestone / decision update",
-            "cross-agent hand-off",
+            "Resume / reconciliation",
+            "Incremental maintenance",
+            "Read-only audit",
+            "Cross-agent handoff",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase.lower(), self.lower)
 
-    def test_evidence_classes_and_conflict_precedence_are_present(self):
-        for phrase in ("Verified", "Owner-stated", "Observed", "Proposed",
-                       "Assumption", "Unknown", "Stale", "product intent",
-                       "implemented behavior"):
+    def test_evidence_labels_and_conflict_precedence_are_explicit(self):
+        for phrase in (
+            "Verified", "Owner-stated", "Observed", "Accepted", "Proposed",
+            "Assumption", "Unknown", "Stale / Superseded",
+            "owner intent", "current source/configuration",
+        ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase.lower(), self.lower)
+
+    def test_routine_autonomy_and_approval_boundaries_are_explicit(self):
+        for phrase in (
+            "routine updates that may be made automatically",
+            "actions requiring explicit owner approval",
+            "do not infer owner acceptance from silence",
+            "routine autonomy is limited to .project-memory/",
+            "do not stage, commit, push",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase.lower(), self.lower)
+
+    def test_global_skill_availability_does_not_make_project_memory_global(self):
+        self.assertIn("global installation makes the skill available across projects", self.lower)
+        self.assertIn("never put project-specific memory in the user's home-level agent directory", self.lower)
+
+    def test_incremental_maintenance_does_not_require_rewriting_all_five_files(self):
+        self.assertIn("update only the relevant file or section", self.lower)
+        self.assertIn("do not force a full five-file rewrite", self.lower)
 
     def test_commands_and_test_results_must_be_observed(self):
-        self.assertIn("exact commands, environment, exit status, and result", self.lower)
-        self.assertIn("a suggested but unexecuted command is not a test result", self.lower)
+        self.assertIn("exact checks actually run", self.lower)
+        self.assertIn("planned command", self.lower)
+        self.assertIn("not run", self.lower)
 
-    def test_sensitive_data_and_public_repo_risk_are_covered(self):
-        for phrase in ("private keys", "customer records", "secret values",
-                       "public repository", "redacted"):
+    def test_sensitive_data_and_public_repository_risk_are_covered(self):
+        for phrase in ("private keys", "customer exports", "payment credentials",
+                       "public/shared repository", "secret values", "redacted"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase.lower(), self.lower)
 
-    def test_decision_history_is_append_oriented(self):
-        self.assertIn("append-oriented", self.lower)
-        self.assertIn("supersedes", self.lower)
-        self.assertIn("do not silently rewrite decision history", self.lower)
+    def test_decision_history_is_append_only_and_owner_accepted(self):
+        self.assertIn("append-only decision history", self.lower)
+        self.assertIn("owner approval is required before marking a decision Accepted".lower(), self.lower)
+        self.assertIn("never rewrite old entries", self.lower)
 
     def test_five_templates_are_actionable_and_have_readme(self):
         self.assertTrue((TEMPLATES / "README.md").is_file())
@@ -89,13 +124,10 @@ class ProjectMemoryPackageTests(unittest.TestCase):
                 for marker in markers:
                     self.assertIn(marker.lower(), text.lower())
 
-
     def test_installed_skill_bundles_all_five_templates_and_readme(self):
-        self.assertTrue((BUNDLED_TEMPLATES / "README.md").is_file())
-        for filename in ("PROJECT.md", "ARCHITECTURE.md", "DECISIONS.md",
-                         "STATUS.md", "SECURITY.md"):
-            with self.subTest(template=filename):
-                self.assertTrue((BUNDLED_TEMPLATES / filename).is_file())
+        expected = {"README.md", "PROJECT.md", "ARCHITECTURE.md", "DECISIONS.md", "STATUS.md", "SECURITY.md"}
+        actual = {path.name for path in BUNDLED_TEMPLATES.glob("*.md")}
+        self.assertEqual(actual, expected)
 
     def test_bundled_templates_match_repository_maintainer_copies(self):
         for path in TEMPLATES.glob("*.md"):
@@ -104,15 +136,36 @@ class ProjectMemoryPackageTests(unittest.TestCase):
                 self.assertTrue(bundled.is_file())
                 self.assertEqual(path.read_bytes(), bundled.read_bytes())
 
-    def test_skill_references_its_bundled_templates(self):
-        self.assertIn("bundled resources relative to this", self.lower)
-        self.assertIn("`templates/PROJECT.md`", self.skill)
+    def test_all_reusable_reference_files_are_bundled(self):
+        for filename, markers in REFERENCE_REQUIREMENTS.items():
+            path = REFERENCES / filename
+            with self.subTest(reference=filename):
+                self.assertTrue(path.is_file())
+                content = path.read_text(encoding="utf-8")
+                for marker in markers:
+                    self.assertIn(marker.lower(), content.lower())
+
+    def test_skill_points_to_bundled_templates_and_references(self):
+        self.assertIn("project-local memory set", self.lower)
+        for path in (
+            "templates/PROJECT.md",
+            "templates/ARCHITECTURE.md",
+            "templates/DECISIONS.md",
+            "templates/STATUS.md",
+            "templates/SECURITY.md",
+            "references/MEMORY-UPDATE-POLICY.md",
+            "references/PROJECT-INSPECTION-CHECKLIST.md",
+            "references/CROSS-AGENT-HANDOFF.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn(path.lower(), self.lower)
 
     def test_templates_have_no_credential_examples(self):
-        for path in TEMPLATES.glob("*.md"):
-            text = path.read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"(?i)sk_live_[A-Za-z0-9]{8,}")
-            self.assertNotRegex(text, r"AKIA[0-9A-Z]{16}")
+        for path in list(TEMPLATES.glob("*.md")) + list(BUNDLED_TEMPLATES.glob("*.md")):
+            with self.subTest(template=path):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"(?i)sk_live_[A-Za-z0-9]{8,}")
+                self.assertNotRegex(text, r"AKIA[0-9A-Z]{16}")
 
     def test_greenfield_template_marks_unknowns_not_false_defaults(self):
         project = (TEMPLATES / "PROJECT.md").read_text(encoding="utf-8")
@@ -127,6 +180,18 @@ class ProjectMemoryPackageTests(unittest.TestCase):
         status = (TEMPLATES / "STATUS.md").read_text(encoding="utf-8")
         self.assertIn("Only include work actually completed and verified.", status)
         self.assertIn("Planned commands remain Not run", status)
+
+    def test_project_memory_has_balanced_positive_and_boundary_evaluations(self):
+        cases = json.loads(CASES_FILE.read_text(encoding="utf-8"))["cases"]
+        project_cases = [case for case in cases if case.get("skill") == "project-memory"]
+        kinds = [case["kind"] for case in project_cases]
+        self.assertGreaterEqual(kinds.count("positive"), 8)
+        self.assertGreaterEqual(kinds.count("boundary"), 6)
+        self.assertEqual(len({case["id"] for case in project_cases}), len(project_cases))
+        for case in project_cases:
+            self.assertTrue(case["prompt"].strip())
+            self.assertTrue(case["must_include"])
+            self.assertTrue(case["must_not"])
 
 
 if __name__ == "__main__":

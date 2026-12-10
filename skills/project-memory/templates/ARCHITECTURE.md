@@ -6,46 +6,52 @@
 - Last reviewed at (ISO 8601 with timezone):
 - Repository commit:
 - Status: Draft / Partially verified / Verified for stated scope / Needs review
-- Reviewer:
+- Reviewer/agent:
 - Scope inspected:
 - Areas not inspected:
 
 ## System boundary
-- Purpose:
+- Product/system purpose:
 - In-scope applications/services:
 - External systems:
 - Actors:
 - Trust boundaries:
 - High-level request/data flow:
+- Evidence paths:
 
 ## Component inventory
-| Component | Responsibility | Entry point/path | Depends on | Status (Verified/Inferred/Proposed/Unknown) |
-|---|---|---|---|---|
-| | | | | Unknown |
+| Component | Responsibility | Entry point/path | Depends on | State (Verified/Inferred/Proposed/Unknown) | Evidence |
+|---|---|---|---|---|---|
+| | | | | Unknown | |
 
 ## Frontend and client
 - Framework/runtime:
 - Entry points and routes:
-- Shared state/data fetching:
+- Shared components/design system:
+- State/data fetching:
 - Forms and critical journeys:
 - Browser-delivered assets/configuration:
-- Evidence paths:
+- Loading/empty/error behavior:
+- Evidence paths and uninspected areas:
 
 ## Backend and APIs
-- Services/entry points:
-- Route groups:
-- Middleware/validation:
+| Service/route group | Method/path | Handler/entry point | Auth/permission | Validation/errors | Evidence/status |
+|---|---|---|---|---|---|
+| | | | Unknown | | |
+- Middleware:
 - Background jobs/queues:
+- External callbacks/webhooks:
 - Error handling:
 - Evidence paths:
 
 ## Data architecture
-| Entity/store | Owner/tenant | Sensitive data | Relations | Constraints/indexes | Evidence |
+| Entity/store | Owner/tenant | Sensitive data | Relations | Constraints/indexes | Evidence/status |
 |---|---|---|---|---|---|
 | | Unknown | Unknown | | | |
 - Data lifecycle/retention:
 - Backup/restore design:
 - Migration mechanism:
+- Consistency/transaction boundaries:
 - Unknowns:
 
 ## Authentication and authorization
@@ -57,10 +63,10 @@
 - Evidence inspected:
 - Unverified areas:
 
-Do not infer authorization from frontend routes or UI visibility.
+Do not infer authorization from frontend routes, UI visibility, request parameters, or a workspace ID filter alone.
 
 ## Integrations
-| System | Purpose | Data exchanged | Credential/config name only | Failure behavior | Evidence |
+| System | Purpose | Data exchanged | Credential/config name only | Failure behavior | Evidence/status |
 |---|---|---|---|---|---|
 | | | | | | |
 
@@ -79,22 +85,24 @@ Never record credential values.
 ## Diagrams
 Add only diagrams that answer a concrete question. Label Verified, Inferred, Proposed, or Unknown.
 
-```mermaid
+~~~mermaid
 flowchart TD
     User[User or actor] --> Unknown[Unknown until verified]
-```
-- Diagram evidence:
+~~~
+
+- Diagram purpose/evidence:
 - Renderer/tool version:
 - Syntax/render checked? Yes / No / Not available
 - Open questions:
 
-## Failure paths
-- Dependency outage:
-- Auth/authorization failure:
-- Data validation/consistency failure:
-- Background job failure:
-- Deployment/migration failure:
-- Recovery owner/procedure:
+## Failure paths and recovery
+| Failure mode | User/system impact | Detection | Recovery owner/procedure | Evidence/status |
+|---|---|---|---|---|
+| Dependency outage | | | | Unknown |
+| Auth/authorization failure | | | | Unknown |
+| Data validation/consistency failure | | | | Unknown |
+| Background job failure | | | | Unknown |
+| Deployment/migration failure | | | | Unknown |
 
 ## Assumptions and unresolved questions
 | Question/assumption | Classification | Impact | Evidence needed | Owner decision |
@@ -102,6 +110,6 @@ flowchart TD
 | | Unknown | | | |
 
 ## Change history
-| Date | Commit | Architecture area | Evidence |
-|---|---|---|---|
-| | | | |
+| Date | Commit | Architecture area | Evidence | Status |
+|---|---|---|---|---|
+| | | | | |

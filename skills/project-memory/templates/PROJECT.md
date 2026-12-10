@@ -1,18 +1,20 @@
 # Project Profile
 
-> Purpose: stable identity, owner intent, scope, technology choices, constraints, and verified commands. Link to code instead of copying implementation details.
+> Stable product and owner context. Link to code instead of copying implementation details. Mark each important fact by evidence status.
 
-## Last verified context
+## Verification metadata
 - Last verified at (ISO 8601 with timezone):
-- Repository/workspace:
+- Project root:
+- Repository URL/identity:
 - Current branch:
 - Current commit:
-- Working tree: Clean / Has pre-existing changes / Not checked
+- Working tree: Clean / Has pre-existing changes / Not checked / Not a Git repository
 - Verification scope:
-- Reviewer (human/agent):
+- Reviewer/agent and version:
+- Evidence freshness notes:
 
 ## Product overview
-- Project name:
+- Project/product name:
 - One-sentence purpose:
 - Problem being solved:
 - Product stage: Greenfield / Prototype / Development / Staging / Production / Unknown
@@ -26,18 +28,23 @@
 - Roles/user groups:
 - Target regions/languages:
 - Accessibility/device needs:
+- Known user constraints:
 - Unknowns:
 
-## Scope
+## Scope and lifecycle
 ### Included
 -
 ### Explicitly excluded
 -
 ### Current release scope
 -
+### Lifecycle milestones
+| Milestone | Status (Proposed/In progress/Verified complete/Blocked) | Evidence/date |
+|---|---|---|
+| | | |
 
 ## Verified technology choices
-| Area | Current value | Evidence (path/command) | Status (Verified/Owner-stated/Proposed/Unknown) | Last checked |
+| Area | Current value | Evidence (path/command) | Status (Verified/Owner-stated/Proposed/Unknown/Not selected) | Last checked |
 |---|---|---|---|---|
 | Frontend/framework | | | Unknown | |
 | Language/runtime | | | Unknown | |
@@ -48,15 +55,20 @@
 | Hosting/deployment | | | Unknown | |
 | Integrations | | | Unknown | |
 
-Allowed status values are Verified, Owner-stated, Proposed, Unknown, and Not selected. Do not mark a technology Verified from a README claim alone when source/configuration can be checked.
+Do not mark a technology Verified from a README claim alone when current source/configuration can be checked.
+
+## Feature inventory
+| Feature/journey | Status (Planned/In progress/Implemented/Verified/Blocked/Unknown) | Evidence path/test | Known gap |
+|---|---|---|---|
+| | | | |
 
 ## Repository map
-| Path | Purpose | Inspected? | Notes |
+| Path | Purpose | Inspected? | Notes/limitations |
 |---|---|---|---|
 | | | No | |
 
 ## Verified commands
-| Purpose | Command | Environment/version | Last run | Exit/result |
+| Purpose | Exact command | Environment/version | Last run | Exit/result |
 |---|---|---|---|---|
 | Install | | | Not run | Unknown |
 | Development | | | Not run | Unknown |
@@ -64,7 +76,7 @@ Allowed status values are Verified, Owner-stated, Proposed, Unknown, and Not sel
 | Build | | | Not run | Unknown |
 | Lint/type-check | | | Not run | Unknown |
 
-A suggested command is not verified until it is actually executed.
+A suggested command is not verified until it is actually executed and its result inspected.
 
 ## Owner constraints
 - Budget:
@@ -86,8 +98,12 @@ A suggested command is not verified until it is actually executed.
 - API contract:
 - Tests/CI:
 - Deployment:
-- Decisions: `.project-memory/DECISIONS.md`
-- Current state: `.project-memory/STATUS.md`
+- Decisions: .project-memory/DECISIONS.md
+- Current state: .project-memory/STATUS.md
+- Security context: .project-memory/SECURITY.md
 
 ## Maintenance notes
-Preserve owner decisions, mark superseded facts, and never store secrets, tokens, private keys, customer records, or full environment files.
+- Update only after meaningful, authorized changes.
+- Preserve owner-authored sections and custom formatting.
+- Mark superseded facts with new evidence; do not silently erase history.
+- Never store secrets, tokens, private keys, customer records, or full environment files.

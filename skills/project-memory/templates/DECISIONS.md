@@ -1,19 +1,22 @@
 # Decision Log
 
-> Append-only record of meaningful owner/project decisions. Never silently rewrite or delete accepted, rejected, or superseded entries. A correction or new direction gets a new entry that references the earlier decision.
+> Append-only record of meaningful owner/project decisions. Never silently rewrite or delete accepted, rejected, proposed, or superseded entries.
 
 ## Recording rules
-- Record a decision only after the owner/authorized decision maker accepts it.
-- Use Proposed for recommendations awaiting approval.
-- Use Superseded when a later decision replaces an earlier one; keep both.
-- Link evidence, pull requests, issues, or design records; never copy secrets.
-- Record date/time with timezone where known.
+- Record a decision as Accepted only after the owner/authorized decision maker explicitly accepts it.
+- Use Proposed for recommendations awaiting approval; silence is not acceptance.
+- Use Rejected only when the owner/authorized decision maker rejects the option.
+- Use Superseded only after an authorized replacement decision; keep both entries.
+- Corrections create a new entry referencing the earlier ID; never rewrite history to hide a mistake.
+- Use a stable unique ID. Check the latest ID/date before selecting the next one; do not reuse an ID.
+- Link evidence, pull requests, issues, or design records. Never copy secrets or private customer data.
+- Record date/time with timezone where known. Never invent a decision date or decision maker.
 
 ## Decision entry template
 
 ### D-YYYYMMDD-01 — Decision title
 - Date/time:
-- Owner/decision authority:
+- Decision authority:
 - Status: Proposed / Accepted / Rejected / Superseded / Withdrawn
 - Area: Product / UX / Architecture / Data / Security / Operations / Business / Other
 - Context/problem:
@@ -29,6 +32,7 @@
 - Related files/links:
 - Supersedes decision ID:
 - Superseded by decision ID:
+- Approval evidence (who/when/source):
 
 ## Decision history
 
