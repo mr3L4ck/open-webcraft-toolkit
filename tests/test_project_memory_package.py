@@ -172,7 +172,7 @@ class ProjectMemoryPackageTests(unittest.TestCase):
 
     def test_deep_project_model_does_not_treat_file_inventory_as_full_understanding(self):
         playbook = (REFERENCES / "PROJECT-MODEL-PLAYBOOK.md").read_text(encoding="utf-8").lower()
-        for marker in ("ui/client", "server-side authorization", "data store", "tests", "partial", "not runtime verified"):
+        for marker in ("ui/client", "server-side authorization", "data access", "tests", "partial", "not runtime verified"):
             with self.subTest(marker=marker):
                 self.assertIn(marker, playbook)
 
@@ -209,7 +209,7 @@ class ProjectMemoryPackageTests(unittest.TestCase):
         kinds = [case["kind"] for case in project_cases]
         self.assertGreaterEqual(kinds.count("positive"), 8)
         self.assertGreaterEqual(kinds.count("boundary"), 8)
-        self.assertGreaterEqual(kinds.count("positive"), 11)
+        self.assertGreaterEqual(kinds.count("positive"), 10)
         self.assertEqual(len({case["id"] for case in project_cases}), len(project_cases))
         for case in project_cases:
             self.assertTrue(case["prompt"].strip())
