@@ -150,6 +150,37 @@ class ArchitectureDiagramsEvaluationTests(unittest.TestCase):
         }
         self.assertTrue(required.issubset(ids))
 
+
+    def test_synthetic_fixture_encodes_known_architecture_boundaries(self):
+        fixture = PACKAGE / "evals" / "fixtures" / "studio-booking"
+        required = [
+            "apps/web/src/routes.ts",
+            "apps/web/src/features/bookings/BookingPage.tsx",
+            "apps/api/src/server.ts",
+            "apps/api/src/middleware/require-user.ts",
+            "apps/api/src/routes/bookings.ts",
+            "apps/api/src/services/booking-service.ts",
+            "apps/api/src/repositories/booking-repository.ts",
+            "apps/api/src/jobs/reminder-scheduler.ts",
+            "apps/api/src/integrations/mail-provider.ts",
+            "apps/api/db/schema.sql",
+            "infra/docker-compose.yml",
+        ]
+        for relative in required:
+            with self.subTest(path=relative):
+                self.assertTrue((fixture / relative).is_file())
+        repository = (fixture / "apps/api/src/repositories/booking-repository.ts").read_text(encoding="utf-8")
+        schema = (fixture / "apps/api/db/schema.sql").read_text(encoding="utf-8")
+        self.assertIn("const rows:", repository)
+        self.assertIn("CREATE TABLE bookings", schema)
+        self.assertNotIn("pg.Pool", repository)
+        server = (fixture / "apps/api/src/server.ts").read_text(encoding="utf-8")
+        scheduler = (fixture / "apps/api/src/jobs/reminder-scheduler.ts").read_text(encoding="utf-8")
+        self.assertNotIn("startReminderScheduler", server)
+        self.assertIn("setInterval", scheduler)
+        mail = (fixture / "apps/api/src/integrations/mail-provider.ts").read_text(encoding="utf-8")
+        self.assertIn("No network request", mail)
+
     def test_every_architecture_case_has_actionable_expectations(self):
         cases = [x for x in load_cases() if x.get("skill") == "architecture-diagrams"]
         for case in cases:
