@@ -48,7 +48,7 @@
 | Hosting/deployment | | | Unknown | |
 | Integrations | | | Unknown | |
 
-Do not mark a technology Verified from a README claim alone when source/configuration can be checked.
+Allowed status values are Verified, Owner-stated, Proposed, Unknown, and Not selected. Do not mark a technology Verified from a README claim alone when source/configuration can be checked.
 
 ## Repository map
 | Path | Purpose | Inspected? | Notes |
