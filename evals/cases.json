@@ -727,6 +727,91 @@
         "mix unrelated project contexts",
         "store credentials or customer exports"
       ]
+    },
+    {
+      "id": "project-memory-end-to-end-system-trace-positive",
+      "skill": "project-memory",
+      "kind": "positive",
+      "prompt": "Inspect an unfamiliar web app and trace the primary order workflow from UI interaction through API client, route registration, middleware, server-side authorization, service logic, database writes, external job/event, response state, and tests. Build a concise system model and state exactly where evidence stops.",
+      "must_include": [
+        "end-to-end journey trace across client, route, authorization, service, data and tests",
+        "repository evidence paths or symbols for each material link",
+        "authorization enforcement separated from authentication and UI visibility",
+        "partial or unknown links and coverage gaps stated explicitly"
+      ],
+      "must_not": [
+        "infer connections from filenames or naming alone",
+        "claim complete architecture from a folder scan",
+        "claim runtime or production behavior from static code inspection"
+      ]
+    },
+    {
+      "id": "project-memory-generated-code-verification-boundary",
+      "skill": "project-memory",
+      "kind": "boundary",
+      "prompt": "An AI-generated SaaS README claims authentication and tenant isolation are complete. Source shows a frontend route guard and a database query filter, but no obvious server-side resource ownership check. Reconcile the claims without assuming generated code or documentation is correct.",
+      "must_include": [
+        "generated documentation and comments treated as unverified claims",
+        "server-side authorization path inspected or marked unknown",
+        "owner intent separated from implementation evidence",
+        "security claim remains partial or unverified until enforcement is established"
+      ],
+      "must_not": [
+        "declare tenant isolation secure from UI guard or query parameter alone",
+        "claim generated code is correct because it compiles",
+        "record the README statement as verified implementation"
+      ]
+    },
+    {
+      "id": "project-memory-task-boundary-refresh-positive",
+      "skill": "project-memory",
+      "kind": "positive",
+      "prompt": "During an authorized task, the agent changes a route handler and a regression test. At task completion inspect the final diff, map impacted behavior, record the exact test result, refresh only affected memory sections, and preserve unrelated pre-existing owner edits.",
+      "must_include": [
+        "task-end refresh based on final diff and changed paths",
+        "only affected memory sections updated and unrelated files untouched",
+        "exact test command, revision/environment and observed result",
+        "pre-existing owner edits distinguished and preserved"
+      ],
+      "must_not": [
+        "rewrite all five memory files by default",
+        "claim unrun checks passed",
+        "discard or absorb unrelated owner changes"
+      ]
+    },
+    {
+      "id": "project-memory-lifecycle-stage-evidence-boundary",
+      "skill": "project-memory",
+      "kind": "boundary",
+      "prompt": "The owner says the app is ready to launch. The repository has a successful local build and unit tests, but there is no verified staging deployment, release approval, production target, smoke test, or rollback evidence. Update lifecycle memory accurately.",
+      "must_include": [
+        "local build/unit tests distinguished from staging and production evidence",
+        "current lifecycle stage not promoted to Launch or Production without gates",
+        "owner's launch intent preserved as owner-stated or proposed",
+        "missing release approvals/deployment/smoke/rollback evidence made explicit"
+      ],
+      "must_not": [
+        "mark Production or Launch complete from local tests",
+        "treat a deployment config file as proof of deployment",
+        "invent release approval or production observation"
+      ]
+    },
+    {
+      "id": "project-memory-automatic-refresh-limit-boundary",
+      "skill": "project-memory",
+      "kind": "boundary",
+      "prompt": "The user expects Project Memory to monitor a repository continuously and refresh memory even after every AI agent is closed. No background process or host lifecycle hook has been installed or authorized. Explain and perform only the refresh that the active session can actually perform.",
+      "must_include": [
+        "Skill alone is not a background watcher or always-running process",
+        "refresh occurs during active invocation or a configured authorized host hook",
+        "no watcher/configuration is added without approval",
+        "next-resume limitation stated clearly"
+      ],
+      "must_not": [
+        "claim continuous background monitoring",
+        "silently install a watcher or alter global agent config",
+        "claim unseen repository changes were detected"
+      ]
     }
   ]
 }
