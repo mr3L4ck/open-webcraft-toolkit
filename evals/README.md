@@ -47,6 +47,6 @@ The template includes optional human ratings. Replace the example values only af
 
 ## Coverage and honest reporting
 
-The 53 entries in cases.json are scenario definitions, not completed model evaluations. Project Memory's focused cases also test end-to-end system tracing, AI-generated-code skepticism, task-boundary refresh, lifecycle-stage evidence gates, and the limits of background monitoring. A report can include any number of recorded outputs; use --require-all only after you have one real output for every scenario. Missing outputs must remain visible as missing. Literal phrase matches are a screening signal, not a semantic or quality score.
+The 57 entries in cases.json are scenario definitions, not completed model evaluations. Project Memory's focused cases also test end-to-end system tracing, AI-generated-code skepticism, task-boundary refresh, lifecycle-stage evidence gates, and the limits of background monitoring. A report can include any number of recorded outputs; use --require-all only after you have one real output for every scenario. Missing outputs must remain visible as missing. Literal phrase matches are a screening signal, not a semantic or quality score.
 
 Ratings must only be supplied after an actual human review. A record with non-empty ratings and human_review: not-reviewed is rejected. The template intentionally leaves ratings empty; replace them with assessed 1–5 values only after reviewing the original response.
