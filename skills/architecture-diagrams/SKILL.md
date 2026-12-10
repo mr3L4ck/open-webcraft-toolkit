@@ -132,7 +132,7 @@ For every substantive task, provide:
 10. **Validation report:** renderer/tool and version, result, or explicit not-renderer-validated status.
 11. **Next-step hand-off:** dependencies and relevant follow-on Skill inputs; do not claim work outside this Skill was performed.
 
-Use templates in templates/ where a durable project artifact is requested. For a small request, use a reduced set and explain why.
+Use the appropriate reusable template when a durable project artifact is requested: templates/ARCHITECTURE-INDEX.md for the project diagram catalogue, templates/DIAGRAM-SPEC.md for each diagram's scope/evidence/validation, and templates/EVIDENCE-REGISTER.md for node/edge traceability and coverage gaps. For a small request, use a reduced set and explain why.
 
 ## Acceptance criteria
 
