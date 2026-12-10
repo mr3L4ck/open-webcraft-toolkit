@@ -156,13 +156,14 @@ def build_report(evaluation, created_at=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Screen recorded agent outputs against skill scenarios.")
     parser.add_argument("--input", required=True, type=Path, help="JSONL file with one recorded output per executed case")
+    parser.add_argument("--cases-file", type=Path, default=CASES_FILE, help="evaluation scenario JSON file; defaults to the shared toolkit fixture")
     parser.add_argument("--report", type=Path, help="write Markdown report; default prints to stdout")
     parser.add_argument("--json-report", type=Path, help="optional machine-readable JSON report")
     parser.add_argument("--require-all", action="store_true", help="require outputs for every fixture scenario")
     parser.add_argument("--force", action="store_true", help="allow replacing existing report files")
     args = parser.parse_args(argv)
     try:
-        cases = json.loads(CASES_FILE.read_text(encoding="utf-8"))
+        cases = json.loads(args.cases_file.read_text(encoding="utf-8"))
         records = load_jsonl(args.input)
         evaluation = evaluate_records(cases, records, require_all=args.require_all)
         report = build_report(evaluation)
