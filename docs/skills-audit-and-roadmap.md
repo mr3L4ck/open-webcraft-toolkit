@@ -4,7 +4,7 @@
 
 ## Audit conclusion
 
-All 18 skills are real, distinct starting packages. Each reviewed file has a mission, usage guidance, workflow, safety rules, deliverables, inputs, output contract, acceptance criteria, and a worked example. Most also contain meaningful domain-specific safeguards. This is substantially more than a list of names.
+All 18 skills are real, distinct starting packages. Each reviewed file has a mission, usage guidance, workflow, safety rules, deliverables, inputs, output contract, acceptance criteria, and a worked example. Most also contain meaningful domain-specific safeguards. This is substantially more than a list of names. A repository tree audit also found that each skill package currently contains only its single `SKILL.md`; no skill package yet has its own reference guides, detailed task templates, sample deliverables, or domain-specific helper resources. Project Memory is the first skill receiving a supporting resource pack through the shared five-file templates.
 
 However, the current files are still compact instruction briefs. Their common structure does not yet establish expert-level performance. The repository has 42 positive/boundary scenario definitions, but those are not completed agent executions and do not prove task quality. There are not yet adequate real-world, framework-diverse, multi-step execution records to call the 18 skills professionally complete.
 
@@ -34,6 +34,8 @@ The assessments below identify useful existing strengths and the main developmen
 | `analytics-conversion-optimizer` | Defines decision-linked events, data minimization, funnels, experiments, guardrails, and statistical caution. | Add event-schema/versioning examples, consent-aware implementation patterns, identity/attribution edge cases, data QA, experiment power/decision limitations, provider-neutral adapters, and privacy-retention test plans. |
 
 ## Shared gaps to address across the programme
+
+The current package shape is minimal: one `SKILL.md` per skill. Future active-skill cycles should add domain-specific supporting files only when they materially improve execution (for example, checklists, templates, reference notes, example artifacts, test fixtures, or scripts). Do not create files merely to increase package size.
 
 These cross-cutting gaps should be addressed inside the active skill only when relevant; they do not authorize mass-editing all 18 files.
 
