@@ -244,14 +244,16 @@ A Skill is not a background watcher. It cannot detect changes while no agent ses
 ## Cross-agent handoff protocol
 
 - Use plain Markdown and repository-relative paths so the handoff is host-neutral.
-- Do not depend on hidden chat context, provider-specific memory, or private scratchpads.
-- Record source agent/tool and version only when known.
-- Tell the receiving agent what to inspect first; do not assume identical permissions, installed tools, credentials, or working directory.
-- Distinguish repository facts from observations local to the previous machine.
-- Include one next safe action and approvals still required.
-- Never transfer secrets or raw customer data.
+- The sender records project root, repository/branch/commit/working-tree state when available, task scope, source agent/tool/version, evidence paths, actual checks, blockers, approvals, and one next safe action.
+- Separate completed, tested, released, and proposed work. Mark recorded-but-not-rerun checks explicitly.
+- The receiver performs a cold start: read the handoff and project memory, independently confirm the project root, inspect Git state when available, and re-verify high-impact/volatile claims against current source.
+- The receiver returns a structured acknowledgment: independently verified facts, sender-reported facts not re-verified, conflicts/stale claims, missing evidence, approval boundaries, and next safe action.
+- Do not begin non-trivial implementation until project root, objective, scope, permissions, blockers, and next action are clear. If unclear, remain read-only and ask one focused question.
+- Never depend on hidden chat context, provider-specific memory, or private scratchpads. Do not assume identical tools, permissions, credentials, environment, or working directory.
+- Distinguish repository facts from machine-local observations. Never transfer secrets, raw customer data, or unredacted production logs.
+- A same-host fresh-session test is a cold-start proxy, not cross-host runtime certification. Certify a host only after that host independently discovers/reads the Skill and completes a handoff test.
 
-See references/CROSS-AGENT-HANDOFF.md for the handoff structure.
+See references/CROSS-AGENT-HANDOFF.md for sender, receiver, and acceptance checklists.
 
 ## Bundled resources
 

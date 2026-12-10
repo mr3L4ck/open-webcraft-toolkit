@@ -42,7 +42,7 @@ TEMPLATE_REQUIREMENTS = {
 REFERENCE_REQUIREMENTS = {
     "MEMORY-UPDATE-POLICY.md": ("Action matrix", "Ask owner", "Append new entries", "public/shared repository"),
     "PROJECT-INSPECTION-CHECKLIST.md": ("Project boundary", "Security and trust boundaries", "Memory reconciliation", "Write and verify"),
-    "CROSS-AGENT-HANDOFF.md": ("Handoff metadata", "Verified current state", "Approval boundaries", "One next safe action"),
+    "CROSS-AGENT-HANDOFF.md": ("Handoff metadata", "Verified current state", "Approval boundaries", "One next safe action", "Receiving-agent protocol", "Receiving-agent acknowledgment", "Handoff validation"),
     "PROJECT-MODEL-PLAYBOOK.md": ("Trace critical journeys end to end", "authorization matrix", "data lineage", "Evidence and coverage model", "AI-generated / vibe-coded project checks"),
     "CONTEXT-REFRESH-AND-LIFECYCLE.md": ("task-start and task-end refreshes", "Refresh trigger matrix", "not a background daemon", "Project lifecycle model and evidence gates", "Idempotence and change control"),
 }
@@ -163,6 +163,24 @@ class ProjectMemoryPackageTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 self.assertIn(path.lower(), self.lower)
+
+    def test_cross_agent_handoff_requires_sender_evidence_and_receiver_verification(self):
+        handoff = (REFERENCES / "CROSS-AGENT-HANDOFF.md").read_text(encoding="utf-8").lower()
+        for marker in (
+            "sender protocol",
+            "receiving-agent protocol",
+            "cold start",
+            "independently resolve the project root",
+            "recorded / not re-run",
+            "receiving-agent acknowledgment",
+            "one next safe action and stop condition",
+            "same host",
+            "not proof of cross-host compatibility",
+            "hidden chat history",
+            "no secrets",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, handoff)
 
     def test_architecture_template_models_journeys_authz_data_and_coverage(self):
         architecture = (BUNDLED_TEMPLATES / "ARCHITECTURE.md").read_text(encoding="utf-8")

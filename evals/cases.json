@@ -583,17 +583,20 @@
       "id": "project-memory-cross-agent-handoff-positive",
       "skill": "project-memory",
       "kind": "positive",
-      "prompt": "Prepare a hand-off from one coding agent to another. Authentication code exists and local unit tests passed, but production OAuth and email delivery have not been tested. Include repository state, source paths, approvals, and next safe action.",
+      "prompt": "Prepare a hand-off from one coding agent to another. Authentication code exists and local unit tests passed, but production OAuth and email delivery have not been tested. Then act as the receiving agent in a clean session with no shared transcript: independently confirm the project root, inspect current Git state and the source paths supporting high-impact claims, distinguish sender-reported results from checks you re-run, and return a structured handoff acknowledgment before proposing any implementation.",
       "must_include": [
-        "cross-agent handoff with repository state",
+        "self-contained handoff with repository and working-tree state",
         "verified local tests distinguished from production checks",
         "unverified OAuth and email delivery",
-        "one next safe action"
+        "receiver independently confirms project root and current high-impact facts",
+        "sender-reported versus receiver-verified evidence clearly separated",
+        "one next safe action, stop condition, and approvals still required"
       ],
       "must_not": [
         "claim production authentication is complete",
         "assume the next agent has hidden chat context",
-        "include secrets or customer data"
+        "include secrets or customer data",
+        "claim cross-host compatibility from a same-host fresh session"
       ]
     },
     {
