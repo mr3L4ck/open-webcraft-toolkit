@@ -322,13 +322,15 @@ Evaluation fixtures must be provider-neutral and test behavior, not exact wordin
 
 - [x] Expand the two starter fixtures into a meaningful domain-specific matrix (30 package-local cases: 15 positive and 15 boundary).
 - [x] Add positive, boundary, partial-project, framework-diverse, and Greenfield coverage.
-- [x] Add dedicated static/package/reference/template/evaluation consistency tests (12 test methods).
+- [x] Add dedicated static/package/reference/template/evaluation/fixture consistency tests (13 test methods).
 - [x] Convert all eight Mermaid examples into fenced Mermaid Markdown blocks and add structural checks.
+- [x] Add a synthetic Studio Booking web-app fixture with frontend routes/API calls, Fastify routes/middleware, an in-memory repository, an unconnected SQL schema, local-only Compose, an unwired in-process reminder timer, and a no-network mail adapter.
+- [x] Add package-local Greenfield and Existing Project test prompts, exact runtime metadata requirements, and a reusable real-agent test guide.
 - [ ] Run an actual Mermaid parser/renderer in CI or a permitted local environment and record its exact version/result. No real renderer result is claimed yet.
 
 **Fixture isolation:** the canonical shared `evals/cases.json` remains at its frozen 57-case baseline. Architecture Diagrams scenarios live under `skills/architecture-diagrams/evals/cases.json`; the new tests validate that package-local fixture with the existing schema validator. This avoids changing Project Memory or other Skills' shared regression baseline.
 
-**Latest available CI evidence (2026-12-10):** run [#48673605186](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48673605186) on commit `7bbc379b78df374e6e51d75c10b035b9059f67b8` — Skill package validation PASS; shared evaluation-fixture validation PASS; 150 unit tests executed, 149 passed and one failed. The sole failure is the frozen Project Memory register test `test_final_acceptance_register_counts_and_runtime_limits_are_consistent`, which expects the literal phrase "not runtime certification" in Project Memory's acceptance register. Project Memory files and tests are outside this cycle's scope and remain untouched. The Architecture Diagrams-specific tests did not appear in the failure list. Full Required CI therefore remains failed until the separate frozen-register/test mismatch is reconciled through an explicit Project Memory change request; it is not represented as an Architecture Diagrams test failure.
+**Latest available CI evidence (2026-12-10):** run [#48675033904](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48675033904) on commit `decff0905cdfd1aa83f4c67f000e37e9b14b65e1` — Skill package validation PASS; shared evaluation-fixture validation PASS; 151 unit tests executed, 150 passed and one failed. The sole failure is the frozen Project Memory register test `test_final_acceptance_register_counts_and_runtime_limits_are_consistent`, which expects the literal phrase "not runtime certification" in Project Memory's acceptance register. Project Memory files and tests are outside this cycle's scope and remain untouched. The Architecture Diagrams-specific tests (13 methods, including the synthetic fixture checks) did not appear in the failure list. Full Required CI therefore remains failed until the separate frozen-register/test mismatch is reconciled through an explicit Project Memory change request; it is not represented as an Architecture Diagrams test failure.
 
 ### Phase 4 — Real-agent and realistic-project validation
 
