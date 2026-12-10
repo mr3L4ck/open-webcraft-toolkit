@@ -1,6 +1,7 @@
 """Focused package, evidence, template and evaluation tests for Architecture Diagrams."""
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -10,6 +11,8 @@ SKILL = PACKAGE / "SKILL.md"
 REFERENCES = PACKAGE / "references"
 TEMPLATES = PACKAGE / "templates"
 CASES_FILE = PACKAGE / "evals" / "cases.json"
+sys.path.insert(0, str(ROOT / "scripts"))
+import validate_skill_evals
 
 REQUIRED_REFERENCES = {
     "WEB-APP-INSPECTION.md",
@@ -109,6 +112,11 @@ class ArchitectureDiagramsEvaluationTests(unittest.TestCase):
         self.assertGreaterEqual(kinds.count("positive"), 12)
         self.assertGreaterEqual(kinds.count("boundary"), 12)
         self.assertEqual(kinds.count("positive"), kinds.count("boundary"))
+
+    def test_package_local_fixture_passes_toolkit_schema_validator(self):
+        data = json.loads(CASES_FILE.read_text(encoding="utf-8"))
+        errors = validate_skill_evals.validate_eval_data(data, {"architecture-diagrams"})
+        self.assertEqual(errors, [])
 
     def test_architecture_case_ids_are_unique(self):
         cases = [x for x in load_cases() if x.get("skill") == "architecture-diagrams"]
