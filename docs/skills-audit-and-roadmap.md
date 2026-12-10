@@ -92,10 +92,11 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 
 ## Active skill and status
 
-- **Active skill:** `project-memory`
-- **Status:** Project Memory upgrade and dedicated regression batch implemented; full CI matrix passed on `1e0f08cf23098cfa64bf4bd0480815e9645a24c9` (run [#48651433707](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48651433707)); independent Claude Desktop Code-tab cold-start handoff returned PARTIAL; exact local package/archive comparison, targeted BookNest memory correction, actual diff review, and remaining host runtime evidence are pending.
-- **Frozen skills:** None of the 18 has passed the new programme-level acceptance gate yet. Existing preliminary runtime observations are retained as evidence but are not treated as a freeze.
-- **Other 17 skills:** Frozen from incidental edits while `project-memory` is active.
+- **Active skill:** `architecture-diagrams` (order 2).
+- **Frozen skill:** `project-memory` — content-final for the sequential development programme at exact package revision `46471d1723b433589a06f3d0607e2db996238cc9`. The owner-supplied local acceptance report confirms 12/12 archive SHA-256 matches, installer dry-run/replace/verify success, preservation backup, Fastify version-layer correction in exactly three BookNest memory files, before/after review, owner sentence preservation, DEC-001/DEC-002 retained, and DECISIONS/SECURITY hashes unchanged.
+- **Freeze evidence:** Independent same-host cold-start handoff in Claude Desktop Code tab; final BookNest archive-install/reconciliation report; 23 Project Memory scenario definitions; 26 dedicated regression tests; latest completed full CI before this documentation update passed 10/10 jobs on `ccf16355c17e3ba54c31e7969c0e5178c315c557` (run [#48652018379](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48652018379)).
+- **Runtime boundary:** Claude Desktop Code tab was the observed real-agent surface; Claude Code CLI and the other five targets are not thereby certified. Universal six-host compatibility remains unclaimed.
+- **Other 16 skills:** Frozen while `architecture-diagrams` is active.
 
 ## Important release rule
 
@@ -104,7 +105,7 @@ Do not merge the preview PR or publish v1.0 merely because the audit and skill f
 
 ## Project Memory upgrade batch — 2026-12-10
 
-The first Project Memory capability expansion is in progress on the feature branch. Scope is restricted to `skills/project-memory/`, the synchronized maintainer templates in `templates/project-memory/`, its dedicated test, its evaluation cases, and directly related product/readiness documentation. The other 17 canonical skills and their supporting files remain frozen and unchanged.
+The Project Memory capability expansion was completed and frozen for the sequential development programme on the feature branch.
 
 Upgrade content:
 - Reframed the skill as a project-context lifecycle manager, not merely a five-file generator.
@@ -117,4 +118,9 @@ Upgrade content:
 - Added bundled references for update authorization, project inspection, and provider-neutral cross-agent handoff.
 - Expanded Project Memory evaluations to 23 focused scenarios; total scenario definitions are now 57.
 
-This is a development batch, not a freeze certification. Required next evidence: run dedicated tests/validators on the exact resulting branch head, conduct updated real-agent tests for the changed package, review actual outputs, and close any remaining defects before marking Project Memory Frozen.
+Final local acceptance PASS (2026-12-10): the target commit archive was installed into the in-scope BookNest project using the Skill Manager. Dry-run showed one intended replacement, the prior install was preserved as `.owct-backup`, installer verification returned OK, and all 12 relative paths/SHA-256 hashes matched. The Fastify version layers were corrected in PROJECT.md, ARCHITECTURE.md, and STATUS.md only; before/after review showed exactly those three files changed, owner text was preserved, DEC-001/002 remained Accepted, DECISIONS/SECURITY hashes were unchanged, and source/tests/dependencies/Git/parent-scope installation were untouched. Project Memory is now frozen for sequential skill development; future changes require an explicit change request and regression impact review. This does not certify all six agent hosts.
+
+
+## Next skill cycle — architecture-diagrams
+
+The next active skill is `architecture-diagrams`, following the approved sequential order. Only its canonical package, purpose-built acceptance plan, focused evaluation cases, and directly required tests/docs may be changed during that cycle. `project-memory` remains frozen at its recorded package revision; the other 16 skills remain frozen. The next cycle must produce diagram-selection guidance, richer diagram patterns for system decomposition/data/auth/deployment/failure paths, renderer validation and no-renderer fallbacks, source-to-diagram traceability, and positive/boundary tests before real-agent validation and freeze review.

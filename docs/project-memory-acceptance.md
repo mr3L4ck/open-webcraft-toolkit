@@ -6,12 +6,12 @@ Scope: Project Memory only, including its canonical skill, references, synchroni
 
 | Capability | Implemented | Evidence and remaining limitation |
 |---|---|---|
-| Deep project understanding | Evidence-led root resolution, end-to-end journey tracing, authorization/data lineage, coverage gaps, generated-code skepticism | BookNest source audit observed in Claude Desktop Code tab. Broader framework/project diversity remains desirable. |
-| Intelligent project memory | Five project-local files, evidence labels, freshness/conflict handling, dependency version provenance | BookNest reconciliation report and static tests. Exact independent before/after diff review remains outstanding. |
+| Deep project understanding | Evidence-led root resolution, end-to-end journey tracing, authorization/data lineage, coverage gaps, generated-code skepticism | BookNest read-only source audit and separate cold-start receiving-agent report; high-impact source facts independently checked. Broader project diversity remains a future quality expansion. |
+| Intelligent project memory | Five project-local files, evidence labels, freshness/conflict handling, dependency version provenance | Local final report confirms exact target archive sync (12/12 SHA-256), installer verification, and Fastify version-layer correction in PROJECT/ARCHITECTURE/STATUS with before/after comparison. |
 | Decision history | Append-only log, Accepted requires owner approval, Proposed stays Proposed | Synthetic approval-boundary observations and static tests. |
 | Automatic refresh | Task-start/task-end triggers, final-diff impact mapping, smallest affected update, idempotent no-op, explicit no-background-watcher limit | BookNest task-end refresh observed. No proof of unprompted background monitoring; exact independent diff review remains outstanding. |
-| Cross-agent handoff | Sender snapshot, receiver cold start, root/state checks, targeted evidence re-verification, structured acknowledgment, stop conditions | Protocol and regression test implemented. Existing handoff run repeated the same-session test, so independent fresh-session/other-host acceptance is still pending. |
-| Integrity and privacy | Evidence/freshness labels, owner-text/history protection, secret/customer-data exclusions, conflict handling | Synthetic privacy/approval boundaries and BookNest report. Broader adversarial runtime coverage remains pending. |
+| Cross-agent handoff | Sender snapshot, receiver cold start, root/state checks, targeted evidence re-verification, structured acknowledgment, stop conditions | Independent clean-session Claude Desktop Code-tab receiver completed the structured acknowledgment and reconstructed high-impact BookNest facts. The target package was subsequently installed and verified at the exact archive revision. Other-host runtime remains pending. |
+| Integrity and privacy | Evidence/freshness labels, owner-text/history protection, secret/customer-data exclusions, conflict handling | Final local report confirms exact owner sentence preserved, DECISIONS.md and SECURITY.md hashes unchanged, DEC-001/002 still Accepted, and no prohibited files changed. Broader adversarial cases remain future evaluation work. |
 | Lifecycle awareness | Greenfield through Archived stages, evidence-gated promotion, owner approval, production operational proof | Lifecycle rules and static tests. Additional independent runtime lifecycle cases remain pending. |
 
 ## Automated coverage
@@ -36,15 +36,13 @@ All six targets have installer-level path/safety coverage and documented discove
 
 A formal runtime pass needs exact host surface/version, OS, toolkit revision, install scope, discovery evidence, invocation output, positive and boundary behavior, and human review.
 
-## External acceptance still required
+## Remaining programme-level limitations
 
-- Compare the in-scope installed package against the official codeload archive for target commit `46471d1723b433589a06f3d0607e2db996238cc9` using relative paths and SHA-256. A local `.git` directory is not needed; GitHub confirms the commit tree contains 12 Project Memory package files and the Project Memory subtree is unchanged through the later branch head.
-- Apply the narrowly scoped BookNest Fastify version correction to PROJECT/ARCHITECTURE/STATUS after the archive comparison passes. Preserve the owner sentence; do not touch DECISIONS/SECURITY, tests, or source code.
-- Review the exact memory change diff if a usable before-image/Git baseline exists. If not, state that limitation rather than claiming an independent before/after diff.
-- Runtime evidence for hosts the maintainer can access. Unavailable hosts remain Pending.
-- Human review of actual agent outputs; literal phrase matching is only a screening signal.
-- Full CI pass on the exact final branch head. The latest completed full matrix [run #48652018379](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48652018379) passed all 10 jobs on `ccf16355c17e3ba54c31e7969c0e5178c315c557`; rerun after this acceptance-register update.
-- Maintainer review of the PR diff. Merge and release are separate approvals.
+- Runtime discovery/invocation evidence is still required separately for Codex, Claude Code CLI, OpenCode, Cursor, VS Code Copilot, and Antigravity. The current BookNest run used Claude Desktop Code tab; do not label it Claude Code CLI certification.
+- The 23 focused cases are scenario definitions. Not all 23 have recorded real-agent outputs and human scores. Additional model-output evaluation is a continuing quality-improvement activity, not a blocker to the completed BookNest acceptance.
+- No background watcher is provided. Refresh happens during an active Skill invocation or an explicitly supported host hook.
+- The latest completed full CI matrix at the time of this acceptance record passed all 10 jobs on `ccf16355c17e3ba54c31e7969c0e5178c315c557` (run [#48652018379](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48652018379)). Subsequent documentation commits must pass CI on their own final head before PR readiness is claimed.
+- PR review, merge, and release approval remain separate maintainer decisions.
 
 ## Independent receiving-agent test procedure
 
@@ -81,6 +79,50 @@ The official codeload archive for target commit `46471d1723b433589a06f3d0607e2db
 3. Only after exact package equality is confirmed, correct the BookNest memory version fields to distinguish manifest-declared `^5.2.0` from lockfile-resolved/installed `5.12.8`. Update only PROJECT/ARCHITECTURE and a concise STATUS verification note; preserve the owner sentence and all decisions.
 4. Do not modify the stale parent-scope installation or infer a clean Git state. Keep recorded tests marked as historical/not rerun.
 4. Host runtime status remains limited to the Claude Desktop Code tab. Codex, Claude Code CLI, OpenCode, Cursor, VS Code Copilot, and Antigravity runtime evidence must remain separately classified.
+## Final local acceptance — PASS (2026-12-10)
+
+The owner supplied the final local execution report. All acceptance gates for exact Project Memory package synchronization and the BookNest reconciliation passed.
+
+### Exact package installation
+
+- Target commit: `46471d1723b433589a06f3d0607e2db996238cc9`.
+- Archive: [official codeload archive](https://codeload.github.com/mr3L4ck/open-webcraft-toolkit/zip/46471d1723b433589a06f3d0607e2db996238cc9).
+- The Skill Manager dry-run planned exactly one replacement: `.claude/skills/project-memory` for `claude-code`, `cursor`, and `opencode`; no unrelated Skill was selected.
+- Actual installer result: `replace`; prior package preserved at `.claude/skills/project-memory.owct-backup`.
+- Installer verification returned `OK .claude/skills/project-memory` (exit 0).
+- Installer manifest path and consumer list were correct; the managed package hash was updated (reported prefix: `119f1b5c…` to `258166187a…`).
+- Relative path sets matched exactly: 12 files on each side. All 12 per-file SHA-256 comparisons returned MATCH. The backup remains preserved.
+
+### Authorized BookNest memory correction
+
+Only these three project-local memory files changed: `.project-memory/PROJECT.md`, `.project-memory/ARCHITECTURE.md`, and `.project-memory/STATUS.md` (reported total: +21 / -3).
+
+| Fastify evidence layer | Final recorded value | Evidence path |
+|---|---|---|
+| Manifest-declared range | `^5.2.0` | `package.json` |
+| Lockfile-resolved version | `5.12.8` | `package-lock.json` |
+| Installed version | `5.12.8` | `node_modules/fastify/package.json` |
+| Running-process version | Unknown | Not inspected |
+
+STATUS.md records this as a memory-only reconciliation. Vitest and TypeScript results remain historical and were not rerun.
+
+### Preservation and scope checks
+
+- The exact owner-authored sentence was preserved byte-for-byte.
+- DEC-001 and DEC-002 remain Accepted; no decision was added, removed, or promoted.
+- DECISIONS.md and SECURITY.md SHA-256 values were unchanged (reported prefixes: `403099cd…` and `1a8b66ec…`).
+- Only the three authorized memory files changed. Application source/tests, package manifests, lockfile, dependencies, Git state, parent-scope stale Skill, and all other Skills were untouched.
+- Temporary ZIP/extraction/snapshot directories were removed. The `.owct-backup` rollback copy was retained.
+- No tests, type-checks, deploys, or external production services were run.
+
+**Final local result: PASS.** This verifies the exact Project Memory package archive sync and the authorized BookNest memory reconciliation. The report was supplied from the local Windows execution; its machine files are not directly mounted in this repository session, so the details above are recorded as owner-supplied execution evidence.
+
+### Freeze decision
+
+Project Memory is **CONTENT-FINAL / FROZEN for the sequential Skill-development programme** at target package revision `46471d1723b433589a06f3d0607e2db996238cc9`. Do not alter its canonical package while developing another Skill unless an explicit Project Memory change request is opened and regression-tested against this freeze record.
+
+This freeze is not a claim of universal six-host runtime certification, production monitoring, or background filesystem watching. Keep host-specific runtime states separate in `docs/agent-compatibility.md`.
+
 ## Freeze rule
 
 Do not label Project Memory 100% runtime-certified across all six hosts without those runtime tests. Mark the development batch content-final only after dedicated tests, fixture validation, full CI, and human review of available evidence pass. Keep every unavailable or unverified item visible rather than silently waiving it.
