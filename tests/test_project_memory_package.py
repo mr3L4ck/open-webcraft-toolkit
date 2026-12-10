@@ -43,6 +43,8 @@ REFERENCE_REQUIREMENTS = {
     "MEMORY-UPDATE-POLICY.md": ("Action matrix", "Ask owner", "Append new entries", "public/shared repository"),
     "PROJECT-INSPECTION-CHECKLIST.md": ("Project boundary", "Security and trust boundaries", "Memory reconciliation", "Write and verify"),
     "CROSS-AGENT-HANDOFF.md": ("Handoff metadata", "Verified current state", "Approval boundaries", "One next safe action"),
+    "PROJECT-MODEL-PLAYBOOK.md": ("Trace critical journeys end to end", "authorization matrix", "data lineage", "Evidence and coverage model", "AI-generated / vibe-coded project checks"),
+    "CONTEXT-REFRESH-AND-LIFECYCLE.md": ("task-start and task-end refreshes", "Refresh trigger matrix", "not a background daemon", "Project lifecycle model and evidence gates", "Idempotence and change control"),
 }
 
 
@@ -156,9 +158,29 @@ class ProjectMemoryPackageTests(unittest.TestCase):
             "references/MEMORY-UPDATE-POLICY.md",
             "references/PROJECT-INSPECTION-CHECKLIST.md",
             "references/CROSS-AGENT-HANDOFF.md",
+            "references/PROJECT-MODEL-PLAYBOOK.md",
+            "references/CONTEXT-REFRESH-AND-LIFECYCLE.md",
         ):
             with self.subTest(path=path):
                 self.assertIn(path.lower(), self.lower)
+
+    def test_architecture_template_models_journeys_authz_data_and_coverage(self):
+        architecture = (BUNDLED_TEMPLATES / "ARCHITECTURE.md").read_text(encoding="utf-8")
+        for marker in ("End-to-end user journey traces", "Authorization matrix", "Data lineage", "Evidence coverage", "Middleware/authz"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker.lower(), architecture.lower())
+
+    def test_deep_project_model_does_not_treat_file_inventory_as_full_understanding(self):
+        playbook = (REFERENCES / "PROJECT-MODEL-PLAYBOOK.md").read_text(encoding="utf-8").lower()
+        for marker in ("ui/client", "server-side authorization", "data store", "tests", "partial", "not runtime verified"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, playbook)
+
+    def test_context_refresh_is_task_bounded_and_host_limitations_are_explicit(self):
+        refresh = (REFERENCES / "CONTEXT-REFRESH-AND-LIFECYCLE.md").read_text(encoding="utf-8").lower()
+        for marker in ("task start", "task end", "not a background daemon", "host-native lifecycle hook", "repeated refreshes", "production"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, refresh)
 
     def test_templates_have_no_credential_examples(self):
         for path in list(TEMPLATES.glob("*.md")) + list(BUNDLED_TEMPLATES.glob("*.md")):
@@ -186,7 +208,8 @@ class ProjectMemoryPackageTests(unittest.TestCase):
         project_cases = [case for case in cases if case.get("skill") == "project-memory"]
         kinds = [case["kind"] for case in project_cases]
         self.assertGreaterEqual(kinds.count("positive"), 8)
-        self.assertGreaterEqual(kinds.count("boundary"), 6)
+        self.assertGreaterEqual(kinds.count("boundary"), 8)
+        self.assertGreaterEqual(kinds.count("positive"), 11)
         self.assertEqual(len({case["id"] for case in project_cases}), len(project_cases))
         for case in project_cases:
             self.assertTrue(case["prompt"].strip())
