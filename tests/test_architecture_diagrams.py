@@ -85,6 +85,14 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
         self.assertIn("illustrative", patterns.casefold())
         self.assertIn("not a default architecture", patterns.casefold())
 
+    def test_mermaid_examples_are_renderable_markdown_blocks(self):
+        patterns = (REFERENCES / "MERMAID-PATTERNS.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"```mermaid\n(.*?)\n```", patterns, flags=re.DOTALL)
+        self.assertEqual(len(blocks), 8)
+        for block in blocks:
+            with self.subTest(first_line=block.splitlines()[0]):
+                self.assertRegex(block, r"^(flowchart(?:\s+\w+)?|sequenceDiagram|erDiagram|stateDiagram-v2)\s*$")
+
     def test_evidence_policy_separates_source_render_and_architecture_review(self):
         policy = (REFERENCES / "EVIDENCE-AND-VALIDATION.md").read_text(encoding="utf-8")
         for phrase in (
