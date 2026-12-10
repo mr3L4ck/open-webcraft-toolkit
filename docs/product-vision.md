@@ -130,22 +130,20 @@ No skill or host should be called production-ready solely because its Markdown f
 
 ## Implementation roadmap
 
-### P0 — Establish a dependable foundation
-
-- Correct the documented and implemented backup/restore contract. Add an explicit, tested rollback operation that restores both package files and matching manifest metadata, or clearly limit and rename the feature until this is supported.
-- Add an agent-driven setup entry flow that can obtain the repository, identify the host safely, preview installation, install all 18 skills globally at user scope, and verify them.
-- Make global/user-level setup the standard path; keep project scope as an explicit advanced alternative.
-- Test setup and recovery on clean disposable projects.
-
-### P1 — Professionalize the 18 skills, one at a time
+### P0 — Professionalize the 18 skills sequentially
 
 - Audit all 18 skills and define a dependency-aware development order before editing them.
 - Develop exactly one skill at a time. Only the active skill's canonical file, supporting resources, and dedicated tests/evals may change in that work cycle; the other 17 skills remain frozen and untouched.
 - Expand the active skill into an evidence-driven, domain-specific professional capability, with reusable deliverables, failure handling, practical examples, and concrete acceptance tests.
 - Validate the active skill against both AI-generated/vibe-coded projects and human-built existing projects where applicable.
 - Freeze a skill only after its dedicated tests, boundary checks, real-agent invocation, and human review pass. Record the completed revision and evidence.
-- Reopen a frozen skill only through an explicit, documented change request with regression testing.
-- Keep the canonical source in `skills/<skill-id>/`.
+
+### P1 — Complete global setup and installer recovery
+
+- Add an agent-driven setup entry flow that can obtain the repository, identify the host safely, preview installation, install all 18 skills globally at user scope, and verify them.
+- Make global/user-level setup the standard path; keep project scope as an explicit advanced alternative.
+- Add complete rollback that restores both package files and matching manifest metadata; test replacement failures and user-modified package protection.
+- Test setup and recovery on clean disposable projects.
 
 ### P2 — Make orchestration genuinely useful
 
@@ -164,13 +162,19 @@ No skill or host should be called production-ready solely because its Markdown f
 
 ## Current baseline and honest status
 
-The v0.3.0 preview currently contains 18 canonical skill files, a local Skill Manager, a plan-generating Orchestrator, a manual workflow-state recorder, 36 evaluation scenario definitions, and cross-platform installer/validator tests.
+The v0.3.0 preview currently contains 18 canonical skill files, a local Skill Manager, a plan-generating Orchestrator, a manual workflow-state recorder, 42 evaluation scenario definitions, and cross-platform installer/validator tests.
 
 The present Orchestrator produces plans; it does not launch an agent. The Workflow Runner records operator-entered progress; it does not verify that an agent completed work. The output evaluator uses literal phrase screening and human-review fields; it is not semantic model evaluation.
 
 The existing `--overwrite` path preserves a backup, and installation failure handling attempts to restore the prior package. There is not yet a user-facing rollback command that restores both the previous package and the manifest hash. A manual file-only restore can therefore leave the package marked modified by `verify`.
 
 The 18 skill files already have a common structure and domain-specific content, but their existence and current fixtures do not prove professional task quality. They must be improved and tested individually before the toolkit is described as complete.
+
+### P4 — Product packaging and stable release
+
+- Complete the final README, branding/logo, user-facing setup guide, supported-agent requirements, and documentation using evidence from the finished skills and host tests.
+- Review the license and third-party asset obligations; do not imply that an open-source license removes third-party obligations.
+- Review the complete PR diff, verify the latest CI and host evidence, obtain maintainer approval, and only then merge and publish v1.0.
 
 ## Definition of done
 

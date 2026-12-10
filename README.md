@@ -90,7 +90,7 @@ python scripts/validate_skill_evals.py
 python -m unittest discover -s tests -v
 ```
 
-The validator checks package structure and the authoring contract. All 18 skills have positive and boundary scenarios (36 total). `scripts/evaluate_skill_outputs.py` screens real recorded outputs using literal phrase matching and produces Markdown/JSON reports; it is not semantic grading. Human review and real host tests are required. See [Evaluation Scenarios](evals/README.md).
+The validator checks package structure and the authoring contract. The evaluation set currently contains 42 positive/boundary scenario definitions; Project Memory has eight focused scenarios. These are not completed model executions. `scripts/evaluate_skill_outputs.py` screens real recorded outputs using literal phrase matching and produces Markdown/JSON reports; it is not semantic grading. Human review and real host tests are required. See [Evaluation Scenarios](evals/README.md).
 
 ## Design principles
 
@@ -112,7 +112,7 @@ orchestrator/            Workflow contract and beginner start prompt
 workflow state:           Local .owct/active-workflow.json (gitignored)
 scripts/                 Skill Manager, Orchestrator, output evaluator, validators
 tests/                   Standard-library regression tests
-evals/                   36 behavior scenarios and output-record template
+evals/                   42 behavior scenarios and output-record template
 templates/               Portable project-memory templates
 integrations/             Agent-specific paths and compatibility notes
 docs/                     Beginner guide, architecture, installation, safety, authoring

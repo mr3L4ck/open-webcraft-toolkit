@@ -6,7 +6,7 @@
 
 All 18 skills are real, distinct starting packages. Each reviewed file has a mission, usage guidance, workflow, safety rules, deliverables, inputs, output contract, acceptance criteria, and a worked example. Most also contain meaningful domain-specific safeguards. This is substantially more than a list of names.
 
-However, the current files are still compact instruction briefs. Their common structure does not yet establish expert-level performance. The repository has 36 positive/boundary scenario definitions, but those are not completed agent executions and do not prove task quality. There are not yet adequate real-world, framework-diverse, multi-step execution records to call the 18 skills professionally complete.
+However, the current files are still compact instruction briefs. Their common structure does not yet establish expert-level performance. The repository has 42 positive/boundary scenario definitions, but those are not completed agent executions and do not prove task quality. There are not yet adequate real-world, framework-diverse, multi-step execution records to call the 18 skills professionally complete.
 
 ## Skill-by-skill audit
 
@@ -91,7 +91,7 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 ## Active skill and status
 
 - **Active skill:** `project-memory`
-- **Status:** Audit completed; professional upgrade not yet started.
+- **Status:** Audit completed; first Project Memory upgrade batch implemented; CI/runtime/human acceptance pending.
 - **Frozen skills:** None of the 18 has passed the new programme-level acceptance gate yet. Existing preliminary runtime observations are retained as evidence but are not treated as a freeze.
 - **Other 17 skills:** Frozen from incidental edits while `project-memory` is active.
 
