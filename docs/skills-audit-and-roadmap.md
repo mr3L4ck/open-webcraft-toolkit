@@ -92,12 +92,14 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 
 ## Architecture Diagrams development status
 
-- **Phase:** Phase 2 complete; Phase 3 evaluation/regression baseline implemented; Phase 4 real-agent validation pending.
+- **Phase:** Phase 2 complete; Phase 3 evaluation/regression assets implemented; Phase 4 real-agent validation pending.
 - **Specification:** [Architecture Diagrams — Development Specification & Acceptance Plan](architecture-diagrams-acceptance.md).
 - **Primary modes:** Existing Project (As-Is), Greenfield (To-Be), Feature Impact, and Architecture Audit / Drift Reconciliation.
-- **Phase 2:** Canonical Skill router, five web-app/diagram/evidence references, and three reusable templates are implemented. Phase 3 evaluation/test assets are in place: 26 package-local scenarios (13 positive/13 boundary) and 12 dedicated test methods. The shared 57-scenario fixture remains unchanged to preserve Project Memory's frozen regression baseline. Mermaid source is in fenced Markdown blocks; actual renderer validation remains pending. Latest CI passed package and shared-eval validators; full unit-test gate remains blocked by one frozen Project Memory acceptance-register wording assertion (details in `architecture-diagrams-acceptance.md`).
-- **Freeze boundary:** Only Architecture Diagrams package files, its dedicated evaluation/tests, and directly related acceptance documentation may change. Project Memory and the other 16 Skills remain frozen.
-- **Current implementation:** The canonical Skill has been expanded, with five references, three templates, 26 package-local evaluations and 12 dedicated test methods. Full-suite CI still has one separate frozen Project Memory register assertion failure; Architecture-specific tests have not appeared in the failure list. Actual Mermaid renderer validation and real-agent scenarios remain pending.
+- **Package:** Provider-neutral canonical Skill, five detailed references, and three reusable templates are in place.
+- **Evaluation:** 30 package-local scenarios (15 positive / 15 boundary), including a synthetic Studio Booking web-app fixture with deliberately mismatched persistence/deployment evidence.
+- **Automated checks:** 13 dedicated test methods. Latest available CI run validates skill packages and evaluation fixtures successfully; 151 unit tests ran, with 150 passing and one failing in the separate frozen Project Memory acceptance-register wording test. No Architecture Diagrams-specific test was listed as failing. See the acceptance plan for the exact run and failure.
+- **Pending:** Actual Mermaid renderer execution and real Claude Code Greenfield/Existing/partial-evidence scenario outputs with human review.
+- **Freeze boundary:** Architecture Diagrams is the sole active Skill. Project Memory and the other 16 Skills remain frozen and untouched.
 
 ## Active skill and status
 
