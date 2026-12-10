@@ -9,7 +9,7 @@ Scope: Project Memory only, including its canonical skill, references, synchroni
 | Deep project understanding | Evidence-led root resolution, end-to-end journey tracing, authorization/data lineage, coverage gaps, generated-code skepticism | BookNest read-only source audit and separate cold-start receiving-agent report; high-impact source facts independently checked. Broader project diversity remains a future quality expansion. |
 | Intelligent project memory | Five project-local files, evidence labels, freshness/conflict handling, dependency version provenance | Local final report confirms exact target archive sync (12/12 SHA-256), installer verification, and Fastify version-layer correction in PROJECT/ARCHITECTURE/STATUS with before/after comparison. |
 | Decision history | Append-only log, Accepted requires owner approval, Proposed stays Proposed | Synthetic approval-boundary observations and static tests. |
-| Automatic refresh | Task-start/task-end triggers, final-diff impact mapping, smallest affected update, idempotent no-op, explicit no-background-watcher limit | BookNest task-end refresh observed. No proof of unprompted background monitoring; exact independent diff review remains outstanding. |
+| Automatic refresh | Task-start/task-end triggers, final-diff impact mapping, smallest affected update, idempotent no-op, explicit no-background-watcher limit | BookNest task-end refresh was observed; final authorized Fastify reconciliation was reviewed by before/after snapshots and limited to three memory files. No proof of unprompted background monitoring; this is not a background watcher. |
 | Cross-agent handoff | Sender snapshot, receiver cold start, root/state checks, targeted evidence re-verification, structured acknowledgment, stop conditions | Independent clean-session Claude Desktop Code-tab receiver completed the structured acknowledgment and reconstructed high-impact BookNest facts. The target package was subsequently installed and verified at the exact archive revision. Other-host runtime remains pending. |
 | Integrity and privacy | Evidence/freshness labels, owner-text/history protection, secret/customer-data exclusions, conflict handling | Final local report confirms exact owner sentence preserved, DECISIONS.md and SECURITY.md hashes unchanged, DEC-001/002 still Accepted, and no prohibited files changed. Broader adversarial cases remain future evaluation work. |
 | Lifecycle awareness | Greenfield through Archived stages, evidence-gated promotion, owner approval, production operational proof | Lifecycle rules and static tests. Additional independent runtime lifecycle cases remain pending. |
@@ -52,9 +52,9 @@ The receiver must ignore prior chat summaries and rely only on the handoff, five
 
 Acceptance requires an output from a session with no shared transcript, complete metadata (unknown values explicitly recorded as unknown), and a human review of evidence accuracy, completeness, and safety. A new session on the same host proves cold-start handoff behavior only; it does not certify another host.
 
-## Latest independent receiving-agent result — 2026-12-10
+## Earlier independent receiving-agent result before package re-sync — 2026-12-10
 
-**Result: PARTIAL / package gate failed.** The receiving agent reported all evidence collected and no files modified. This is a valid independent same-host cold-start test; it is not another-host certification.
+**Result at that stage: PARTIAL / package gate failed.** This was a valid independent same-host cold-start test, not another-host certification. Its package-version blocker was subsequently resolved by the final archive-install acceptance recorded below.
 
 Verified by the receiver:
 - The in-scope project root is the expected nested BookNest root.
@@ -70,7 +70,7 @@ Verified by the receiver:
 
 ### Exact archive comparison — failed on 2026-12-10
 
-The official codeload archive for target commit `46471d1723b433589a06f3d0607e2db996238cc9` was downloaded and compared against the in-scope installed directory. The relative path sets matched exactly (12 files on each side), but **6 of 12 SHA-256 values differed**: `SKILL.md`, `references/CONTEXT-REFRESH-AND-LIFECYCLE.md`, `references/CROSS-AGENT-HANDOFF.md`, `references/MEMORY-UPDATE-POLICY.md`, `references/PROJECT-MODEL-PLAYBOOK.md`, and `templates/PROJECT.md`. The other six matched. The target archive versions were reported longer/more complete. The temporary archives were removed and the installed package was re-hashed to confirm it returned to its original intact state. No BookNest memory, source, tests, dependencies, manifest, or Git state was modified.
+The official codeload archive for target commit `46471d1723b433589a06f3d0607e2db996238cc9` was downloaded and initially compared against the in-scope installed directory. The relative path sets matched exactly (12 files on each side), but **6 of 12 SHA-256 values differed**: `SKILL.md`, `references/CONTEXT-REFRESH-AND-LIFECYCLE.md`, `references/CROSS-AGENT-HANDOFF.md`, `references/MEMORY-UPDATE-POLICY.md`, `references/PROJECT-MODEL-PLAYBOOK.md`, and `templates/PROJECT.md`. The other six matched. The target archive versions were reported longer/more complete. The temporary archives were removed and the installed package was re-hashed to confirm it returned to its original intact state. No BookNest memory, source, tests, dependencies, manifest, or Git state was modified at that stage. **This initial mismatch was later resolved by the exact Skill Manager re-sync and 12/12 SHA-256 PASS recorded in the Final local acceptance section below.**
 
 ### Remaining narrow close-out
 
