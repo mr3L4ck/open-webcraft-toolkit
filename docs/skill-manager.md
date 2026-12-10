@@ -89,6 +89,6 @@ The user-level shared directory has a different consumer set; check the manifest
 
 ## Recovery and limitations
 
-If the manifest is malformed or unsupported, the manager stops rather than guessing ownership. Backups created by `--overwrite` are retained intentionally; inspect and restore them manually if required.
+If the manifest is malformed or unsupported, the manager stops rather than guessing ownership. Backups created by `--overwrite` are retained intentionally. **There is no user-facing rollback command yet.** A manual file-only restore is not a complete managed rollback: the manifest still contains the replacement package's hash, so `verify` will report the restored package as `MODIFIED`. Do not treat a file restore as complete until the package and matching manifest metadata have both been safely restored. This limitation is tracked in the [product vision and release requirements](product-vision.md).
 
 The manager does not install agent applications, select models, configure provider credentials, change host permissions, or grant browser, terminal, filesystem, image, network, or deployment capabilities. Installation does not guarantee discovery or invocation in every agent version. Confirm that the target application sees and can invoke the skill after installing.
