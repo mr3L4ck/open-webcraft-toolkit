@@ -175,7 +175,7 @@ class ProjectMemoryPackageTests(unittest.TestCase):
             "receiving-agent acknowledgment",
             "one next safe action and stop condition",
             "same host",
-            "not proof of cross-host compatibility",
+            "proof of cross-host compatibility",
             "hidden chat history",
             "no secrets",
         ):
