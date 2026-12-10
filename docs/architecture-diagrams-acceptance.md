@@ -320,7 +320,7 @@ Evaluation fixtures must be provider-neutral and test behavior, not exact wordin
 
 ### Phase 3 — Evaluation and regression
 
-- [x] Expand the two starter fixtures into a meaningful domain-specific matrix (26 package-local cases: 13 positive and 13 boundary).
+- [x] Expand the two starter fixtures into a meaningful domain-specific matrix (30 package-local cases: 15 positive and 15 boundary).
 - [x] Add positive, boundary, partial-project, framework-diverse, and Greenfield coverage.
 - [x] Add dedicated static/package/reference/template/evaluation consistency tests (12 test methods).
 - [x] Convert all eight Mermaid examples into fenced Mermaid Markdown blocks and add structural checks.
