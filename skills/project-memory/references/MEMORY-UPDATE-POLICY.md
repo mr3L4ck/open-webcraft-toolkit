@@ -40,6 +40,21 @@ Routine automation is limited to the five standard files: PROJECT.md, ARCHITECTU
 
 If permission is unclear, remain read-only. If an update collides with a user edit, stop and ask instead of overwriting.
 
+## Version and environment evidence
+
+Do not collapse these distinct facts into one version:
+
+| Evidence layer | Typical source | What it proves | What it does not prove |
+|---|---|---|---|
+| Declared constraint | package/build manifest | Requested or allowed version range | Exact installed version |
+| Resolved dependency | lockfile or dependency resolution report | Version selected by that lock/resolution | That the current machine installed it |
+| Installed version | package-manager listing or runtime inspection | Version present in the inspected environment at that time | Version in another environment or deployment |
+| Runtime-observed version | Running process/version endpoint or execution output | Version reported by the observed process | All environments use the same version |
+
+For each relevant dependency/tool, record evidence path or exact command, environment, revision when available, and checked time. If evidence is unavailable, use Unknown. If sources disagree, retain the discrepancy until a targeted check resolves it; never silently replace one layer with another.
+
+A test/build result is scoped to its exact command, revision, environment, and coverage. A later relevant code change makes the old result historical, not a current pass, until the relevant check is rerun.
+
 ## Decision log rules
 
 - Only the owner/authorized decision maker can accept a decision.
