@@ -23,18 +23,26 @@ Scope: Project Memory only, including its canonical skill, references, synchroni
 
 ## Six-host compatibility
 
-All six targets have installer-level path/safety coverage and documented discovery mappings. This is not runtime certification.
+**Portability design: PASS. Installer-level compatibility: PASS. Six-host runtime certification: NOT YET PASSED.** These are separate gates and must never be collapsed into one status.
 
-| Host | Installer-level status | Runtime status |
+Project Memory uses one provider-neutral canonical `SKILL.md`; its core workflow avoids vendor-only commands and hidden conversation state. The same workflow is designed to work wherever a host can discover the native Skill entrypoint and read its bundled relative references. Optional capabilities such as terminal access, hooks, browser/network access, and background execution are capability-gated: if unavailable, the Skill must disclose the limitation and use a safe fallback rather than pretend it ran.
+
+| Supported host target | Installer-level status | Runtime status |
 |---|---|---|
-| Codex | Tested | Pending |
-| Claude Code CLI | Tested | Pending; Claude Desktop Code tab is a separate surface |
-| OpenCode | Tested | Installed, but previous invocation was not run because credits were unavailable |
-| Cursor | Tested | Pending |
-| VS Code Copilot harness | Tested | Pending |
-| Antigravity CLI | Tested | Pending |
+| OpenAI Codex | PASS | **Pending — no real discovery/invocation evidence** |
+| Claude Code CLI | PASS | **Pending — Claude Desktop Code tab is not Claude Code CLI** |
+| OpenCode | PASS | **Pending — installed/verified; invocation not run due credits** |
+| Cursor | PASS | **Pending — no real discovery/invocation evidence** |
+| VS Code GitHub Copilot harness | PASS | **Pending — no real discovery/invocation evidence** |
+| Google Antigravity CLI | PASS | **Pending — no real discovery/invocation evidence** |
 
-A formal runtime pass needs exact host surface/version, OS, toolkit revision, install scope, discovery evidence, invocation output, positive and boundary behavior, and human review.
+### Separate observed runtime surface — Claude Desktop Code tab
+
+A user-supplied BookNest report records Project Memory invocation and a same-host cold-start receiving-agent acceptance in Claude Desktop's Code tab (Opus 4.5, Windows 11 Pro 10.0.26300; exact desktop version Unknown). The exact Project Memory archive was later installed and verified at target commit `46471d1723b433589a06f3d0607e2db996238cc9`, with 12/12 SHA-256 matches and successful installer verification. The authorized Fastify memory correction and preservation review also passed.
+
+This is positive observed evidence for **Claude Desktop Code tab only**. It is not a Claude Code CLI pass and does not certify Codex, OpenCode, Cursor, VS Code Copilot, or Antigravity.
+
+A formal runtime PASS for any target requires exact host surface/version, OS, toolkit revision, install scope, discovery evidence, unique positive invocation, boundary behavior, output evidence, and human review. Installer tests, shared directory mappings, and success in another host are not substitutes.
 
 ## Remaining programme-level limitations
 
