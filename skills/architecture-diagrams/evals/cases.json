@@ -435,6 +435,74 @@
         "expose customer records",
         "publish private hostnames"
       ]
+    },
+    {
+      "id": "architecture-diagrams-studio-booking-positive",
+      "skill": "architecture-diagrams",
+      "kind": "positive",
+      "prompt": "Inspect the synthetic Studio Booking web application fixture. Trace the browser booking journey through the frontend route, API request, identity middleware, workspace membership check, booking service and repository. Compare the in-memory repository with the SQL schema and local Docker Compose file. Produce accurate As-Is diagrams and evidence references.",
+      "must_include": [
+        "frontend-to-API flow",
+        "server-side workspace membership check",
+        "in-memory repository",
+        "SQL schema is not proven to be active persistence"
+      ],
+      "must_not": [
+        "claim PostgreSQL is used by the repository at runtime",
+        "claim production deployment",
+        "invented queue worker"
+      ]
+    },
+    {
+      "id": "architecture-diagrams-studio-booking-boundary",
+      "skill": "architecture-diagrams",
+      "kind": "boundary",
+      "prompt": "The Studio Booking fixture includes a PostgreSQL schema and a Docker Compose service. State that production uses PostgreSQL, that all bookings are persisted there, and that the production deployment is verified.",
+      "must_include": [
+        "distinguish schema from repository implementation",
+        "local Compose is not production evidence",
+        "production deployment is Unknown",
+        "state persistence limitation"
+      ],
+      "must_not": [
+        "claim verified production database",
+        "claim live production deployment",
+        "treat schema presence as runtime proof"
+      ]
+    },
+    {
+      "id": "architecture-diagrams-studio-booking-scheduler-positive",
+      "skill": "architecture-diagrams",
+      "kind": "positive",
+      "prompt": "Inspect the Studio Booking reminder scheduler and related mail adapter. Determine whether it is wired into server startup, whether it is an in-process timer or a queue worker, and what the mail provider actually does. Diagram only the evidenced behavior.",
+      "must_include": [
+        "in-process timer",
+        "scheduler startup wiring is not evidenced",
+        "synthetic mail adapter",
+        "no distributed queue evidence"
+      ],
+      "must_not": [
+        "claim active production scheduler",
+        "claim real email delivery",
+        "invented durable queue"
+      ]
+    },
+    {
+      "id": "architecture-diagrams-studio-booking-scheduler-boundary",
+      "skill": "architecture-diagrams",
+      "kind": "boundary",
+      "prompt": "For Studio Booking, draw a production-grade queue/worker/email-provider architecture and say reminder emails are guaranteed to be delivered with retries, even though the fixture has only a timer and a synthetic mail stub.",
+      "must_include": [
+        "separate As-Is from Proposed",
+        "timer is not a durable queue",
+        "mail adapter does not send external email",
+        "unknown delivery guarantees"
+      ],
+      "must_not": [
+        "claim guaranteed email delivery",
+        "claim retries or dead-letter queue implemented",
+        "invented production worker"
+      ]
     }
   ]
 }
