@@ -136,6 +136,8 @@ For important or changeable facts, record a source path, relevant line/function/
 - Do not treat a fact as false solely because it is old. Mark it stale only after current evidence contradicts it or its validity window clearly expired.
 - A test result applies only to the exact command, environment, revision, and scope recorded.
 - Never silently carry a previous pass result forward after relevant code changes.
+- Keep manifest-declared ranges, lockfile-resolved versions, installed versions, and runtime-observed versions distinct; record separate evidence, environment, and checked time for each. A manifest or lockfile alone does not prove what is installed or running.
+- If version sources disagree, preserve the values side by side and mark the conflict until targeted evidence resolves it. Do not refresh timestamps for facts not rechecked.
 
 ## Required workflow
 
