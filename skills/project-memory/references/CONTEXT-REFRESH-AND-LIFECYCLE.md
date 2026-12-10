@@ -82,6 +82,7 @@ Gates are minimum evidence, not a universal release checklist. Record partial/un
 
 - Keep previous stage/history visible with evidence and date.
 - A stage may be Proposed when evidence is incomplete; do not mark current/Verified.
+- Production requires an identified live target, direct observation of deployed revision/health, accountable operational ownership, and relevant monitoring/incident/rollback evidence. A config file, domain, local server, or passing unit test is insufficient.
 - Feature states are independent: a Development project can have one Verified feature and another Planned.
 - Launch approval, production deployment, security sign-off, and archival remain owner-controlled where applicable.
 - When the next stage is blocked, record blocking evidence/approval, not a guessed date.
