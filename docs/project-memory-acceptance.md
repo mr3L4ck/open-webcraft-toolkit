@@ -30,11 +30,11 @@ Project Memory uses one provider-neutral canonical `SKILL.md`; its core workflow
 | Supported host target | Installer-level status | Runtime status |
 |---|---|---|
 | OpenAI Codex | PASS | **Pending — no real discovery/invocation evidence** |
-| Claude Code CLI | PASS | **Pending — Claude Desktop Code tab is not Claude Code CLI** |
-| OpenCode | PASS | **Pending — installed/verified; invocation not run due credits** |
-| Cursor | PASS | **Pending — no real discovery/invocation evidence** |
-| VS Code GitHub Copilot harness | PASS | **Pending — no real discovery/invocation evidence** |
-| Google Antigravity CLI | PASS | **Pending — no real discovery/invocation evidence** |
+| Claude Code CLI | PASS | Deferred to final matrix; Claude Desktop Code tab is a separate observed surface |
+| OpenCode | PASS | Deferred to final matrix; installed/verified, invocation not run due credits |
+| Cursor | PASS | Deferred to final all-Skills runtime matrix; not individually executed yet |
+| VS Code GitHub Copilot harness | PASS | Deferred to final all-Skills runtime matrix; not individually executed yet |
+| Google Antigravity CLI | PASS | Deferred to final all-Skills runtime matrix; not individually executed yet |
 
 ### Separate observed runtime surface — Claude Desktop Code tab
 
@@ -127,7 +127,7 @@ STATUS.md records this as a memory-only reconciliation. Vitest and TypeScript re
 
 ### Final development acceptance and freeze
 
-<badge>100% — in-scope development acceptance</badge>
+**Acceptance score: 100% — in-scope Project Memory development gates.**
 
 **Project Memory development status: COMPLETE / CONTENT-FINAL / FROZEN** for the sequential Skill-development programme at canonical package revision `46471d1723b433589a06f3d0607e2db996238cc9`.
 
