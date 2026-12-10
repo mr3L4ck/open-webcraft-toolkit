@@ -90,7 +90,7 @@ python scripts/validate_skill_evals.py
 python -m unittest discover -s tests -v
 ```
 
-The validator checks package structure and the authoring contract. The evaluation set currently contains 42 positive/boundary scenario definitions; Project Memory has eight focused scenarios. These are not completed model executions. `scripts/evaluate_skill_outputs.py` screens real recorded outputs using literal phrase matching and produces Markdown/JSON reports; it is not semantic grading. Human review and real host tests are required. See [Evaluation Scenarios](evals/README.md).
+The validator checks package structure and the authoring contract. The evaluation set currently contains 53 positive/boundary scenario definitions; Project Memory has 19 focused scenarios. These are not completed model executions. `scripts/evaluate_skill_outputs.py` screens real recorded outputs using literal phrase matching and produces Markdown/JSON reports; it is not semantic grading. Human review and real host tests are required. See [Evaluation Scenarios](evals/README.md).
 
 ## Design principles
 
