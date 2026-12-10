@@ -23,7 +23,7 @@ Scope: Project Memory only, including its canonical skill, references, synchroni
 
 ## Six-host compatibility
 
-**Portability design: PASS. Installer-level compatibility: PASS. Six-host runtime certification: NOT YET PASSED.** These are separate gates and must never be collapsed into one status.
+**Cross-agent portability design: COMPLETE. Installer-level compatibility: PASS. Runtime certification: deferred to the final all-Skills compatibility phase.** These are separate gates and must never be collapsed into one status.
 
 Project Memory uses one provider-neutral canonical `SKILL.md`; its core workflow avoids vendor-only commands and hidden conversation state. The same workflow is designed to work wherever a host can discover the native Skill entrypoint and read its bundled relative references. Optional capabilities such as terminal access, hooks, browser/network access, and background execution are capability-gated: if unavailable, the Skill must disclose the limitation and use a safe fallback rather than pretend it ran.
 
@@ -125,12 +125,22 @@ STATUS.md records this as a memory-only reconciliation. Vitest and TypeScript re
 
 **Final local result: PASS.** This verifies the exact Project Memory package archive sync and the authorized BookNest memory reconciliation. The report was supplied from the local Windows execution; its machine files are not directly mounted in this repository session, so the details above are recorded as owner-supplied execution evidence.
 
-### Freeze decision
+### Final development acceptance and freeze
 
-Project Memory is **CONTENT-FINAL / FROZEN for the sequential Skill-development programme** at target package revision `46471d1723b433589a06f3d0607e2db996238cc9`. Do not alter its canonical package while developing another Skill unless an explicit Project Memory change request is opened and regression-tested against this freeze record.
+<badge>100% — in-scope development acceptance</badge>
 
-This freeze is not a claim of universal six-host runtime certification, production monitoring, or background filesystem watching. Keep host-specific runtime states separate in `docs/agent-compatibility.md`.
+**Project Memory development status: COMPLETE / CONTENT-FINAL / FROZEN** for the sequential Skill-development programme at canonical package revision `46471d1723b433589a06f3d0607e2db996238cc9`.
 
-## Freeze rule
+All seven defined capability areas have an implemented workflow and supporting evidence: deep project understanding, structured project memory, decision history, task-boundary refresh, cross-agent handoff, integrity/privacy, and lifecycle awareness. The package synchronization and BookNest reconciliation passed the owner-supplied 12/12 SHA-256 and preservation checks. The acceptance suite contains 23 focused scenario definitions and 26 dedicated regression tests; available CI and human-reviewed Claude Desktop Code-tab evidence are recorded above.
 
-Do not label Project Memory 100% runtime-certified across all six hosts without those runtime tests. Mark the development batch content-final only after dedicated tests, fixture validation, full CI, and human review of available evidence pass. Keep every unavailable or unverified item visible rather than silently waiving it.
+**Cross-agent portability design: COMPLETE.** One provider-neutral canonical Skill package is used; the core workflow does not require vendor-specific commands or hidden conversation state. Native installation paths are covered by the six-target installer tests. Relative references, approval rules, evidence labels, project-local memory location, and safe fallbacks are specified without assuming every host has the same optional tools.
+
+**Deferred programme-wide validation (not a Project Memory development blocker):** after the sequential development of all Skills is complete, run the final compatibility matrix on any available host environments. For Project Memory, this means confirming runtime discovery/invocation on Codex, Claude Code CLI, OpenCode, Cursor, VS Code Copilot harness, and Antigravity CLI where test access is available. Claude Desktop Code-tab evidence remains a separate observed surface. These future checks may create explicit compatibility fixes, but they do not reopen this content freeze automatically.
+
+Freeze boundary:
+- Do not edit the canonical Project Memory package, its references, templates, or dedicated tests during another Skill's cycle.
+- All other Skills remain frozen except the single currently active Skill.
+- Any Project Memory change requires an explicit change request, impact analysis, and regression review against this freeze record.
+- Do not represent deferred runtime checks as completed or claim background filesystem watching, which is not implemented.
+
+Project Memory is now closed for the current sequential development programme.
