@@ -92,12 +92,12 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 
 ## Architecture Diagrams development status
 
-- **Phase:** 1 — specification baseline completed.
+- **Phase:** Phase 2 complete; Phase 3 evaluation/regression baseline implemented; Phase 4 real-agent validation pending.
 - **Specification:** [Architecture Diagrams — Development Specification & Acceptance Plan](architecture-diagrams-acceptance.md).
 - **Primary modes:** Existing Project (As-Is), Greenfield (To-Be), Feature Impact, and Architecture Audit / Drift Reconciliation.
 - **Phase 2:** Canonical Skill router, five web-app/diagram/evidence references, and three reusable templates are implemented. Phase 3 evaluation/test assets are in place: 26 package-local scenarios (13 positive/13 boundary) and 12 dedicated test methods. The shared 57-scenario fixture remains unchanged to preserve Project Memory's frozen regression baseline. Mermaid source is in fenced Markdown blocks; actual renderer validation remains pending. Latest CI passed package and shared-eval validators; full unit-test gate remains blocked by one frozen Project Memory acceptance-register wording assertion (details in `architecture-diagrams-acceptance.md`).
 - **Freeze boundary:** Only Architecture Diagrams package files, its dedicated evaluation/tests, and directly related acceptance documentation may change. Project Memory and the other 16 Skills remain frozen.
-- **No implementation claim yet:** The current canonical Skill remains the pre-development baseline until Phase 2 rewrites it. The current evaluation file contains only two starter Architecture Diagrams cases.
+- **Current implementation:** The canonical Skill has been expanded, with five references, three templates, 26 package-local evaluations and 12 dedicated test methods. Full-suite CI still has one separate frozen Project Memory register assertion failure; Architecture-specific tests have not appeared in the failure list. Actual Mermaid renderer validation and real-agent scenarios remain pending.
 
 ## Active skill and status
 
