@@ -44,7 +44,7 @@ This repository currently claims documented and installer-level compatibility on
 - [VS Code Agent Skills](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
 - [Google Antigravity documentation](https://antigravity.google/docs)
 
-Paths, discovery behavior, and harness support can change. The Cursor documentation URL has changed from the older `/docs/context/skills` location; recheck the live product documentation before changing a mapping. References checked 2026-12-09. Add or update a regression test whenever a mapping changes.
+Paths, discovery behavior, and harness support can change. References reviewed 2026-12-10. Current direct documentation confirms the Codex, Claude Code, OpenCode, VS Code Copilot, and Antigravity CLI locations above. During this review, the former Cursor documentation URL redirected away from Cursor documentation; its `.cursor/skills` and `.agents/skills` support is cross-checked against Cursor staff responses in the official community forum ([multi-root discovery discussion](https://forum.cursor.com/t/cursor-folders-in-multi-root-workspaces/158433), [skill directory discussion](https://forum.cursor.com/t/why-agents-can-not-see-my-skills-in-cursor-skills-folder/158131)). Keep Cursor documented/installer-tested, not runtime-certified, until a local invocation record exists. Add or update a regression test whenever a mapping changes.
 
 ## Permission boundaries
 

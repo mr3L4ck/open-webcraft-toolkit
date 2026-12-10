@@ -20,7 +20,7 @@ The first two levels are covered by this repository's source and CI. Preliminary
 | VS Code (GitHub Copilot harness) | `.github/skills/<id>/SKILL.md` | `~/.copilot/skills/<id>/SKILL.md` | Yes |
 | Google Antigravity CLI | `.agents/skills/<id>/SKILL.md` | `~/.gemini/config/skills/<id>/SKILL.md` | Yes |
 
-These are native install destinations, not an assertion that every compatibility directory is supported by every harness. OpenCode, Cursor, and Antigravity also document selected compatibility or additional locations. The project installer uses one canonical destination per selected host and tracks shared consumers where their discovery paths overlap.
+These are native install destinations, not an assertion that every compatibility directory is supported by every harness. OpenCode's current documentation explicitly lists `.claude/skills` and `.agents/skills` as compatibility sources. Antigravity CLI officially documents `.agents/skills` for workspace skills and `~/.gemini/config/skills` for global skills. Cursor staff have confirmed `.cursor/skills` and `.agents/skills` support in the official community forum; the legacy docs URL redirected during the 2026-12-10 review. The project installer uses one canonical destination per selected host and tracks shared consumers where their discovery paths overlap. VS Code's table describes the GitHub Copilot harness specifically, not every harness available inside VS Code.
 
 ## Required runtime test record
 
@@ -84,12 +84,14 @@ Procedure and observed results:
 
 ## Official host documentation
 
+**Documentation cross-check date:** 2026-12-10. The referenced Codex, Claude Code, OpenCode, VS Code, and Antigravity pages were checked against their current discovery paths. Cursor's documentation URL redirected during this review; its path mapping is supported by Cursor staff replies in the official community forum. Documentation evidence is not runtime evidence.
+
 - [OpenAI Codex skills](https://developers.openai.com/codex/skills)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [OpenCode skills](https://opencode.ai/docs/skills/)
-- [Cursor Agent Skills](https://cursor.com/docs/skills)
+- [Cursor Agent Skills documentation entry](https://cursor.com/docs/skills) (redirected during review); [Cursor staff path confirmation](https://forum.cursor.com/t/cursor-folders-in-multi-root-workspaces/158433)
 - [VS Code Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
-- [Google Antigravity skills](https://antigravity.google/docs/skills/)
+- [Google Antigravity skills](https://antigravity.google/docs/skills/); [Antigravity CLI migration/path notes](https://antigravity.google/docs/cli/gcli-migration/)
 
 Host behavior changes over time. Recheck the relevant product documentation before changing a mapping, and record the exact version used for runtime validation.
 

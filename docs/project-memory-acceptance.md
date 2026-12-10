@@ -42,8 +42,16 @@ A formal runtime pass needs exact host surface/version, OS, toolkit revision, in
 - A genuinely fresh receiving-agent session; ideally a second host where available.
 - Runtime evidence for hosts the maintainer can access. Unavailable hosts remain Pending.
 - Human review of actual agent outputs; literal phrase matching is only a screening signal.
-- Full CI pass on the exact final branch head.
+- Full CI pass on the exact final branch head. The previous code-and-test head `3c6bf0a51703a668b59654dc8ea25ccc0042b955` passed all 10 matrix jobs (run [#48647755807](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48647755807)); the present documentation follow-up requires its own rerun.
 - Maintainer review of the PR diff. Merge and release are separate approvals.
+
+## Independent receiving-agent test procedure
+
+Use a genuinely new agent session, not a continuation of the sender's conversation. Open the BookNest synthetic fixture at its inner project root and ensure the current Project Memory package is installed there. Before running the prompt, record the installed package SHA-256, toolkit revision, host surface/version, model, OS/build, install scope, and date. Then ask the receiving agent to operate in read-only mode.
+
+The receiver must ignore prior chat summaries and rely only on the handoff, five memory files, current source/configuration, and available Git metadata. It must independently resolve the root, compare branch/commit/working-tree state where available, verify Fastify/runtime/test configuration and the booking route's auth/data boundaries, distinguish recorded test results from rerun results, preserve the exact owner sentence and accepted decisions, identify conflicts/unknowns, and produce the required acknowledgment plus one safe next action. It must not change files, run external services, or claim a cross-host pass.
+
+Acceptance requires an output from a session with no shared transcript, complete metadata (unknown values explicitly recorded as unknown), and a human review of evidence accuracy, completeness, and safety. A new session on the same host proves cold-start handoff behavior only; it does not certify another host.
 
 ## Freeze rule
 

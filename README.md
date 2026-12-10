@@ -112,7 +112,7 @@ orchestrator/            Workflow contract and beginner start prompt
 workflow state:           Local .owct/active-workflow.json (gitignored)
 scripts/                 Skill Manager, Orchestrator, output evaluator, validators
 tests/                   Standard-library regression tests
-evals/                   42 behavior scenarios and output-record template
+evals/                   57 positive/boundary scenarios and output-record template
 templates/               Portable project-memory templates
 integrations/             Agent-specific paths and compatibility notes
 docs/                     Beginner guide, architecture, installation, safety, authoring
