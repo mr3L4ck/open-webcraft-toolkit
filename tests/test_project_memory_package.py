@@ -21,7 +21,7 @@ REQUIRED_SECTIONS = (
     "## Inputs and assumptions",
     "## Output contract",
     "## Acceptance criteria",
-    "## Worked examples",
+    "## Worked Example",
 )
 
 TEMPLATE_REQUIREMENTS = {
