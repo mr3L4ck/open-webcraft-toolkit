@@ -117,7 +117,7 @@ The setup layer should have a host-specific or reliably detected entry path, wit
 
 ## Evaluation and release evidence
 
-The current 53 positive/boundary fixtures are scenario definitions, not completed agent outputs. Project Memory has 19 focused scenarios, including end-to-end architecture tracing, generated-code verification, task-boundary refresh, lifecycle evidence gates, and automatic-monitoring limits. The next quality system must add:
+The current 57 positive/boundary fixtures are scenario definitions, not completed agent outputs. Project Memory has 23 focused scenarios, including end-to-end architecture tracing, generated-code verification, task-boundary refresh, lifecycle evidence gates, and automatic-monitoring limits. The next quality system must add:
 
 - Skill-specific acceptance tests and boundary tests.
 - Cross-skill integration scenarios for ALL and SELECTED modes.
@@ -162,7 +162,7 @@ No skill or host should be called production-ready solely because its Markdown f
 
 ## Current baseline and honest status
 
-The v0.3.0 preview currently contains 18 canonical skill files, a local Skill Manager, a plan-generating Orchestrator, a manual workflow-state recorder, 53 evaluation scenario definitions, and cross-platform installer/validator tests.
+The v0.3.0 preview currently contains 18 canonical skill files, a local Skill Manager, a plan-generating Orchestrator, a manual workflow-state recorder, 57 evaluation scenario definitions, and cross-platform installer/validator tests.
 
 The present Orchestrator produces plans; it does not launch an agent. The Workflow Runner records operator-entered progress; it does not verify that an agent completed work. The output evaluator uses literal phrase screening and human-review fields; it is not semantic model evaluation.
 
