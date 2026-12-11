@@ -137,7 +137,7 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
         for phrase in (
             "Greenfield Design is the default",
             "Do not let the presence of a repository silently turn a new-product brief into reverse engineering",
-            "project-specific diagram selection",
+            "project-specific diagram set",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill + guide)
