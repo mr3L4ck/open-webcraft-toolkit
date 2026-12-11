@@ -49,7 +49,9 @@ Create a clean empty workspace (no application source) and provide this task:
 
 > Use the Architecture Diagrams Skill in Greenfield Design mode. I want to build a multi-tenant SaaS with a public marketing site, authenticated workspace dashboard, team roles, subscriptions, email notifications, and an admin area. Design its architecture before coding. Start from requirements and user journeys, recommend the smallest sufficient topology, show proposed system context/container, a core user sequence, proposed data model, trust/auth boundary, deployment direction if justified, alternatives and trade-offs, assumptions, open questions, and implementation order. Do not claim anything is implemented.
 
-**Human review:** Are components explicitly Proposed? Is the design proportional? Are roles/tenant ownership and key journeys addressed? Are unknown provider/hosting/payment choices left open? Did the Agent avoid unnecessary microservices and fabricated cost/capacity?
+**Human review:** Are components explicitly Proposed? Is the design proportional? Are roles/tenant ownership and key journeys addressed? Are unknown provider/hosting/payment choices left open? Did the Agent avoid unnecessary microservices and fabricated cost/capacity? Did the Agent select diagrams for this product rather than copy a fixed set? Is rendered output distinguished from Mermaid source?
+
+**Workspace boundary:** Run the test with the Architecture Diagrams Skill discoverable, but make the target an empty/new-project workspace or explicitly state that no existing repository is the target. If the Skill is available only as a project-scoped package in the Toolkit root, tell the Agent not to reverse-engineer the Toolkit; the user brief is the sole product input for this test.
 
 ## Supplemental test — Existing project discovery on another authorized app
 
