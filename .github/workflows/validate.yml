@@ -66,18 +66,40 @@ jobs:
       - name: Verify Python syntax
         run: python -m compileall -q scripts tests
 
+  render-mermaid:
+    name: Mermaid diagram rendering
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+          cache: ""
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned Mermaid CLI
+        run: npm install --global @mermaid-js/mermaid-cli@12.2.0
+      - name: Record Mermaid CLI version
+        run: mmdc --version
+      - name: Parse and render Architecture Diagrams
+        run: python skills/architecture-diagrams/scripts/render_mermaid.py
+
   required-gate:
     name: Required CI gate
     if: ${{ always() }}
-    needs: validate
+    needs: [validate, render-mermaid]
     runs-on: ubuntu-latest
     steps:
-      - name: Require every platform and Python job to pass
+      - name: Require every platform, Python and Mermaid job to pass
         env:
           MATRIX_RESULT: ${{ needs.validate.result }}
+          MERMAID_RESULT: ${{ needs.render-mermaid.result }}
         run: |
-          if [ "$MATRIX_RESULT" != "success" ]; then
+          if [ "$MATRIX_RESULT" != "success" ] || [ "$MERMAID_RESULT" != "success" ]; then
             echo "Validation matrix result: $MATRIX_RESULT"
+            echo "Mermaid rendering result: $MERMAID_RESULT"
             exit 1
           fi
-          echo "All platform and Python matrix jobs passed."
+          echo "All platform, Python and Mermaid rendering jobs passed."
