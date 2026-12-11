@@ -330,17 +330,19 @@ Evaluation fixtures must be provider-neutral and test behavior, not exact wordin
 
 **Fixture isolation:** the canonical shared `evals/cases.json` remains at its frozen 57-case baseline. Architecture Diagrams scenarios live under `skills/architecture-diagrams/evals/cases.json`; the new tests validate that package-local fixture with the existing schema validator. This avoids changing Project Memory or other Skills' shared regression baseline.
 
-**Latest completed Mermaid-render evidence:** run [#48681907346](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48681907346), commit `1e54da77231cc01c8d5dcc1b418c2cf9dee0a44b`: Mermaid CLI `12.2.0` rendered all eight diagrams; the Architecture Diagrams focused suite ran 16 tests and passed; the output-evaluator focused suite ran 15 tests and passed. The full unit suite ran 155 tests, with 154 passing and one separate frozen Project Memory wording assertion failing.
+**Latest job-level validation evidence (2026-12-11):**
 
-**Current-head regression check:** run [#48682773878](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48682773878), head `8fc1ee91507a0ae425a634247f21b063b2c779c5`, is re-running the latest install-guide-only update. At the time this register was refreshed, the Architecture Diagrams focused (16 tests) and evaluator focused (15 tests) steps passed in completed matrix jobs; full-suite jobs again showed only the frozen Project Memory wording failure. Mermaid rendering was still in progress, so the prior completed renderer result above remains the latest completed render evidence.
-- Skill package validation: PASS.
-- Shared 57-case evaluation fixture validation: PASS.
-- Mermaid rendering: PASS — pinned Mermaid CLI `12.2.0`, all eight reference diagrams produced non-empty SVG output.
-- Unit suite: 154 tests executed; 153 passed and one failed.
-- Sole failure: frozen Project Memory register test `test_final_acceptance_register_counts_and_runtime_limits_are_consistent`, which expects the literal phrase "not runtime certification" in Project Memory's acceptance register. Project Memory files and tests are outside this Skill's scope and remain untouched.
-- Architecture Diagrams' focused tests and the package-local output-evaluator integration test did not appear in the failure list.
+Run [#48682955672](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48682955672), branch head `5bebe4f911a5cbb1ae2ca914065c771caab66d93` (the overall run was later cancelled when a newer commit superseded it):
+- Skill package validator and shared evaluation-fixture validator: PASS in the completed Linux jobs.
+- Architecture Diagrams focused tests: 16/16 PASS.
+- Output evaluator focused tests: 15/15 PASS, including `--cases-file` package-local fixture support.
+- Full suite: 155 tests executed; 154 passed and one failed. Sole failure: frozen Project Memory test `test_final_acceptance_register_counts_and_runtime_limits_are_consistent`, which expects the literal phrase "not runtime certification" in its acceptance register. No Project Memory file/test was changed in this Skill cycle.
+- Mermaid render job: PASS — Mermaid CLI `12.2.0`, all eight reference diagrams produced non-empty SVG output. The SVGs were ephemeral runner output.
 
-The full Required CI gate therefore remains failed only because of the separate frozen Project Memory wording mismatch, not an Architecture Diagrams failure. The workflow now has explicit Architecture Diagrams and output-evaluator focused-test steps before the full suite so their results are independently visible on subsequent runs.
+**Current head check:** run [#48683589063](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48683589063), head `a3aca2582835d9ddc85300dde9dc61f2225305b5`, was still running at the time of this record. The completed Linux jobs again showed the same single frozen Project Memory assertion failure and included passing Architecture/evaluator focused tests. Mermaid and the remaining matrix jobs had not all completed, so the job-level run above remains the recorded successful renderer evidence.
+
+**Fixture isolation:** the shared `evals/cases.json` remains at its frozen 57-case baseline. Architecture Diagrams uses its own 30-case fixture (15 positive / 15 boundary). This avoids changing Project Memory or the other Skills' shared regression baseline.
+
 
 ### Phase 4 — Real-agent and realistic-project validation
 
