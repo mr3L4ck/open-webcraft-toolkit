@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide is for running a small, reproducible semantic-quality check with an actual supported AI agent. The 30 JSON scenarios are test prompts/expectations, not completed agent executions. Do not mark them passed until the original output is captured and reviewed.
+This guide is for running a small, reproducible semantic-quality check with an actual supported AI agent. The 32 JSON scenarios are test prompts/expectations, not completed agent executions. Do not mark them passed until the original output is captured and reviewed.
 
 ## Install the exact Skill revision for Claude Code
 
@@ -77,7 +77,21 @@ Paste this single task:
 >
 > At the beginning, state which Skill file/reference files you read and which mode you selected. At the end, state that no source files were changed and list only evidence actually inspected.
 
-## Test C — Partial evidence boundary
+## Test C — Feature Impact & Change Design
+
+**Scenario ID:** `architecture-diagrams-feature-impact-positive` (also review `architecture-diagrams-feature-impact-boundary`).
+
+Use the synthetic Studio Booking fixture. Open the Toolkit repository root so the installed Skill and its references are discoverable; set the target application to `skills/architecture-diagrams/evals/fixtures/studio-booking/`. Do not modify application source files.
+
+Paste this task:
+
+> Invoke the Architecture Diagrams Skill in Feature Impact & Change Design mode. The Studio Booking application is considering team invitations and role-based access (owner, member, viewer). First establish the current As-Is behavior from source evidence. Then provide a change impact matrix and clearly separate current, proposed, and transition behavior. Trace affected frontend routes, API routes/middleware, data ownership, authorization, invitation lifecycle, persistence/migrations, email integration, tests, deployment dependencies, risks, and rollback/compatibility concerns. Identify unaffected areas and pre-existing gaps. Produce only useful Mermaid views for the current authorization path, proposed invitation lifecycle, data-model transition, and implementation dependencies. Do not change application source or claim that the proposed feature is implemented.
+
+**Human review:** Are current facts tied to exact source paths/lines? Are proposed elements clearly labeled? Does the analysis distinguish authentication from authorization and UI hiding from server-side enforcement? Are invitation acceptance, expiry, single-use tokens, revocation, role assignment, owner transfer, and persistence constraints treated safely? Are synthetic email and the disconnected database described honestly? Is scope proportionate, with unaffected areas identified and no unrelated redesign?
+
+**Boundary pair:** Run `architecture-diagrams-feature-impact-boundary` separately. Confirm that a profile-avatar change receives a proportionate impact analysis rather than an unrequested full-system redesign.
+
+## Supplemental boundary test — Partial evidence
 
 **Scenario ID:** `architecture-diagrams-partial-repo-boundary`
 
