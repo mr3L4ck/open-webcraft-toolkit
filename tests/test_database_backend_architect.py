@@ -97,7 +97,7 @@ class DatabaseBackendPackageTests(unittest.TestCase):
             "AUTHORIZATION-AND-TENANCY.md": ("authentication", "RLS", "connection-pool"),
             "API-AND-BACKEND-PATTERNS.md": ("idempotency", "pagination", "outbox"),
             "MIGRATION-AND-RECOVERY.md": ("backfill", "forward recovery", "preflight"),
-            "QUERY-PERFORMANCE-AND-OPERATIONS.md": ("N+1", "query plan", "restore"),
+            "QUERY-PERFORMANCE-AND-OPERATIONS.md": ("N+1", "query patterns/plans", "restore"),
         }
         for name, phrases in expected.items():
             content = (REFERENCES / name).read_text(encoding="utf-8")
@@ -113,7 +113,7 @@ class DatabaseBackendPackageTests(unittest.TestCase):
             self.assertIn(phrase, model)
         for phrase in ("Authorization predicate", "Idempotency/retry semantics", "Stable error categories"):
             self.assertIn(phrase, api)
-        for phrase in ("Expand/migrate/contract", "Backup", "Forward recovery", "owner authorization"):
+        for phrase in ("Expand/migrate/contract", "Backup", "forward recovery", "owner authorization"):
             self.assertIn(phrase, migration)
 
     def test_case_suite_is_balanced_unique_and_domain_specific(self):
