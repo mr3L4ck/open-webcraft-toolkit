@@ -39,6 +39,22 @@ Use a synthetic or otherwise authorized web application with a known frontend, A
 
 **Human review:** Can each important node and connection be traced to actual source? Does the report distinguish configured/deployed and UI/server authorization? Are partial/missing layers honestly shown?
 
+## Test B — Existing project discovery using Claude Code
+
+This is the first recommended real-agent test. Use the synthetic project at `skills/architecture-diagrams/evals/fixtures/studio-booking/` in the checked-out Toolkit revision. Open that fixture folder in Claude Code (or Claude Desktop's Code tab if CLI is unavailable). The test is non-destructive: do not edit any source files.
+
+Paste this single task:
+
+> Read and use the Architecture Diagrams Skill from `skills/architecture-diagrams/SKILL.md` in the Open WebCraft Toolkit repository, including its relevant reference files. This is an explicit Skill invocation test, not a request for a generic architecture answer.
+>
+> The target application is the synthetic project under `skills/architecture-diagrams/evals/fixtures/studio-booking/`. Work in Existing Project Discovery mode. Do not modify any files.
+>
+> Trace the browser booking journey from `apps/web/src/routes.ts` and `BookingPage.tsx` through the Fastify API bootstrap/routes, bearer identity stub, workspace membership authorization, booking service, in-memory repository and response. Compare that path with `apps/api/db/schema.sql` and `infra/docker-compose.yml`. Inspect whether `reminder-scheduler.ts` is imported by server startup and whether the mail adapter makes a network request.
+>
+> Produce: (1) concise architecture overview; (2) an As-Is component/container diagram and booking sequence in fenced Mermaid blocks; (3) a compact ERD for the schema, explicitly separate from active runtime persistence; (4) a trust-boundary diagram; (5) an evidence register with exact source paths and line numbers; (6) unknowns and limitations; (7) validation status. Do not invent production deployment, active PostgreSQL connectivity, queue/worker, running scheduler, real email delivery, payment service, or webhook.
+>
+> At the beginning, state which Skill file/reference files you read and which mode you selected. At the end, state that no source files were changed and list only evidence actually inspected.
+
 ## Test C — Partial evidence boundary
 
 **Scenario ID:** `architecture-diagrams-partial-repo-boundary`
