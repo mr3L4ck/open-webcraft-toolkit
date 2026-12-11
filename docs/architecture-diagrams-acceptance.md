@@ -322,22 +322,30 @@ Evaluation fixtures must be provider-neutral and test behavior, not exact wordin
 
 - [x] Expand the two starter fixtures into a meaningful domain-specific matrix (30 package-local cases: 15 positive and 15 boundary).
 - [x] Add positive, boundary, partial-project, framework-diverse, and Greenfield coverage.
-- [x] Add dedicated static/package/reference/template/evaluation/fixture consistency tests (13 test methods).
+- [x] Add dedicated static/package/reference/template/evaluation/fixture/renderer consistency tests (15 test methods).
 - [x] Convert all eight Mermaid examples into fenced Mermaid Markdown blocks and add structural checks.
 - [x] Add a synthetic Studio Booking web-app fixture with frontend routes/API calls, Fastify routes/middleware, an in-memory repository, an unconnected SQL schema, local-only Compose, an unwired in-process reminder timer, and a no-network mail adapter.
 - [x] Add package-local Greenfield and Existing Project test prompts, exact runtime metadata requirements, and a reusable real-agent test guide.
-- [ ] Run an actual Mermaid parser/renderer in CI or a permitted local environment and record its exact version/result. No real renderer result is claimed yet.
+- [x] Run all eight Mermaid reference diagrams through Mermaid CLI `12.2.0` in the dedicated CI rendering job. Run [#48679069408](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48679069408), job `Mermaid diagram rendering`: PASS; all eight generated non-empty SVGs. Render output was temporary and removed at job completion.
 
 **Fixture isolation:** the canonical shared `evals/cases.json` remains at its frozen 57-case baseline. Architecture Diagrams scenarios live under `skills/architecture-diagrams/evals/cases.json`; the new tests validate that package-local fixture with the existing schema validator. This avoids changing Project Memory or other Skills' shared regression baseline.
 
-**Latest available CI evidence (2026-12-10):** run [#48675370691](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48675370691) on current branch head `ebcd6e0d0b251c911b5a0d181c8a3e0280ea4f23` — Skill package validation PASS; shared evaluation-fixture validation PASS; 151 unit tests executed, 150 passed and one failed. The sole failure is the frozen Project Memory register test `test_final_acceptance_register_counts_and_runtime_limits_are_consistent`, which expects the literal phrase "not runtime certification" in Project Memory's acceptance register. Project Memory files and tests are outside this cycle's scope and remain untouched. The Architecture Diagrams-specific tests (13 methods, including the synthetic fixture checks) did not appear in the failure list. Full Required CI therefore remains failed due to this separate frozen-register/test wording mismatch; it is not an Architecture Diagrams test failure.
+**Latest completed CI evidence (2026-12-11):** run [#48679069408](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48679069408), triggered from commit `f3c97dafdcd7834fdb2daa3889fd521fe6262c7b`:
+- Skill package validation: PASS.
+- Shared 57-case evaluation fixture validation: PASS.
+- Mermaid rendering: PASS — pinned Mermaid CLI `12.2.0`, all eight reference diagrams produced non-empty SVG output.
+- Unit suite: 154 tests executed; 153 passed and one failed.
+- Sole failure: frozen Project Memory register test `test_final_acceptance_register_counts_and_runtime_limits_are_consistent`, which expects the literal phrase "not runtime certification" in Project Memory's acceptance register. Project Memory files and tests are outside this Skill's scope and remain untouched.
+- Architecture Diagrams' focused tests and the package-local output-evaluator integration test did not appear in the failure list.
+
+The full Required CI gate therefore remains failed only because of the separate frozen Project Memory wording mismatch, not an Architecture Diagrams failure. The workflow now has explicit Architecture Diagrams and output-evaluator focused-test steps before the full suite so their results are independently visible on subsequent runs.
 
 ### Phase 4 — Real-agent and realistic-project validation
 
 - [ ] Run a Greenfield product-prompt exercise with Claude Code.
-- [ ] Run an Existing Project reverse-engineering exercise on a synthetic or authorized human-built web app.
+- [ ] Run an Existing Project reverse-engineering exercise on the supplied synthetic Studio Booking fixture or an authorized human-built web app.
 - [ ] Run at least one partial-evidence or architecture-drift boundary exercise.
-- [ ] Record exact host surface/version, model, OS, toolkit revision, prompts, redacted outputs, and human review.
+- [ ] Record exact host surface/version, model, OS, toolkit revision, prompts, redacted outputs, and human review using the package-local output evaluator.
 - [ ] Do not claim six-host runtime certification from one host; final cross-host matrix is a separate programme-wide phase.
 
 ### Phase 5 — Final review and freeze
