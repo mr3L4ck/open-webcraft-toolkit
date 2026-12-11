@@ -125,7 +125,7 @@ class DatabaseBackendPackageTests(unittest.TestCase):
         ids = [case["id"] for case in cases]
         self.assertEqual(len(ids), len(set(ids)))
         prompts = " ".join(case["prompt"].casefold() for case in cases)
-        for term in ("tenant", "migration", "concurrency", "idempotency", "backup", "query"):
+        for term in ("tenant", "backfill", "concurrency", "idempotency", "backup", "query"):
             self.assertIn(term, prompts)
 
     def test_package_local_eval_fixture_passes_shared_schema_validator(self):
