@@ -70,6 +70,16 @@ One level does not imply the next. A renderer can accept a diagram that is archi
 
 When possible, validate with an already installed local tool and record exact command and version. Do not install dependencies or use a hosted renderer without approval. Never upload private source or sensitive diagrams to a remote service without explicit authorization.
 
+### 4.1 Visual delivery and host capability
+
+A Mermaid code block is editable source, not a rendered picture. Before promising a visual, determine what the active agent surface can actually display:
+
+- If Mermaid is natively rendered in the conversation/IDE surface, use that preview and retain the source.
+- Otherwise, use an already-installed and permitted local renderer such as Mermaid CLI only when execution and file output are authorized. Prefer SVG for scalable diagrams; provide the actual generated artifact through a host-supported attachment/preview mechanism.
+- A file silently written to disk is not the same as a diagram shown to the user. State where the artifact was saved and how it is exposed.
+- If no approved visual path exists, return editable source and a concise textual view summary, explicitly stating **source only — not renderer-validated**.
+- Never claim that a diagram is visible, rendered, or visually reviewed merely because Mermaid code was generated or accepted by a parser.
+
 If no renderer/parser is available:
 - Review syntax conservatively against documented Mermaid patterns.
 - Keep source simple and avoid experimental syntax.
