@@ -1,0 +1,4 @@
+# Agent outputs can contain project-specific or sensitive context.
+outputs.jsonl
+reports/
+agent-output/
