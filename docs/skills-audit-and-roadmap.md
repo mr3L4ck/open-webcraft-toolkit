@@ -92,24 +92,21 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 
 ## Architecture Diagrams development status
 
-- **Phase:** Phase 2 complete; Phase 3 evaluation, regression, and diagram-render validation implemented; Phase 4 real-agent validation pending.
-- **Specification:** [Architecture Diagrams — Development Specification & Acceptance Plan](architecture-diagrams-acceptance.md).
-- **Primary modes:** Existing Project (As-Is), Greenfield (To-Be), Feature Impact, and Architecture Audit / Drift Reconciliation.
-- **Package:** Provider-neutral canonical Skill, five detailed references, three reusable templates, package-local test guide, and output-recording template.
-- **Evaluation:** 30 package-local scenarios (15 positive / 15 boundary), including the synthetic Studio Booking fixture with deliberately conflicting persistence/deployment evidence.
-- **Automated checks:** 16 dedicated Architecture Diagrams test methods. Output evaluator supports `--cases-file` while retaining the shared 57-case default. CI runs Architecture Diagrams and output-evaluator focused tests as separately named steps; latest current-head matrix jobs report 16/16 and 15/15 passing respectively.
-- **Mermaid validation:** Mermaid CLI `12.2.0` successfully rendered all eight reference diagrams in CI run [#48681907346](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48681907346), job `Mermaid diagram rendering`.
-- **Full CI limitation:** The latest completed job-level evidence ran 155 tests: 154 passed and one failed in the separate frozen Project Memory acceptance-register wording assertion. Architecture Diagrams (16/16), evaluator (15/15), package/evaluation validators, and Mermaid CLI `12.2.0` rendering (8/8) passed. Run [#48682955672](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48682955672) was superseded/cancelled after those relevant Linux and renderer jobs completed. Newer head run [#48683589063](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48683589063) was still in progress at last check.
-- **Pending:** Real Claude Code Greenfield, Existing Studio Booking, and partial-evidence scenario outputs with human review. The Skill remains Active; no freeze yet.
-- **Freeze boundary:** Architecture Diagrams is the sole active Skill. Project Memory and the other 16 Skills remain frozen and untouched.
+- **Status:** Content/package frozen for sequential development at the recorded acceptance revision `10c6738803e37aaff59914ac8100b7ea1c0f5f21`; the acceptance-document-only close-out is `447b210cc368262639528b7a9bb8ccb47a14f8d2`.
+- **Package:** canonical Skill, five references, three templates, 32 package-local scenarios (16 positive / 16 boundary), and the synthetic Studio Booking fixture.
+- **Automated evidence:** 19 dedicated test methods; final package revision CI run #299 passed all 11 jobs; one completed Python 3.12 Linux job reports 158 tests and OK; Mermaid CLI 12.2.0 rendered all eight reference diagrams.
+- **Real-agent qualification:** four mode sessions were executed in the Claude Desktop Code tab. Three outputs are in the local git-ignored record but remain `not-reviewed`; complete raw-output capture for Greenfield and Existing Project Discovery is not present in that record. Keep these limitations visible.
+- **Host boundary:** this is not Claude Code CLI or six-host runtime certification. Installer coverage is not runtime discovery/invocation proof.
+- **Freeze rule:** do not change its canonical package, references, templates, fixtures, or cases during another Skill's cycle unless a verified defect or separately approved change request requires it.
 
 ## Active skill and status
 
-- **Active skill:** `architecture-diagrams` (order 2).
-- **Frozen skill:** `project-memory` — **100% complete for its in-scope development acceptance and content-final** at exact package revision `46471d1723b433589a06f3d0607e2db996238cc9`. All seven capability areas, 23 focused scenario definitions, 26 dedicated regression tests, exact 12/12 package integrity, BookNest reconciliation/preservation checks, and available Claude Desktop Code-tab acceptance evidence are recorded. Cross-agent portability is provider-neutral by design; runtime matrix verification is deliberately deferred to the final all-Skills compatibility phase and is not falsely reported as already executed. The owner-supplied local acceptance report confirms 12/12 archive SHA-256 matches, installer dry-run/replace/verify success, preservation backup, Fastify version-layer correction in exactly three BookNest memory files, before/after review, owner sentence preservation, DEC-001/DEC-002 retained, and DECISIONS/SECURITY hashes unchanged.
-- **Freeze evidence:** Independent same-host cold-start handoff in Claude Desktop Code tab; final BookNest archive-install/reconciliation report; 23 Project Memory scenario definitions; 26 dedicated regression tests; latest completed full CI before this documentation update passed 10/10 jobs on `ccf16355c17e3ba54c31e7969c0e5178c315c557` (run [#48652018379](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48652018379)).
-- **Compatibility close-out:** Project Memory content is frozen. Six-host installer compatibility and provider-neutral portability design are complete; real runtime matrix testing is deferred until all Skills are developed. Claude Desktop Code tab is the currently observed real-agent surface; no unexecuted host is represented as empirically tested.
-- **Other 17 skills:** Frozen while `architecture-diagrams` is active, explicitly including `project-memory` (already content-final/frozen) and the remaining 16 not-yet-developed Skills. `architecture-diagrams` is the sole active Skill; no other Skill may be edited during this cycle.
+- **Active skill:** `database-backend-architect` (order 3).
+- **Frozen skill:** `project-memory` — content-final for its in-scope development acceptance at exact package revision `46471d1723b433589a06f3d0607e2db996238cc9`. Its canonical package and memory format remain frozen; six-host runtime certification is deferred to the programme-wide compatibility phase.
+- **Frozen skill:** `architecture-diagrams` — content/package frozen as recorded in `docs/architecture-diagrams-acceptance.md`. Its limited Claude Desktop Code-tab evidence and outstanding human-review/raw-output gaps remain explicit; no runtime certification is inferred.
+- **Remaining 15 Skills:** frozen while `database-backend-architect` is active.
+- **Host compatibility:** maintain all six targets—OpenAI Codex, Claude Code, OpenCode, Cursor, VS Code with the GitHub Copilot agent harness, and Google Antigravity CLI. Installer coverage must not be described as runtime certification.
+- **One-skill-at-a-time rule:** only `database-backend-architect` and its directly necessary resources/tests/evals/acceptance records may change in this cycle.
 
 ## Important release rule
 
