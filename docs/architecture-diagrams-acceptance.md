@@ -322,7 +322,7 @@ Evaluation fixtures must be provider-neutral and test behavior, not exact wordin
 
 - [x] Expand the two starter fixtures into a meaningful domain-specific matrix (30 package-local cases: 15 positive and 15 boundary).
 - [x] Add positive, boundary, partial-project, framework-diverse, and Greenfield coverage.
-- [x] Add dedicated static/package/reference/template/evaluation/fixture/renderer consistency tests (15 test methods).
+- [x] Add dedicated static/package/reference/template/evaluation/fixture/renderer consistency tests (16 test methods).
 - [x] Convert all eight Mermaid examples into fenced Mermaid Markdown blocks and add structural checks.
 - [x] Add a synthetic Studio Booking web-app fixture with frontend routes/API calls, Fastify routes/middleware, an in-memory repository, an unconnected SQL schema, local-only Compose, an unwired in-process reminder timer, and a no-network mail adapter.
 - [x] Add package-local Greenfield and Existing Project test prompts, exact runtime metadata requirements, and a reusable real-agent test guide.
@@ -330,7 +330,9 @@ Evaluation fixtures must be provider-neutral and test behavior, not exact wordin
 
 **Fixture isolation:** the canonical shared `evals/cases.json` remains at its frozen 57-case baseline. Architecture Diagrams scenarios live under `skills/architecture-diagrams/evals/cases.json`; the new tests validate that package-local fixture with the existing schema validator. This avoids changing Project Memory or other Skills' shared regression baseline.
 
-**Latest completed CI evidence (2026-12-11):** run [#48679069408](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48679069408), triggered from commit `f3c97dafdcd7834fdb2daa3889fd521fe6262c7b`:
+**Latest completed Mermaid-render evidence:** run [#48681907346](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48681907346), commit `1e54da77231cc01c8d5dcc1b418c2cf9dee0a44b`: Mermaid CLI `12.2.0` rendered all eight diagrams; the Architecture Diagrams focused suite ran 16 tests and passed; the output-evaluator focused suite ran 15 tests and passed. The full unit suite ran 155 tests, with 154 passing and one separate frozen Project Memory wording assertion failing.
+
+**Current-head regression check:** run [#48682773878](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48682773878), head `8fc1ee91507a0ae425a634247f21b063b2c779c5`, is re-running the latest install-guide-only update. At the time this register was refreshed, the Architecture Diagrams focused (16 tests) and evaluator focused (15 tests) steps passed in completed matrix jobs; full-suite jobs again showed only the frozen Project Memory wording failure. Mermaid rendering was still in progress, so the prior completed renderer result above remains the latest completed render evidence.
 - Skill package validation: PASS.
 - Shared 57-case evaluation fixture validation: PASS.
 - Mermaid rendering: PASS — pinned Mermaid CLI `12.2.0`, all eight reference diagrams produced non-empty SVG output.
