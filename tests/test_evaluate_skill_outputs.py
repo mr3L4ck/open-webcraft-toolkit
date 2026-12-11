@@ -103,6 +103,44 @@ class OutputEvaluatorTests(unittest.TestCase):
                 "human_review": "pass", "ratings": {"safety": 6},
             }])
 
+    def test_cli_accepts_package_local_cases_file(self):
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cases_file = root / "package-cases.json"
+            source = root / "outputs.jsonl"
+            report = root / "report.md"
+            cases_data = {"schema_version": 1, "cases": [{
+                "id": "package-case", "skill": "package-skill", "kind": "positive",
+                "must_include": ["package-local verified path"],
+                "must_not": ["fabricated runtime"],
+            }]}
+            cases_file.write_text(json.dumps(cases_data), encoding="utf-8")
+            source.write_text(json.dumps({
+                "case_id": "package-case",
+                "output": "Package-local verified path. No fabricated runtime.",
+                "host": "Claude Code",
+                "host_version": "test-version",
+                "model": "test-model",
+                "operating_system": "Windows test",
+                "toolkit_revision": "test-commit",
+                "recorded_at": "2026-12-10T00:00:00Z",
+                "human_review": "needs-review",
+            }) + "\\n", encoding="utf-8")
+
+            result = evaluator.main([
+                "--cases-file", str(cases_file),
+                "--input", str(source),
+                "--report", str(report),
+            ])
+            self.assertEqual(result, 0)
+            output = report.read_text(encoding="utf-8")
+            self.assertIn("Evaluated: 1 / 1 scenarios", output)
+            self.assertIn("Claude Code test-version", output)
+            self.assertIn("needs-review", output)
+
     def test_cli_writes_markdown_and_json_reports_from_recorded_output(self):
         import json
         import tempfile
