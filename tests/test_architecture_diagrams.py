@@ -85,6 +85,23 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
         self.assertTrue(all(source.strip() for _, _, source in blocks))
         self.assertTrue(all(path.is_relative_to(PACKAGE) for path, _, _ in blocks))
 
+    def test_mermaid_renderer_excludes_generated_evaluation_artifacts(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            reference = root / "references" / "reference.md"
+            report = root / "evals" / "reports" / "review.md"
+            reference.parent.mkdir(parents=True)
+            report.parent.mkdir(parents=True)
+            diagram = "```mermaid\nflowchart LR\n  A --> B\n```\n"
+            reference.write_text(diagram, encoding="utf-8")
+            report.write_text(diagram, encoding="utf-8")
+
+            blocks = render_mermaid.collect_mermaid_blocks(root)
+            self.assertEqual(len(blocks), 1)
+            self.assertEqual(blocks[0][0], reference)
+
     def test_mermaid_renderer_rejects_empty_blocks(self):
         import tempfile
 
