@@ -92,13 +92,15 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 
 ## Architecture Diagrams development status
 
-- **Phase:** Phase 2 complete; Phase 3 evaluation/regression assets implemented; Phase 4 real-agent validation pending.
+- **Phase:** Phase 2 complete; Phase 3 evaluation, regression, and diagram-render validation implemented; Phase 4 real-agent validation pending.
 - **Specification:** [Architecture Diagrams — Development Specification & Acceptance Plan](architecture-diagrams-acceptance.md).
 - **Primary modes:** Existing Project (As-Is), Greenfield (To-Be), Feature Impact, and Architecture Audit / Drift Reconciliation.
-- **Package:** Provider-neutral canonical Skill, five detailed references, and three reusable templates are in place.
-- **Evaluation:** 30 package-local scenarios (15 positive / 15 boundary), including a synthetic Studio Booking web-app fixture with deliberately mismatched persistence/deployment evidence.
-- **Automated checks:** 13 dedicated test methods. Latest available CI run validates skill packages and evaluation fixtures successfully; 151 unit tests ran, with 150 passing and one failing in the separate frozen Project Memory acceptance-register wording test. No Architecture Diagrams-specific test was listed as failing. See the acceptance plan for the exact run and failure.
-- **Pending:** Actual Mermaid renderer execution and real Claude Code Greenfield/Existing/partial-evidence scenario outputs with human review.
+- **Package:** Provider-neutral canonical Skill, five detailed references, three reusable templates, package-local test guide, and output-recording template.
+- **Evaluation:** 30 package-local scenarios (15 positive / 15 boundary), including the synthetic Studio Booking fixture with deliberately conflicting persistence/deployment evidence.
+- **Automated checks:** 15 dedicated Architecture Diagrams test methods. Output evaluator supports `--cases-file` while retaining the shared 57-case default. CI now runs the Architecture Diagrams focused tests and output-evaluator focused tests as separately named steps.
+- **Mermaid validation:** Mermaid CLI `12.2.0` successfully rendered all eight reference diagrams in CI run [#48679069408](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48679069408), job `Mermaid diagram rendering`.
+- **Full CI limitation:** The 154-test suite in that run had 153 passing and one failing in the separate frozen Project Memory acceptance-register wording assertion. Package/evaluation validators and the Architecture Diagrams/evaluator tests passed. The newer focused-step workflow is queued/running on the current branch head; check its linked run before treating that newer head as fully verified.
+- **Pending:** Real Claude Code Greenfield, Existing Studio Booking, and partial-evidence scenario outputs with human review. The Skill remains Active; no freeze yet.
 - **Freeze boundary:** Architecture Diagrams is the sole active Skill. Project Memory and the other 16 Skills remain frozen and untouched.
 
 ## Active skill and status
