@@ -1,6 +1,6 @@
 # Architecture Diagrams — Development Specification & Acceptance Plan
 
-**Status:** Phase 1 — specification baseline  
+**Status:** Phase 5 — content freeze for sequential Skill development; real-agent qualification remains partial and this is not six-host runtime certification.  
 **Active skill:** `architecture-diagrams`  
 **Scope:** Architecture Diagrams only. Project Memory and the other 16 Skills remain frozen.  
 **Branch:** `feat/universal-skill-manager-v0.3`
@@ -320,9 +320,9 @@ Evaluation fixtures must be provider-neutral and test behavior, not exact wordin
 
 ### Phase 3 — Evaluation and regression
 
-- [x] Expand the two starter fixtures into a meaningful domain-specific matrix (30 package-local cases: 15 positive and 15 boundary).
+- [x] Expand the two starter fixtures into a meaningful domain-specific matrix (32 package-local cases: 16 positive and 16 boundary).
 - [x] Add positive, boundary, partial-project, framework-diverse, and Greenfield coverage.
-- [x] Add dedicated static/package/reference/template/evaluation/fixture/renderer consistency tests (16 test methods).
+- [x] Add dedicated static/package/reference/template/evaluation/fixture/renderer consistency tests (19 test methods).
 - [x] Convert all eight Mermaid examples into fenced Mermaid Markdown blocks and add structural checks.
 - [x] Add a synthetic Studio Booking web-app fixture with frontend routes/API calls, Fastify routes/middleware, an in-memory repository, an unconnected SQL schema, local-only Compose, an unwired in-process reminder timer, and a no-network mail adapter.
 - [x] Add package-local Greenfield and Existing Project test prompts, exact runtime metadata requirements, and a reusable real-agent test guide.
@@ -346,20 +346,39 @@ Run [#48682955672](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs
 
 ### Phase 4 — Real-agent and realistic-project validation
 
-- [ ] Run a Greenfield product-prompt exercise with Claude Code.
-- [ ] Run an Existing Project reverse-engineering exercise on the supplied synthetic Studio Booking fixture or an authorized human-built web app.
-- [ ] Run at least one partial-evidence or architecture-drift boundary exercise.
-- [ ] Record exact host surface/version, model, OS, toolkit revision, prompts, redacted outputs, and human review using the package-local output evaluator.
-- [ ] Do not claim six-host runtime certification from one host; final cross-host matrix is a separate programme-wide phase.
+- [x] Greenfield Design and Existing Project Discovery sessions were executed in the Claude Desktop Code tab; complete raw output capture for both is not present in the package-local JSONL record.
+- [x] Feature Impact & Change Design and Architecture Audit & Drift sessions were executed in the Claude Desktop Code tab. Three case outputs (Feature Impact positive, Drift positive, Drift boundary) were recorded locally in the git-ignored `skills/architecture-diagrams/evals/outputs.jsonl`.
+- [ ] Complete human review of the three recorded outputs and recover/capture complete Greenfield and Existing Project outputs where available. Do not reconstruct missing raw responses from summaries.
+- [ ] Complete any missing exact environment metadata for each recorded run. Keep unknown version fields as `Unknown`.
+- [x] Runtime evidence is limited to the Claude Desktop Code tab. Do not claim Claude Code CLI or six-host runtime certification; cross-host validation remains a separate programme-wide phase.
 
-### Phase 5 — Final review and freeze
+**Phase 4 status:** Executed sessions exist for all four modes, but the raw evidence/review record is incomplete. This remains a qualification limitation, not a reason to falsify or fabricate evaluation results.
 
-- [ ] Validate package and reference integrity.
-- [ ] Run focused tests and full required CI on the final head.
-- [ ] Review factuality, evidence links, diagram readability, privacy, and output usefulness.
-- [ ] Update the Architecture Diagrams acceptance register with exact final revision and evidence.
-- [ ] Freeze this Skill only when all in-scope gates pass; otherwise keep it active.
+### Phase 5 — Final review and content freeze
+
+- [x] Validate package and reference integrity: 19 dedicated Architecture Diagrams test methods cover package structure, references, templates, Mermaid examples, evaluation fixtures, renderer behavior, and synthetic-fixture boundaries.
+- [x] Run focused tests and full required CI on final content revision `10c6738803e37aaff59914ac8100b7ea1c0f5f21`; workflow run #299 completed with all 11 jobs successful, including the Required CI gate. The Python 3.12 Linux job reports 158 tests run and `OK`.
+- [x] Validate all eight reference Mermaid examples with Mermaid CLI `12.2.0`; the final run reports `Rendered diagrams: 8`.
+- [x] Review the canonical Skill's mode selection, As-Is/To-Be separation, evidence policy, privacy boundaries, proportionate diagram selection, renderer honesty, and hand-off limits.
+- [x] Update this acceptance register with the exact revision and the remaining runtime-evidence limitations.
+- [x] Freeze the canonical Architecture Diagrams Skill package, references, templates, fixtures, and case definitions for the sequential development programme. Any later change requires a concrete defect or user-approved scope change, a focused regression test, and full CI.
+
+**Freeze interpretation:** this is a **content/package freeze**, not a claim that the Phase 4 human review is complete or that the Skill is runtime-certified on six agent hosts. The incomplete raw-output capture and human review remain visible qualification work and must not be represented as PASS.
 
 ## 15. Freeze boundary
 
 During this development cycle, only `skills/architecture-diagrams/`, its focused fixtures/tests, and directly necessary Architecture Diagrams acceptance documentation may change. Project Memory and the other 16 Skills are frozen. Shared tooling, orchestration, product-wide documentation, and other Skill directories are out of scope unless a concrete blocker is demonstrated and separately approved.
+
+
+## 16. Final content-freeze record — 2026-12-11
+
+- **Repository:** `mr3L4ck/open-webcraft-toolkit`
+- **Branch:** `feat/universal-skill-manager-v0.3`
+- **Frozen revision:** `10c6738803e37aaff59914ac8100b7ea1c0f5f21`
+- **Skill package:** one canonical `SKILL.md`, five supporting references, three reusable templates, 32 package-local evaluation scenarios (16 positive / 16 boundary), and a synthetic Studio Booking fixture.
+- **Automated evidence:** 19 Architecture Diagrams test methods; final CI run [#299](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48880782398) completed with 11/11 jobs successful; one completed Python 3.12 Linux job reports 158 tests and `OK`; Mermaid CLI 12.2.0 rendered all eight reference diagrams.
+- **Real-agent evidence:** four operating-mode sessions were executed in the Claude Desktop Code tab. Three case outputs are present in the local, git-ignored JSONL record; their human review remains `not-reviewed`. Complete raw output capture for Greenfield and Existing Project Discovery is unavailable in that record. This is explicitly partial evidence.
+- **Host limit:** this does not certify Claude Code CLI, Codex, OpenCode, Cursor, VS Code Copilot, or Antigravity runtime behavior. Installer-level coverage and one host's sessions are not equivalent to six-host runtime certification.
+- **Preservation boundary:** Project Memory and the other 16 Skills remain frozen and outside this acceptance change. Only this Architecture Diagrams acceptance document is updated by the close-out.
+
+The Skill is frozen for sequential development at this revision. Resume only for a verified defect or a separately approved scope change; preserve the existing package and add a focused regression test before changing it.
