@@ -26,7 +26,11 @@ def collect_mermaid_blocks(root: Path = PACKAGE_ROOT) -> list[tuple[Path, int, s
     """Return (markdown path, 1-based line, diagram source) for Mermaid fences."""
     blocks: list[tuple[Path, int, str]] = []
     for markdown_path in sorted(root.rglob("*.md")):
-        if "fixtures" in markdown_path.parts:
+        # Evaluation fixtures and generated review reports are not canonical
+        # Mermaid references. Ignored local reports must not change the
+        # renderer's reference-diagram inventory.
+        relative_parts = markdown_path.relative_to(root).parts
+        if "fixtures" in relative_parts or "evals" in relative_parts:
             continue
         content = markdown_path.read_text(encoding="utf-8")
         for match in FENCE_PATTERN.finditer(content):
