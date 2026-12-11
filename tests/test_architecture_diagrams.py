@@ -131,6 +131,31 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, guide)
 
+    def test_greenfield_defaults_to_prompt_first_and_dynamic_diagram_selection(self):
+        skill = SKILL.read_text(encoding="utf-8")
+        guide = (REFERENCES / "GREENFIELD-AND-CHANGE-IMPACT.md").read_text(encoding="utf-8")
+        for phrase in (
+            "Greenfield Design is the default",
+            "Do not let the presence of a repository silently turn a new-product brief into reverse engineering",
+            "project-specific diagram selection",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill + guide)
+        self.assertIn("requirements-to-architecture trace", guide)
+        self.assertIn("Do not treat this list as a mandatory pack", guide)
+
+    def test_visual_delivery_distinguishes_mermaid_source_from_rendered_artifact(self):
+        skill = SKILL.read_text(encoding="utf-8")
+        policy = (REFERENCES / "EVIDENCE-AND-VALIDATION.md").read_text(encoding="utf-8")
+        for phrase in (
+            "is editable source",
+            "not proof that the user has been shown a rendered image",
+            "source only — not renderer-validated",
+            "Never claim that a diagram is visible, rendered, or visually reviewed",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill + policy)
+
 
 class ArchitectureDiagramsEvaluationTests(unittest.TestCase):
     def test_positive_and_boundary_cases_are_balanced(self):
