@@ -34,6 +34,20 @@ Select and state the primary mode. Combine modes only when useful.
 
 Never mix As-Is and To-Be claims in one undifferentiated diagram.
 
+### Mode selection and precedence
+
+Choose the mode from the user's intent, not merely from which folders happen to be open:
+
+1. **Greenfield Design is the default for a new idea or product brief.** Use it when the user describes what they want to build and asks for a plan, even if the agent's current workspace contains unrelated source code. No repository is required.
+2. **Existing Project Discovery** applies when the user asks what an existing website/app does or supplies a codebase as the target to inspect.
+3. **Feature Impact & Change Design** applies when a requested feature/change must be assessed against an existing baseline.
+4. **Architecture Audit & Drift** applies when the user asks whether existing diagrams, decisions, or docs still match implementation.
+
+An explicit mode request takes precedence unless it conflicts with the stated task. Do not let the presence of a repository silently turn a new-product brief into reverse engineering. If both a new design and an existing baseline are relevant, state the two views separately.
+
+For a short or vague new-product prompt, do not fabricate an enterprise blueprint or interrogate the user with a long questionnaire. Ask at most one concise question when the answer materially changes system boundaries, data risk, tenancy, money movement, or regulatory constraints. Otherwise proceed with a useful first-pass design, label assumptions/unknowns, and keep provider/hosting choices reversible.
+
+
 ## Required workflow
 
 ### 1. Confirm objective, scope, and audience
@@ -77,6 +91,16 @@ Use the smallest coherent set. Typical useful views include:
 
 Do not generate every diagram for every project. Explain why a view is useful or not applicable. Split large systems into bounded contexts, journeys, or subsystems rather than drawing an unreadable mega-diagram.
 
+Select views from the actual product shape and its highest-value engineering questions; do not reuse a fixed diagram pack. For example:
+
+- A small static/content website may need a sitemap, page/content structure, key form flow, and a hosting view only if hosting is known. Do not invent APIs, databases, auth, workers, or payment flows.
+- An authenticated SaaS may need context/container, onboarding or core-workflow sequence, tenant-aware data model, trust/auth boundaries, and a deployment direction when justified.
+- An e-commerce or marketplace product may need buyer/seller/admin context, catalogue/order ownership, checkout/payment lifecycle, webhook/failure handling, and role/tenant boundaries only to the extent required by the brief.
+- A booking/scheduling product may need availability and booking lifecycle, actor responsibilities, resource ownership, cancellation/rescheduling, and notification flow when notifications are in scope.
+- An API-first product may need caller/API interaction, backend component boundaries, identity/resource authorization, data ownership, and async flows only when required.
+
+These are selection hints, not templates. A diagram belongs in the deliverable only when it answers a concrete question for this product. Prefer fewer complete, readable views over a large generic catalogue.
+
 ### 5. Produce diagrams and architecture explanation
 
 Default to editable Mermaid source in Markdown or .mmd files. Use stable IDs and a short title/purpose for each diagram. Label proposed components in the diagram itself (for example, [PROPOSED]) when the view may be read separately from its report. Add direction and relationship labels. Show important auth/data/trust boundaries and meaningful failure paths.
@@ -90,6 +114,17 @@ Provide repository-relative source paths and line ranges where available. For Gr
 ### 7. Validate the diagrams
 
 Validate syntax with a local/approved renderer when available. Do not install packages, use a network renderer, upload private source, or send confidential architecture to third parties without explicit approval. If no renderer is available, perform a conservative source review and state **not renderer-validated**. Do not claim successful rendering or visual inspection unless performed.
+
+#### Visual delivery: rendered diagram versus editable source
+
+Mermaid text and a rendered diagram are two different deliverables. A fenced `mermaid` block is editable source; it is **not** proof that the user has been shown a rendered image.
+
+- Prefer a visible rendered preview/image when the current host genuinely supports Mermaid rendering or image/artifact display. Keep the matching editable Mermaid source available as well.
+- If the host does not render Mermaid fences, check for an already-installed, locally approved renderer (for example Mermaid CLI `mmdc`). When available and authorized, render each selected view to a local SVG (preferred for scalable diagrams) or PNG and present the resulting artifact in a way the host supports.
+- Do not install a renderer, invoke a hosted renderer, upload source, or create/overwrite repository files without the required user approval. A local temporary render is not a durable repository change; still respect the host's file and execution permissions.
+- If no permitted rendering path exists, say plainly **source only — not renderer-validated**. Provide the Mermaid source plus a concise textual explanation or structure summary. Never claim that a picture was generated, displayed, or visually reviewed when only code was returned.
+- Record parser/render success separately from visual review and architecture/evidence review. Rendering proves syntax/tool acceptance, not that the architecture is correct.
+
 
 ### 8. Review and hand off
 
@@ -164,6 +199,9 @@ A successful result must:
 - Explain meaningful Greenfield architecture choices and trade-offs.
 - Keep unknowns, partial coverage, and unavailable tool checks explicit.
 - Validate syntax when a permitted renderer exists, or disclose that rendering was not run.
+- Route new-product briefs to Greenfield Design even when unrelated repository files are present; do not require source code for a design task.
+- Select a project-specific diagram set from the requirements and journeys; do not force the same catalogue or diagram count on every project.
+- When the host supports visual rendering, present rendered diagrams as well as editable source. When it does not, clearly distinguish source-only output from an actual rendered image.
 - Protect secrets, customer data, and sensitive infrastructure details.
 - Provide an actionable, dependency-aware next-step hand-off.
 
