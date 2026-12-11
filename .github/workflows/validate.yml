@@ -75,7 +75,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22.16.0"
-          cache: ""
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -83,8 +82,10 @@ jobs:
         run: npm install --global @mermaid-js/mermaid-cli@12.2.0
       - name: Record Mermaid CLI version
         run: mmdc --version
+      - name: Configure headless Chromium for isolated CI runner
+        run: printf '{"args":["--no-sandbox","--disable-setuid-sandbox"]}\\n' > "$RUNNER_TEMP/mermaid-puppeteer.json"
       - name: Parse and render Architecture Diagrams
-        run: python skills/architecture-diagrams/scripts/render_mermaid.py
+        run: python skills/architecture-diagrams/scripts/render_mermaid.py --puppeteer-config "$RUNNER_TEMP/mermaid-puppeteer.json"
 
   required-gate:
     name: Required CI gate
