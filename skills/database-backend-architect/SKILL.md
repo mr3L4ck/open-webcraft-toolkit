@@ -136,7 +136,7 @@ For every substantive task provide:
 - Executed tests are distinguished from recommendations.
 - The result is proportionate, actionable, and includes dependency-aware hand-off.
 
-## Worked examples
+## Worked Example
 
 ### Positive — workspace billing
 **User:** "Add workspace-scoped billing records to a SaaS using PostgreSQL, an ORM, and owner/member/viewer roles."
