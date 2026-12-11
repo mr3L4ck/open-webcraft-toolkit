@@ -2,6 +2,9 @@
 
 ## A. Greenfield Design from a user prompt
 
+Greenfield is the primary entry point whenever a user explains a new product they want to create. The product brief—not the currently open repository—is the design source of truth. Do not inspect unrelated toolkit/workspace source as if it were the target application.
+
+
 ### 1. Parse the prompt into a system brief
 
 Extract what the user actually said. Do not silently turn missing requirements into facts.
@@ -20,6 +23,16 @@ Extract what the user actually said. Do not silently turn missing requirements i
 | Constraints | Budget, deadline, team skills, preferred stack/provider, hosting region, existing systems? |
 
 Classify each item as Owner-stated, Assumption, Recommendation, or Unknown.
+
+Create a compact **requirements-to-architecture trace** before drawing:
+
+| Requirement / journey | Actor | Capability or domain | Data / trust impact | Diagram view that may be needed |
+|---|---|---|---|---|
+
+Include only requirements actually stated or explicitly assumed. Map each proposed component, data entity, external dependency, and important edge back to one or more requirement rows or a clearly labeled design decision. If a component has no requirement, risk, or operational reason, remove it or explain why it is retained.
+
+Treat the first response as a useful architecture proposal, not an implementation spec. Do not invent exact routes, API payloads, table columns, vendor products, cloud regions, pricing, capacity, or service-level objectives unless supplied or explicitly requested as a proposed option. Mark implementation-level detail that needs validation during technical design.
+
 
 ### 2. Ask only architecture-changing questions
 
@@ -80,6 +93,9 @@ A useful first architecture pack might include:
 9. Recommended implementation sequence and dependency map.
 
 For a very small static site, use fewer diagrams. For a complex multi-tenant or payment-enabled SaaS, add data, auth, webhook, event and failure views as needed.
+
+Do not treat this list as a mandatory pack. Select each diagram by answering: "Which requirement, user journey, boundary, or engineering decision will this view make easier to understand?" If no clear answer exists, omit it. The same product category can require different diagrams depending on its actual brief.
+
 
 ## B. Feature impact and architecture change
 
