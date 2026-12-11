@@ -1,6 +1,6 @@
 # Database & Backend Architect — Development Specification & Acceptance Plan
 
-**Status:** Phase 3 — package/evaluation baseline prepared; validation and real-agent execution remain pending.
+**Status:** Phase 3 — package, evaluation, focused tests, shared validators, and full required CI PASS on final head `d8504d0cd580f45bd14c4fa04be5dc998a575dc8`; real-agent execution and semantic review remain pending.
 **Active Skill:** database-backend-architect (sequential order 3).
 **Base revision:** 447b210cc368262639528b7a9bb8ccb47a14f8d2.
 **Scope:** This package, its references/templates/evals, focused tests, and this acceptance document. Project Memory and Architecture Diagrams remain frozen. The other 15 Skills remain frozen.
@@ -57,8 +57,8 @@ At base revision 447b210cc368262639528b7a9bb8ccb47a14f8d2, this Skill consisted 
 ### Phase 3 — Evaluation and regression
 - [x] Add 32 balanced package-local scenarios (16 positive, 16 boundary).
 - [x] Add focused structural/safety/reference/template/evaluation tests.
-- [ ] Run focused tests and shared validators on branch.
-- [ ] Run full required CI and review the complete changed-file scope.
+- [x] Run focused tests and shared validators on branch. Package validator, evaluation fixture validator, 10 dedicated Database & Backend Architect tests, output evaluator tests, and full 168-test suite passed in the successful matrix jobs.
+- [x] Run full required CI and review the complete changed-file scope. Final head `d8504d0cd580f45bd14c4fa04be5dc998a575dc8` passed all 10 platform/Python/Mermaid matrix jobs plus the Required CI gate in run [#48885937629](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48885937629). The 17 changed paths are limited to Database & Backend Architect package/evals/tests and directly related acceptance/roadmap documentation; Project Memory, Architecture Diagrams package content, the other 15 Skills, and the shared 57-case fixture were not changed.
 
 ### Phase 4 — Real-agent validation
 - [ ] Run Greenfield data/API design with an explicit multi-tenant brief.
@@ -82,5 +82,6 @@ Only database-backend-architect package files, its focused tests/evals, and dire
 ## 9. CI correction log — 2026-12-11
 
 - Initial CI attempts exposed package/test issues before acceptance: the canonical Skill needed the exact required `Worked Example` heading; the dedicated evaluation vocabulary check expected `migration` although the case prompts describe the concrete backfill/expand/contract steps. Both were corrected in scoped commits.
-- The most recent completed run before this note (#314, commit `a626a7536b84412630fe73ba4b5f5477bf1d18e4`) still executed the pre-correction test source and failed only the stale literal-word expectation in `test_case_suite_is_balanced_unique_and_domain_specific`; its 168-test Linux job reports 167 pass and one failure. Mermaid rendering passed. It is not the current branch head.
-- The current branch head includes the vocabulary assertion correction at `0d16f067eba1105b9d989c41882d224a76c8b301`. A fresh full CI run on this exact revision is required before Phase 3 can be marked complete. Do not interpret prior failing runs as a final verdict or report PASS until the latest-head workflow succeeds.
+- Final verification: workflow run [#48885937629](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48885937629), on exact branch head `d8504d0cd580f45bd14c4fa04be5dc998a575dc8`, completed successfully. All 10 platform/Python/Mermaid matrix jobs passed, including Python 3.13 on macOS, and the Required CI gate passed.
+- The successful full-suite jobs report 168 tests passing. The dedicated Database & Backend Architect test methods, package validators, evaluation fixture validation, output evaluator tests, and Mermaid rendering also passed.
+- This completes Phase 3 automated validation only. Phase 4 real-agent tests and human semantic review have not yet been run; Phase 5 final review/content freeze remains open. Do not call this Skill complete or frozen until those gates are evidenced.
