@@ -128,7 +128,7 @@ class OutputEvaluatorTests(unittest.TestCase):
                 "toolkit_revision": "test-commit",
                 "recorded_at": "2026-12-10T00:00:00Z",
                 "human_review": "needs-review",
-            }) + "\\n", encoding="utf-8")
+            }) + "\n", encoding="utf-8")
 
             result = evaluator.main([
                 "--cases-file", str(cases_file),
