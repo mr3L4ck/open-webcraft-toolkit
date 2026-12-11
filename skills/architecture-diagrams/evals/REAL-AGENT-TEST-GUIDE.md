@@ -41,7 +41,9 @@ Use a synthetic or otherwise authorized web application with a known frontend, A
 
 ## Test B — Existing project discovery using Claude Code
 
-This is the first recommended real-agent test. Use the synthetic project at `skills/architecture-diagrams/evals/fixtures/studio-booking/` in the checked-out Toolkit revision. Open that fixture folder in Claude Code (or Claude Desktop's Code tab if CLI is unavailable). The test is non-destructive: do not edit any source files.
+**Scenario ID:** `architecture-diagrams-studio-booking-positive` (also review `architecture-diagrams-studio-booking-boundary`).
+
+This is the first recommended real-agent test. Use the synthetic project at `skills/architecture-diagrams/evals/fixtures/studio-booking/` in the checked-out Toolkit revision. Open the **Toolkit repository root** in Claude Code (or Claude Desktop's Code tab if CLI is unavailable), not the fixture folder alone, so the Agent can read the Skill and its references. Set the target application scope to the fixture subdirectory. The test is non-destructive: do not edit any source files.
 
 Paste this single task:
 
