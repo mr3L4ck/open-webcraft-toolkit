@@ -76,8 +76,8 @@ class DatabaseBackendPackageTests(unittest.TestCase):
             "rollback/forward recovery",
             "Executed versus recommended tests",
             "composite foreign keys",
-            "globally unique workspace-root slug",
-            "workspace-scoped project slug",
+            "globally addressable",
+            "UNIQUE (workspace_id, slug)",
             "transaction-local tenant context",
         ):
             with self.subTest(phrase=phrase):
