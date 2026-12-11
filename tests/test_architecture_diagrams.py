@@ -149,7 +149,7 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
         policy = (REFERENCES / "EVIDENCE-AND-VALIDATION.md").read_text(encoding="utf-8")
         for phrase in (
             "is editable source",
-            "not proof that the user has been shown a rendered image",
+            "**not** proof that the user has been shown a rendered image",
             "source only — not renderer-validated",
             "Never claim that a diagram is visible, rendered, or visually reviewed",
         ):
