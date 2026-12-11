@@ -78,3 +78,9 @@ At base revision 447b210cc368262639528b7a9bb8ccb47a14f8d2, this Skill consisted 
 ## 8. Preservation protocol
 
 Only database-backend-architect package files, its focused tests/evals, and directly necessary acceptance documentation may change during this cycle. Project Memory, Architecture Diagrams, the other 15 Skills, and the shared 57-case evaluation fixture remain frozen. Do not use destructive Git operations, force-push, or merge the PR. Commit scoped changes, inspect diffs, run regressions, and require full CI before freeze.
+
+## 9. CI correction log — 2026-12-11
+
+- Initial CI attempts exposed package/test issues before acceptance: the canonical Skill needed the exact required `Worked Example` heading; the dedicated evaluation vocabulary check expected `migration` although the case prompts describe the concrete backfill/expand/contract steps. Both were corrected in scoped commits.
+- The most recent completed run before this note (#314, commit `a626a7536b84412630fe73ba4b5f5477bf1d18e4`) still executed the pre-correction test source and failed only the stale literal-word expectation in `test_case_suite_is_balanced_unique_and_domain_specific`; its 168-test Linux job reports 167 pass and one failure. Mermaid rendering passed. It is not the current branch head.
+- The current branch head includes the vocabulary assertion correction at `0d16f067eba1105b9d989c41882d224a76c8b301`. A fresh full CI run on this exact revision is required before Phase 3 can be marked complete. Do not interpret prior failing runs as a final verdict or report PASS until the latest-head workflow succeeds.
