@@ -4,6 +4,28 @@
 
 This guide is for running a small, reproducible semantic-quality check with an actual supported AI agent. The 30 JSON scenarios are test prompts/expectations, not completed agent executions. Do not mark them passed until the original output is captured and reviewed.
 
+## Install the exact Skill revision for Claude Code
+
+Run these commands in PowerShell from the root of your local Open WebCraft Toolkit clone:
+
+```powershell
+git switch feat/universal-skill-manager-v0.3
+git pull origin feat/universal-skill-manager-v0.3
+py -3 scripts/skill_manager.py install --host claude-code --skills architecture-diagrams --dry-run
+```
+
+Inspect the dry-run output. It should target only `.claude/skills/architecture-diagrams`. If it reports an unexpected path or a protected/modified package, stop and review it; do not overwrite unrelated Skills.
+
+When the preview is correct, install:
+
+```powershell
+py -3 scripts/skill_manager.py install --host claude-code --skills architecture-diagrams
+```
+
+If the installer reports `skipped-existing`, do not assume the installed package is current. Review the target folder and run a second dry-run with `--overwrite`; only proceed with the overwrite command if the preview identifies the Architecture Diagrams folder alone. The installer preserves a backup when replacing a managed package.
+
+Open the Toolkit repository root in the Claude Code surface you actually use. The project-scoped Skill destination is `.claude/skills/architecture-diagrams/`. Use Claude Code CLI or Claude Desktop's Code tab, but record the exact surface; a Desktop Code tab result is not CLI runtime certification.
+
 ## Test environment record
 
 Before each test, record:
