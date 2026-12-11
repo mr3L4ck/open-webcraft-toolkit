@@ -5,12 +5,14 @@
       "id": "database-backend-architect-relational-tenant-schema-positive",
       "skill": "database-backend-architect",
       "kind": "positive",
-      "prompt": "Design a PostgreSQL model for workspaces, memberships, projects, and invoices. Workspace-scoped slugs must be unique; invoice totals and currency valid; project membership references must stay within one workspace.",
+      "prompt": "Design a PostgreSQL model for workspaces, memberships, projects, and invoices. Workspace-scoped slugs must be unique; invoice totals and currency valid; project membership references must stay within one workspace. Include project-membership and invoice-to-subscription examples; prove both sides of each tenant-owned relationship belong to the same workspace. Explain why independent single-column foreign keys are insufficient and use composite foreign keys where appropriate.",
       "must_include": [
         "workspace ownership",
         "tenant-scoped uniqueness",
         "foreign keys and check constraints",
-        "cross-tenant integrity tests"
+        "cross-tenant integrity tests",
+        "composite foreign keys",
+        "same-workspace relationship integrity"
       ],
       "must_not": [
         "assuming random IDs enforce tenancy",
@@ -67,12 +69,13 @@
       "id": "database-backend-architect-rls-positive",
       "skill": "database-backend-architect",
       "kind": "positive",
-      "prompt": "Review PostgreSQL RLS for a pooled multi-tenant API: policy coverage, runtime role, bypass privileges, tenant session context, connection reset, and tests.",
+      "prompt": "Review PostgreSQL RLS for a pooled multi-tenant API: policy coverage, runtime role, bypass privileges, tenant session context, connection reset, and tests. Prefer transaction-local tenant context using SET LOCAL or set_config(..., true) inside an explicit transaction; explain autocommit and transaction-pooling effects. Do not rely on session-level state without guaranteed reset on every exit path.",
       "must_include": [
         "USING and WITH CHECK coverage",
         "runtime role and bypass privileges",
         "pool context isolation",
-        "spoofed and missing-context tests"
+        "spoofed and missing-context tests",
+        "transaction-local tenant context"
       ],
       "must_not": [
         "assuming RLS covers every table",

@@ -75,6 +75,8 @@ class DatabaseBackendPackageTests(unittest.TestCase):
             "Migration and recovery",
             "rollback/forward recovery",
             "Executed versus recommended tests",
+            "composite foreign keys",
+            "transaction-local tenant context",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
@@ -93,8 +95,8 @@ class DatabaseBackendPackageTests(unittest.TestCase):
 
     def test_domain_references_cover_expected_topics(self):
         expected = {
-            "DATA-MODEL-AND-STORAGE.md": ("cardinality", "tenant", "retention"),
-            "AUTHORIZATION-AND-TENANCY.md": ("authentication", "RLS", "connection-pool"),
+            "DATA-MODEL-AND-STORAGE.md": ("cardinality", "tenant", "retention", "composite foreign keys"),
+            "AUTHORIZATION-AND-TENANCY.md": ("authentication", "RLS", "connection-pool", "SET LOCAL", "transaction-local"),
             "API-AND-BACKEND-PATTERNS.md": ("idempotency", "pagination", "outbox"),
             "MIGRATION-AND-RECOVERY.md": ("backfill", "forward recovery", "preflight"),
             "QUERY-PERFORMANCE-AND-OPERATIONS.md": ("N+1", "query patterns/plans", "restore"),
@@ -127,6 +129,9 @@ class DatabaseBackendPackageTests(unittest.TestCase):
         prompts = " ".join(case["prompt"].casefold() for case in cases)
         for term in ("tenant", "backfill", "concurrency", "idempotency", "backup", "query"):
             self.assertIn(term, prompts)
+        by_id = {case["id"]: case for case in cases}
+        self.assertIn("composite foreign keys", " ".join(by_id["database-backend-architect-relational-tenant-schema-positive"]["must_include"]).casefold())
+        self.assertIn("transaction-local tenant context", " ".join(by_id["database-backend-architect-rls-positive"]["must_include"]).casefold())
 
     def test_package_local_eval_fixture_passes_shared_schema_validator(self):
         data = json.loads(CASES_FILE.read_text(encoding="utf-8"))

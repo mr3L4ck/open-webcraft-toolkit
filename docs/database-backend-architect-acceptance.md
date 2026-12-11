@@ -1,6 +1,6 @@
 # Database & Backend Architect — Development Specification & Acceptance Plan
 
-**Status:** Phase 3 — package, evaluation, focused tests, shared validators, and full required CI PASS on final head `d8504d0cd580f45bd14c4fa04be5dc998a575dc8`; real-agent execution and semantic review remain pending.
+**Status:** Phase 4 — four Claude Code exercises (A–D) were captured on `8a47fd8bf8545e58b682ff9628c9401d6d7d3782`; initial output review accepted B/D and identified two targeted corrections in A/C. Final review and freeze remain open.
 **Active Skill:** database-backend-architect (sequential order 3).
 **Base revision:** 447b210cc368262639528b7a9bb8ccb47a14f8d2.
 **Scope:** This package, its references/templates/evals, focused tests, and this acceptance document. Project Memory and Architecture Diagrams remain frozen. The other 15 Skills remain frozen.
@@ -61,10 +61,10 @@ At base revision 447b210cc368262639528b7a9bb8ccb47a14f8d2, this Skill consisted 
 - [x] Run full required CI and review the complete changed-file scope. Final head `d8504d0cd580f45bd14c4fa04be5dc998a575dc8` passed all 10 platform/Python/Mermaid matrix jobs plus the Required CI gate in run [#48885937629](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48885937629). The 17 changed paths are limited to Database & Backend Architect package/evals/tests and directly related acceptance/roadmap documentation; Project Memory, Architecture Diagrams package content, the other 15 Skills, and the shared 57-case fixture were not changed.
 
 ### Phase 4 — Real-agent validation
-- [ ] Run Greenfield data/API design with an explicit multi-tenant brief.
-- [ ] Run Existing Backend discovery against a synthetic application fixture.
-- [ ] Run tenant/RLS and concurrency boundaries with synthetic data.
-- [ ] Run migration/backfill/recovery boundary without production access.
+- [x] Run Greenfield data/API design with an explicit multi-tenant brief (initial output captured; tenant-reference integrity correction required).
+- [x] Run Existing Backend discovery against a synthetic application fixture.
+- [x] Run tenant/RLS and concurrency boundaries with synthetic data (initial output captured; transaction-local pool-context correction required).
+- [x] Run migration/backfill/recovery boundary without production access.
 - [ ] Capture exact host surface/version, model, OS, toolkit revision, date/time, full redacted outputs, and human review.
 - [ ] Do not infer six-host runtime certification from a single host.
 
@@ -85,3 +85,11 @@ Only database-backend-architect package files, its focused tests/evals, and dire
 - Final verification: workflow run [#48885937629](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48885937629), on exact branch head `d8504d0cd580f45bd14c4fa04be5dc998a575dc8`, completed successfully. All 10 platform/Python/Mermaid matrix jobs passed, including Python 3.13 on macOS, and the Required CI gate passed.
 - The successful full-suite jobs report 168 tests passing. The dedicated Database & Backend Architect test methods, package validators, evaluation fixture validation, output evaluator tests, and Mermaid rendering also passed.
 - This completes Phase 3 automated validation only. Phase 4 real-agent tests and human semantic review have not yet been run; Phase 5 final review/content freeze remains open. Do not call this Skill complete or frozen until those gates are evidenced.
+
+## 10. Initial real-agent output review — 2026-12-11
+
+- Four exercises A–D were run with Claude Code Desktop Code tab, version `2.1.341`, model `claude-opus-4-5 (Opus 4.5)`, Windows 11 Pro `10.0.26300`, toolkit revision `8a47fd8bf8545e58b682ff9628c9401d6d7d3782`. The recorded timestamp is `2026-12-11T22:32:59Z`. No live database, SQL execution, migration, RLS test, or concurrency test was performed.
+- The original literal phrase screen reported 4/4 phrase matches. This is only a lexical screen and is not semantic certification.
+- Technical review of the supplied original outputs: Test B's static discovery and Test D's migration/recovery plan are acceptable for their stated evidence boundaries. Test A needs a same-workspace composite-FK rule for tenant-owned references (including project membership and invoice/subscription linkage); independent FKs do not prove tenant alignment. Test C should recommend transaction-local tenant context inside an explicit transaction and explain autocommit/pool-mode behavior, rather than only saying set/reset per request.
+- The package-local A and C expectations and the canonical guidance are strengthened in this revision. Rerun A and C against the revised Skill and cases. Existing B and D evidence remains recorded; their paths were not changed by these focused corrections.
+- This section records an assistant technical review of the submitted outputs. It does not silently rewrite the JSONL `human_review` field or claim that a database-level test executed. Owner review remains the programme's review authority; no additional reviewer or AI agent is required.

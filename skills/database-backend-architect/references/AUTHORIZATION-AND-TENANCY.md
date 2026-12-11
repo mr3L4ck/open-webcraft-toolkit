@@ -15,6 +15,8 @@ Resolve tenant from validated membership, scoped credential, or verified service
 ## 4. Row-level security
 When RLS exists inspect table and command coverage; USING versus WITH CHECK; actual runtime role and bypass privileges; connection-pool context set/reset; views, triggers and privileged functions; migration-owner/runtime-role differences; and tests for missing/spoofed context and cross-tenant access. RLS is defense in depth; it does not prove every route or worker is protected.
 
+For PostgreSQL pooled APIs, the safer default is transaction-local tenant context: after validating membership server-side, set it with `SET LOCAL` or parameterized `set_config('app.workspace_id', $1, true)` inside an explicit transaction, then run all scoped statements in that transaction. Commit/rollback clears the setting. `SET LOCAL` can disappear after a single autocommit statement, so verify transaction boundaries and pool mode. Do not rely on session-level `SET` per request unless a guaranteed reset runs on every success, exception, cancellation, and pool-return path. Test connection reuse by checking that tenant B cannot inherit tenant A's context. Never derive the trusted context from an unchecked client header or parameter.
+
 ## 5. Common failures
 - Client-supplied tenant ID trusted without membership validation.
 - Repository method omits tenant/resource predicate.
