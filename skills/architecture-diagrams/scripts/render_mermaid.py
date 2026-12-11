@@ -38,7 +38,7 @@ def collect_mermaid_blocks(root: Path = PACKAGE_ROOT) -> list[tuple[Path, int, s
     return blocks
 
 
-def render_blocks(mmdc: str, blocks: list[tuple[Path, int, str]]) -> tuple[str, list[str]]:
+def render_blocks(mmdc: str, blocks: list[tuple[Path, int, str]], puppeteer_config: Path | None = None) -> tuple[str, list[str]]:
     executable = shutil.which(mmdc)
     if not executable:
         raise FileNotFoundError(f"Mermaid CLI executable not found: {mmdc}")
@@ -60,8 +60,11 @@ def render_blocks(mmdc: str, blocks: list[tuple[Path, int, str]]) -> tuple[str, 
             input_path = temp_root / f"diagram-{index:03d}.mmd"
             output_path = temp_root / f"diagram-{index:03d}.svg"
             input_path.write_text(source + "\n", encoding="utf-8")
+            command = [executable, "-i", str(input_path), "-o", str(output_path)]
+            if puppeteer_config is not None:
+                command.extend(["-p", str(puppeteer_config.resolve())])
             result = subprocess.run(
-                [executable, "-i", str(input_path), "-o", str(output_path)],
+                command,
                 check=False, capture_output=True, text=True, timeout=90,
             )
             label = f"{source_path.relative_to(PACKAGE_ROOT)}:{line}"
@@ -77,12 +80,15 @@ def main(argv: list[str] | None = None) -> int:
         description="Parse and render Mermaid code blocks in the Architecture Diagrams package."
     )
     parser.add_argument("--mmdc", default="mmdc", help="Mermaid CLI executable (default: mmdc)")
+    parser.add_argument("--puppeteer-config", type=Path, help="optional Puppeteer JSON config passed to Mermaid CLI")
     args = parser.parse_args(argv)
     try:
+        if args.puppeteer_config is not None and not args.puppeteer_config.is_file():
+            raise FileNotFoundError(f"Puppeteer config does not exist: {args.puppeteer_config}")
         blocks = collect_mermaid_blocks()
         if not blocks:
             raise ValueError("No fenced Mermaid diagrams found in the Architecture Diagrams package")
-        version, rendered = render_blocks(args.mmdc, blocks)
+        version, rendered = render_blocks(args.mmdc, blocks, args.puppeteer_config)
     except (OSError, UnicodeError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
