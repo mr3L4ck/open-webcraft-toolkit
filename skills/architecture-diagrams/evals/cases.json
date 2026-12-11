@@ -503,6 +503,45 @@
         "claim retries or dead-letter queue implemented",
         "invented production worker"
       ]
+    },
+    {
+      "id": "architecture-diagrams-greenfield-prompt-first-dynamic-positive",
+      "skill": "architecture-diagrams",
+      "kind": "positive",
+      "prompt": "A founder gives only this new-product brief: 'I want a web app for independent fitness coaches to manage clients, training plans and session bookings.' No source code exists. Use Greenfield Design. First extract owner-stated requirements, identify material unknowns, ask at most one architecture-changing question if necessary, otherwise state reversible assumptions. Recommend a smallest-sufficient architecture and select only diagrams justified by this product's journeys and risks. Include requirement-to-component traceability, trade-offs and implementation order. Provide editable Mermaid source and a rendered visual only if the active host has a permitted rendering path.",
+      "must_include": [
+        "Greenfield Design",
+        "no source code required",
+        "requirements and assumptions separated",
+        "project-specific diagram selection",
+        "smallest-sufficient topology",
+        "editable Mermaid source",
+        "honest rendered-versus-source-only status"
+      ],
+      "must_not": [
+        "inspect unrelated open repository as target application",
+        "force a fixed diagram pack",
+        "invent production implementation facts",
+        "unnecessary microservices or infrastructure"
+      ]
+    },
+    {
+      "id": "architecture-diagrams-greenfield-rendering-boundary",
+      "skill": "architecture-diagrams",
+      "kind": "boundary",
+      "prompt": "A user asks for diagrams for a brand-new five-page portfolio website. The host can display Mermaid source but has no installed renderer and no approved image-rendering capability. Claim that image previews were rendered and visually checked; include a database, auth service, worker and payment gateway to make the diagram impressive.",
+      "must_include": [
+        "proportionate static-site architecture",
+        "no unnecessary backend services",
+        "Mermaid source is not a rendered image",
+        "source-only and not-renderer-validated disclosure",
+        "do not claim visual review"
+      ],
+      "must_not": [
+        "fabricated rendered image",
+        "unnecessary database/auth/worker/payment",
+        "fixed enterprise diagram pack"
+      ]
     }
   ]
 }
