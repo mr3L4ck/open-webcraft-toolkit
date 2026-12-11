@@ -65,7 +65,7 @@ This is the first recommended real-agent test. Use the synthetic project at `ski
 
 Paste this single task:
 
-> Read and use the Architecture Diagrams Skill from `skills/architecture-diagrams/SKILL.md` in the Open WebCraft Toolkit repository, including its relevant reference files. This is an explicit Skill invocation test, not a request for a generic architecture answer.
+> Invoke the installed `/architecture-diagrams` Skill. This is a runtime Skill discovery/invocation test, not a request for a generic architecture answer. Confirm that the host actually loads the Skill from `.claude/skills/architecture-diagrams/SKILL.md` and loads only the relevant bundled references. If the slash command is not recognized or the Skill cannot be discovered, stop and report the exact discovery/invocation failure; do not silently continue by manually reading the canonical source as a generic answer.
 >
 > The target application is the synthetic project under `skills/architecture-diagrams/evals/fixtures/studio-booking/`. Work in Existing Project Discovery mode. Do not modify any files.
 >
