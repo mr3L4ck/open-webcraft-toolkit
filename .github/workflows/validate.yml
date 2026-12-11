@@ -83,7 +83,7 @@ jobs:
       - name: Record Mermaid CLI version
         run: mmdc --version
       - name: Configure headless Chromium for isolated CI runner
-        run: printf '{"args":["--no-sandbox","--disable-setuid-sandbox"]}\\n' > "$RUNNER_TEMP/mermaid-puppeteer.json"
+        run: printf '%s\n' '{"args":["--no-sandbox","--disable-setuid-sandbox"]}' > "$RUNNER_TEMP/mermaid-puppeteer.json"
       - name: Parse and render Architecture Diagrams
         run: python skills/architecture-diagrams/scripts/render_mermaid.py --puppeteer-config "$RUNNER_TEMP/mermaid-puppeteer.json"
 
