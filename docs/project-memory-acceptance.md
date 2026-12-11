@@ -25,6 +25,8 @@ Scope: Project Memory only, including its canonical skill, references, synchroni
 
 **Cross-agent portability design: COMPLETE. Installer-level compatibility: PASS. Runtime certification: deferred to the final all-Skills compatibility phase.** These are separate gates and must never be collapsed into one status.
 
+Installer-level compatibility is **not runtime certification**: the installer tests verify supported destination mappings, safe file operations, and package integrity, but only a real host session can prove discovery and invocation for that exact host surface and version.
+
 Project Memory uses one provider-neutral canonical `SKILL.md`; its core workflow avoids vendor-only commands and hidden conversation state. The same workflow is designed to work wherever a host can discover the native Skill entrypoint and read its bundled relative references. Optional capabilities such as terminal access, hooks, browser/network access, and background execution are capability-gated: if unavailable, the Skill must disclose the limitation and use a safe fallback rather than pretend it ran.
 
 | Supported host target | Installer-level status | Runtime status |
