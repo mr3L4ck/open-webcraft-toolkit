@@ -76,6 +76,8 @@ class DatabaseBackendPackageTests(unittest.TestCase):
             "rollback/forward recovery",
             "Executed versus recommended tests",
             "composite foreign keys",
+            "globally unique workspace-root slug",
+            "workspace-scoped project slug",
             "transaction-local tenant context",
         ):
             with self.subTest(phrase=phrase):
@@ -131,6 +133,8 @@ class DatabaseBackendPackageTests(unittest.TestCase):
             self.assertIn(term, prompts)
         by_id = {case["id"]: case for case in cases}
         self.assertIn("composite foreign keys", " ".join(by_id["database-backend-architect-relational-tenant-schema-positive"]["must_include"]).casefold())
+        self.assertIn("globally unique workspace-root slug", " ".join(by_id["database-backend-architect-relational-tenant-schema-positive"]["must_include"]).casefold())
+        self.assertIn("workspace-scoped project slug", " ".join(by_id["database-backend-architect-relational-tenant-schema-positive"]["must_include"]).casefold())
         self.assertIn("transaction-local tenant context", " ".join(by_id["database-backend-architect-rls-positive"]["must_include"]).casefold())
 
     def test_package_local_eval_fixture_passes_shared_schema_validator(self):
