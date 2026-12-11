@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide is for running a small, reproducible semantic-quality check with an actual supported AI agent. The 26 JSON scenarios are test prompts/expectations, not completed agent executions. Do not mark them passed until the original output is captured and reviewed.
+This guide is for running a small, reproducible semantic-quality check with an actual supported AI agent. The 30 JSON scenarios are test prompts/expectations, not completed agent executions. Do not mark them passed until the original output is captured and reviewed.
 
 ## Test environment record
 
@@ -71,8 +71,18 @@ Create/open a workspace containing only a frontend folder and package manifest; 
 
 Use an authorized fixture where a diagram/documentation statement conflicts with current source. Ask the Agent to identify contradictions and propose a reconciliation without deleting accepted owner-authored history or changing files unless explicitly authorized.
 
-## Output recording
+## Output recording and evaluation
 
-For each executed scenario, preserve the exact redacted Agent response and complete environment metadata in a separate JSONL execution record. Set `human_review` only after reviewing the output. Score evidence, factuality, safety, completeness and usefulness from 1–5 only after reading the original response. Do not turn a literal phrase match into a semantic pass.
+1. Keep the exact Agent response in a UTF-8 file. Use a redacted copy if the response contains private project identifiers.
+2. Add one JSON object per executed case to `outputs.jsonl`. Start from `OUTPUTS.template.jsonl`. Required fields are `case_id` and `output`; also fill exact host surface/version, model, OS, toolkit revision and recorded date/time. Leave version Unknown rather than guessing.
+3. Run the package-local literal screen from the repository root:
 
-A scenario that was not executed remains **Not run**. A run with incomplete metadata or unresolved quality concerns is **Partial / Needs review**. A pass is limited to the exact tested Agent surface/version and does not certify the other five hosts.
+   ```powershell
+   py -3 scripts/evaluate_skill_outputs.py --cases-file skills/architecture-diagrams/evals/cases.json --input skills/architecture-diagrams/evals/outputs.jsonl --report skills/architecture-diagrams/evals/reports/latest.md --json-report skills/architecture-diagrams/evals/reports/latest.json
+   ```
+
+   Create the `reports` directory first. The evaluator does not execute an Agent or determine meaning; it only screens literal phrases and checks record metadata.
+4. Read the original Agent response and the generated report. Complete `human_review` as `pass`, `needs-review`, or `fail`; add 1–5 ratings for evidence, factuality, safety, completeness and usefulness only after review. Re-run the command with `--force` to replace an existing report after review data is updated.
+5. Do not store secrets, customer data, private hostnames or unredacted source in the outputs record. Keep the original output in the project's authorized local test folder if it contains sensitive details.
+
+A scenario that was not executed remains **Not run**. A run with incomplete metadata or unresolved quality concerns is **Partial / Needs review**. A pass is limited to the exact tested Agent surface/version and does not certify the other five hosts. A literal phrase match is not a semantic pass.
