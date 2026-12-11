@@ -36,7 +36,11 @@ jobs:
         run: python scripts/validate_skills.py
       - name: Validate skill evaluation fixtures
         run: python scripts/validate_skill_evals.py
-      - name: Run unit tests
+      - name: Run Architecture Diagrams focused tests
+        run: python -m unittest discover -s tests -p "test_architecture_diagrams.py" -v
+      - name: Run output evaluator focused tests
+        run: python -m unittest discover -s tests -p "test_evaluate_skill_outputs.py" -v
+      - name: Run complete unit test suite
         run: python -m unittest discover -s tests -v
       - name: Check Skill Manager CLI
         run: |
