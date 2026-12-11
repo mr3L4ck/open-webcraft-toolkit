@@ -74,7 +74,7 @@ class DatabaseBackendPackageTests(unittest.TestCase):
             "Transactions, concurrency, and external effects",
             "Migration and recovery",
             "rollback/forward recovery",
-            "executed versus recommended tests",
+            "Executed versus recommended tests",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
