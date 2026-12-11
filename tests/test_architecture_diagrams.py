@@ -13,6 +13,8 @@ TEMPLATES = PACKAGE / "templates"
 CASES_FILE = PACKAGE / "evals" / "cases.json"
 sys.path.insert(0, str(ROOT / "scripts"))
 import validate_skill_evals
+sys.path.insert(0, str(PACKAGE / "scripts"))
+import render_mermaid
 
 REQUIRED_REFERENCES = {
     "WEB-APP-INSPECTION.md",
@@ -76,6 +78,23 @@ class ArchitectureDiagramsPackageTests(unittest.TestCase):
             self.assertIn(phrase, diagram)
         for phrase in ("Element ID", "Diagram ID", "Status", "Source path", "Limitation"):
             self.assertIn(phrase, evidence)
+
+    def test_mermaid_renderer_collects_all_reference_diagrams(self):
+        blocks = render_mermaid.collect_mermaid_blocks(PACKAGE)
+        self.assertEqual(len(blocks), 8)
+        self.assertTrue(all(source.strip() for _, _, source in blocks))
+        self.assertTrue(all(path.is_relative_to(PACKAGE) for path, _, _ in blocks))
+
+    def test_mermaid_renderer_rejects_empty_blocks(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "empty.md").write_text(
+                "```mermaid\n\n```\n", encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "Empty Mermaid block"):
+                render_mermaid.collect_mermaid_blocks(root)
 
     def test_mermaid_reference_includes_core_diagram_types(self):
         patterns = (REFERENCES / "MERMAID-PATTERNS.md").read_text(encoding="utf-8")
