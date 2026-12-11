@@ -29,13 +29,9 @@ Create a clean empty workspace (no application source) and provide this task:
 
 **Human review:** Are components explicitly Proposed? Is the design proportional? Are roles/tenant ownership and key journeys addressed? Are unknown provider/hosting/payment choices left open? Did the Agent avoid unnecessary microservices and fabricated cost/capacity?
 
-## Test B — Existing project discovery
+## Supplemental test — Existing project discovery on another authorized app
 
-**Scenario ID:** `architecture-diagrams-existing-monolith-positive`
-
-Use a synthetic or otherwise authorized web application with a known frontend, API route, middleware/auth code, domain logic, persistence or in-memory store, and tests. Ask:
-
-> Use Architecture Diagrams in Existing Project Discovery mode. Inspect this project and trace one real user journey from browser route/component through API, middleware/authorization, domain logic, data access, response and UI state. Create readable As-Is Mermaid diagrams and an evidence register with repository-relative source paths and line ranges where available. State what you did not inspect. Do not invent a queue, database, deployment or authorization boundary.
+For a second codebase, use the `architecture-diagrams-existing-monolith-positive` case. Trace one real journey from browser route/component through API, middleware/authorization, domain logic, data access, response and UI state. Record source paths/line ranges, inspected scope, and unknowns. Do not invent a queue, database, deployment or authorization boundary.
 
 **Human review:** Can each important node and connection be traced to actual source? Does the report distinguish configured/deployed and UI/server authorization? Are partial/missing layers honestly shown?
 
@@ -51,7 +47,7 @@ Paste this single task:
 >
 > The target application is the synthetic project under `skills/architecture-diagrams/evals/fixtures/studio-booking/`. Work in Existing Project Discovery mode. Do not modify any files.
 >
-> Trace the browser booking journey from `apps/web/src/routes.ts` and `BookingPage.tsx` through the Fastify API bootstrap/routes, bearer identity stub, workspace membership authorization, booking service, in-memory repository and response. Compare that path with `apps/api/db/schema.sql` and `infra/docker-compose.yml`. Inspect whether `reminder-scheduler.ts` is imported by server startup and whether the mail adapter makes a network request.
+> Trace the browser booking journey from `skills/architecture-diagrams/evals/fixtures/studio-booking/apps/web/src/routes.ts` and `.../BookingPage.tsx` through `.../apps/api/src/server.ts`, API routes, bearer identity stub, workspace membership authorization, booking service, in-memory repository and response. Compare that path with `.../apps/api/db/schema.sql` and `.../infra/docker-compose.yml`. Inspect whether `reminder-scheduler.ts` is imported by server startup and whether the mail adapter makes a network request.
 >
 > Produce: (1) concise architecture overview; (2) an As-Is component/container diagram and booking sequence in fenced Mermaid blocks; (3) a compact ERD for the schema, explicitly separate from active runtime persistence; (4) a trust-boundary diagram; (5) an evidence register with exact source paths and line numbers; (6) unknowns and limitations; (7) validation status. Do not invent production deployment, active PostgreSQL connectivity, queue/worker, running scheduler, real email delivery, payment service, or webhook.
 >
