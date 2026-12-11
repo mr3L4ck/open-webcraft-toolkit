@@ -170,6 +170,12 @@ class ArchitectureDiagramsEvaluationTests(unittest.TestCase):
         self.assertTrue(required.issubset(ids))
 
 
+    def test_agent_outputs_and_reports_are_git_ignored(self):
+        ignore = (PACKAGE / "evals" / ".gitignore").read_text(encoding="utf-8")
+        for entry in ("outputs.jsonl", "reports/", "agent-output/"):
+            with self.subTest(entry=entry):
+                self.assertIn(entry, ignore)
+
     def test_synthetic_fixture_encodes_known_architecture_boundaries(self):
         fixture = PACKAGE / "evals" / "fixtures" / "studio-booking"
         required = [
