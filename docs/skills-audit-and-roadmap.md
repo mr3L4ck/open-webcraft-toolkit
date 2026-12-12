@@ -1,5 +1,14 @@
 # 18-Skill Audit and Sequential Development Register
 
+## Owner scope decision — 2026-12-12
+
+**The toolkit's agent-host target is Claude Code only.** From this date forward, skill development, real-agent exercises, support claims, and acceptance criteria target the Claude Code surface used by the owner. Do not create or run compatibility work for Codex, OpenCode, Cursor, VS Code Copilot, Google Antigravity, or other agent hosts. Do not require a six-host certification matrix.
+
+Existing provider-neutral Markdown, portable Skill instructions, and host-neutral file formats may remain where they are useful inside Claude Code; they do not create a support or testing commitment for other hosts. Do not delete existing installer mappings or rewrite frozen Skill packages merely to remove historical multi-host references. Any such cleanup requires a separate scoped change and regression review.
+
+Evidence must name the exact Claude Code surface. The Project Memory and Architecture Diagrams records identify Claude Desktop's Code tab; do not silently relabel that evidence as Claude Code CLI. If a later requirement specifically targets the CLI surface, validate it separately.
+
+
 **Audit basis:** Direct review of all 18 canonical `skills/<id>/SKILL.md` files on the feature branch as of 2026-12-10. This is a repository-content audit, not a claim that every skill has been executed or independently quality-certified.
 
 ## Audit conclusion
@@ -103,10 +112,10 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 
 - **Frozen skill:** `database-backend-architect` (order 3) — package frozen at exact revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`; acceptance record: `docs/database-backend-architect-acceptance.md`. Four Claude Code Desktop Code-tab exercises were captured and reviewed (A/C rerun on the frozen revision; B/D retained from their original revision); Required CI passed 11/11 jobs and the full suite reported 168 tests. Limits remain explicit: only four of 32 scenarios have outputs, one host surface was exercised, and no live database/SQL/RLS/migration/concurrency execution was performed.
 - **Active skill:** `security-auditor` (order 4).
-- **Frozen skill:** `project-memory` — content-final for its in-scope development acceptance at exact package revision `46471d1723b433589a06f3d0607e2db996238cc9`. Its canonical package and memory format remain frozen; six-host runtime certification is deferred to the programme-wide compatibility phase.
-- **Frozen skill:** `architecture-diagrams` — content/package frozen as recorded in `docs/architecture-diagrams-acceptance.md`. Its limited Claude Desktop Code-tab evidence and outstanding human-review/raw-output gaps remain explicit; no runtime certification is inferred.
+- **Frozen skill:** `project-memory` — content-final for its seven in-scope capability gates at exact package revision `46471d1723b433589a06f3d0607e2db996238cc9`. Its canonical package and memory format remain frozen. The current target is Claude Code only; recorded runtime evidence is specifically Claude Desktop's Code tab.
+- **Frozen skill:** `architecture-diagrams` — core package/capabilities are complete and frozen as recorded in `docs/architecture-diagrams-acceptance.md`. Four modes were exercised in Claude Desktop's Code tab. Some raw outputs remain unarchived, so the evidence-retention limitation stays explicit.
 - **Remaining 14 Skills:** frozen while `security-auditor` is active.
-- **Host compatibility:** maintain all six targets—OpenAI Codex, Claude Code, OpenCode, Cursor, VS Code with the GitHub Copilot agent harness, and Google Antigravity CLI. Installer coverage must not be described as runtime certification.
+- **Host target:** Claude Code only. Record the exact Claude Code surface and version for every real-agent exercise. Other agent hosts and their compatibility matrices are out of scope.
 - **One-skill-at-a-time rule:** only `security-auditor` and its directly necessary resources/tests/evals/acceptance records may change in this cycle. Project Memory, Architecture Diagrams, and Database & Backend Architect remain frozen.
 
 ## Important release rule
@@ -139,3 +148,7 @@ The Database & Backend Architect package is frozen at exact revision `e6a595d4ed
 ## Next skill cycle — Security Auditor
 
 The next active Skill is `security-auditor` (order 4), following the approved sequential order. Only its canonical package, purpose-built acceptance plan, focused evaluation cases, and directly required tests/docs may change during this cycle. Project Memory, Architecture Diagrams, and Database & Backend Architect remain frozen; the other 14 Skills remain frozen. The Security Auditor cycle should deepen framework-aware source inspection and safe validation playbooks, evidence-backed findings and severity rationale, false-positive handling, dependency/configuration review, and retest procedures without expanding authorization. Require package-specific positive/boundary tests, Claude Code real-agent evidence, owner review, and full required CI before freezing or advancing.
+
+## Claude Code-only scope confirmation — 2026-12-12
+
+The owner confirmed that this Toolkit is being developed for Claude Code only. This supersedes the earlier programme-wide six-host compatibility plan. Project Memory and Architecture Diagrams are accepted for their core capabilities; the evidence limitations are recorded in their acceptance registers. No additional provider/agent-host certification is required before continuing to Security Auditor. Preserve existing packages and installer mappings; do not perform broad cleanup as part of this scope update.
