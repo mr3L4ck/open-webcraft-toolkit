@@ -1,6 +1,6 @@
 # Architecture Diagrams — Development Specification & Acceptance Plan
 
-**Status:** Phase 5 — content freeze for sequential Skill development; real-agent qualification remains partial and this is not six-host runtime certification.  
+**Status:** Core capability/package freeze for sequential Skill development; some raw real-agent outputs remain unarchived. Current product target is Claude Code only.  
 **Active skill:** `architecture-diagrams`  
 **Scope:** Architecture Diagrams only. Project Memory and the other 16 Skills remain frozen.  
 **Branch:** `feat/universal-skill-manager-v0.3`
@@ -382,3 +382,14 @@ During this development cycle, only `skills/architecture-diagrams/`, its focused
 - **Preservation boundary:** Project Memory and the other 16 Skills remain frozen and outside this acceptance change. Only this Architecture Diagrams acceptance document is updated by the close-out.
 
 The Skill is frozen for sequential development at this revision. Resume only for a verified defect or a separately approved scope change; preserve the existing package and add a focused regression test before changing it.
+
+
+## Owner scope and capability decision — 2026-12-12
+
+The owner has confirmed that the Toolkit is being developed for **Claude Code only**. This supersedes the historical six-host compatibility plan in this acceptance record. No Codex, OpenCode, Cursor, VS Code Copilot, Antigravity, or other agent-host runtime matrix is required. Keep the prior host references as historical evidence; they are not current requirements.
+
+**Capability decision:** the Architecture Diagrams Skill's four operating modes and core engineering workflow are implemented in the frozen package: Existing Project / As-Is Discovery, Greenfield / To-Be Design, Feature Impact / Change Design, and Architecture Audit / Drift Reconciliation. The package includes five references, three templates, 32 balanced package-local cases, the synthetic Studio Booking fixture, 19 dedicated test methods, and eight Mermaid examples validated with Mermaid CLI 12.2.0. The recorded Claude Desktop Code-tab sessions exercised all four modes.
+
+**Remaining evidence limitation:** the package-local archive contains three captured case outputs; complete raw capture for Greenfield and Existing Project Discovery is absent. The owner has previously confirmed that their own review is sufficient and that no separate reviewer or AI agent is required. That owner confirmation is accepted; it does not recreate missing raw transcripts. Preserve this limitation in future reports and never fabricate the missing outputs.
+
+**Final interpretation:** Architecture Diagrams is **CAPABILITY COMPLETE / CONTENT FROZEN for the Claude Code target**. The missing raw-output archive is an evidence-retention limitation, not an unfinished feature or a requirement to redesign the package. Do not reopen the Skill solely to complete a six-host matrix or to manufacture old transcripts. A future verified defect or explicit owner-approved change request is required to alter its frozen package.
