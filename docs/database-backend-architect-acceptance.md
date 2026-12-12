@@ -1,7 +1,7 @@
 # Database & Backend Architect — Development Specification & Acceptance Plan
 
-**Status:** Phase 4 — four Claude Code exercises (A–D) were captured on `8a47fd8bf8545e58b682ff9628c9401d6d7d3782`; initial output review accepted B/D and identified two targeted corrections in A/C. Final review and freeze remain open.
-**Active Skill:** database-backend-architect (sequential order 3).
+**Status:** Frozen for sequential development at exact package revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`. Phase 4 real-agent validation and Phase 5 final review are closed with limitations recorded below.
+**Frozen Skill:** database-backend-architect (sequential order 3). Next active Skill: security-auditor (order 4).
 **Base revision:** 447b210cc368262639528b7a9bb8ccb47a14f8d2.
 **Scope:** This package, its references/templates/evals, focused tests, and this acceptance document. Project Memory and Architecture Diagrams remain frozen. The other 15 Skills remain frozen.
 
@@ -65,15 +65,16 @@ At base revision 447b210cc368262639528b7a9bb8ccb47a14f8d2, this Skill consisted 
 - [x] Run Existing Backend discovery against a synthetic application fixture.
 - [x] Run tenant/RLS and concurrency boundaries with synthetic data (initial output captured; transaction-local pool-context correction required).
 - [x] Run migration/backfill/recovery boundary without production access.
-- [ ] Capture exact host surface/version, model, OS, toolkit revision, date/time, full redacted outputs, and human review.
-- [ ] Do not infer six-host runtime certification from a single host.
+- [x] Capture exact host surface/version, model, OS, toolkit revision, date/time, and full redacted A–D outputs. A/C were regenerated on `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`; B/D were preserved from `8a47fd8bf8545e58b682ff9628c9401d6d7d3782`.
+- [x] Complete owner review of the four supplied outputs; no separate reviewer or additional AI agent was required. The supplied JSONL and `latest.md` still retain `human_review: needs-review` on all four rows because those fields were preserved during rerun; the evaluator summary is therefore stale relative to the completed owner review. No numerical quality rating was supplied.
+- [x] Do not infer six-host runtime certification from the single exercised Claude Code Desktop Code tab surface.
 
 ### Phase 5 — Final review and freeze
-- [ ] Verify all links, fixture integrity, and package-only diff boundary.
-- [ ] Run focused tests and full required CI on final head.
-- [ ] Review authorization matrix, integrity constraints, migration recovery, and evidence quality.
-- [ ] Update this register with exact evidence and limitations.
-- [ ] Freeze only when in-scope gates pass; otherwise retain active status.
+- [x] Verify linked references/templates, synthetic Studio Booking fixture, and package-only diff boundary. The base-to-final comparison contains 17 tracked paths, all limited to Database & Backend Architect package/evals/tests and directly related acceptance/roadmap documentation.
+- [x] Run focused tests and full required CI on the final package revision. Workflow run [#48892967650](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48892967650) on `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8` passed all 10 platform/Python/Mermaid jobs and the Required CI gate (11/11); the full suite reported 168 tests passing.
+- [x] Review authorization paths, tenant composite-key integrity, RLS context handling, migration/recovery plan, and A–D evidence.
+- [x] Update this register with exact evidence and limitations.
+- [x] Freeze the package for sequential development at `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`.
 
 ## 8. Preservation protocol
 
@@ -95,3 +96,16 @@ Only database-backend-architect package files, its focused tests/evals, and dire
 - A follow-up schema review also clarified that a workspace-root slug is globally unique (or unique within an explicitly stated parent-organization scope), while a project slug is unique within its workspace. The Workspace root must not be given a synthetic self-referencing `workspace_id` to scope its own slug. This requirement is now explicit in the Skill, data-model reference, package-local A case, and regression tests.
 - CI run [#48892440257](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48892440257) exposed one test-fixture wording mismatch: the data-model reference described composite ownership constraints and composite FKs but did not contain the exact required phrase `composite foreign keys`. The reference now uses that explicit term; the substantive content is unchanged. The latest head requires a fresh full CI run before Phase 3/4 acceptance can advance.
 - This section records an assistant technical review of the submitted outputs. It does not silently rewrite the JSONL `human_review` field or claim that a database-level test executed. Owner review remains the programme's review authority; no additional reviewer or AI agent is required.
+
+
+## 11. Revised A/C run and final acceptance — 2026-12-11
+
+- Claude Code reran only A and C against the revised Skill and package-local cases on `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`. B and D were left unchanged. The records identify Claude Code `2.1.341`, `claude-opus-4-5 (Opus 4.5)`, Windows 11 Pro `10.0.26300`, and `2026-12-11T23:09:31Z`.
+- A passed the 8/8 literal phrase screen and now distinguishes the globally unique workspace-root slug from the workspace-scoped project slug; it uses composite foreign keys for same-workspace references and identifies cross-tenant integrity tests.
+- C passed the 5/5 literal phrase screen and covers USING/WITH CHECK, runtime role and RLS bypass privileges, membership validation before assigning tenant context, transaction-local PostgreSQL context, autocommit/pool-mode caveats, and connection reuse. It remains a static recommendation, not an executed RLS or pool test. When implementing the pattern, prefer parameterized `set_config('app.workspace_id', $1, true)`; treat the `SET LOCAL ... = :id` notation as illustrative only and never interpolate untrusted tenant input into SQL.
+- B passed its 4/4 phrase screen and its source claims were checked against the repository's synthetic Studio Booking fixture. D passed its 4/4 phrase screen and its migration/recovery boundaries are accurately labelled as a static plan.
+- The supplied report records 4/4 scenarios with no literal flags. Across the four cases the phrase screens were A 8/8, B 4/4, C 5/5, and D 4/4. The other 28 of 32 package-local scenarios have no recorded outputs and remain unverified.
+- Scope review from base `447b210cc368262639528b7a9bb8ccb47a14f8d2` to package freeze revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8` found exactly 17 changed tracked paths, all Database & Backend Architect package/evals/tests plus directly related acceptance and roadmap docs. Project Memory, Architecture Diagrams package content, the other Skills, shared 57-case baseline, and host installer/tooling files were not changed.
+- Qualification limits: only Claude Code Desktop Code tab is evidenced; this is not runtime certification for Claude Code CLI or the other five hosts. No live database was accessed; no SQL, migration, RLS policy, connection-pool, or concurrency test was executed. Those remain recommended follow-up tests for a real authorized disposable environment.
+- Owner review is accepted as complete for the supplied A–D outputs. The local ignored JSONL and pasted evaluator report retain `human_review: needs-review` on all four rows because those fields were preserved; the report's human-review summary therefore does not reflect the owner review recorded here. No numerical quality ratings were supplied.
+- Final decision: the Database & Backend Architect package is frozen for sequential development at the exact revision above. Any subsequent change requires an explicit change request and regression review. The next active Skill is Security Auditor.
