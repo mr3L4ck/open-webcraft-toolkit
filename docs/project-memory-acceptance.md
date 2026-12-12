@@ -146,3 +146,12 @@ Freeze boundary:
 - Do not represent deferred runtime checks as completed or claim background filesystem watching, which is not implemented.
 
 Project Memory is now closed for the current sequential development programme.
+
+
+## Owner scope update — 2026-12-12: Claude Code only
+
+The owner has changed the Toolkit target to **Claude Code only**. This decision supersedes the historical six-host compatibility plan above for all future development and acceptance work. Codex, OpenCode, Cursor, VS Code Copilot, Antigravity, and other agent-host compatibility are not current deliverables, are not required gates, and must not be scheduled as future validation for this Skill.
+
+Project Memory's seven capability gates remain **COMPLETE / CONTENT-FINAL / FROZEN** at `46471d1723b433589a06f3d0607e2db996238cc9`. Its observed runtime evidence is specifically Claude Desktop's Code tab. The 12/12 archive/hash check and BookNest memory reconciliation passed as recorded above. Its task-boundary refresh works during an active Skill invocation or supported host hook; it is not a background watcher.
+
+The cross-agent handoff capability remains useful as a self-contained Markdown handoff between independent Claude Code sessions. It does not imply a commitment to support or certify other agent products. Do not reopen or rewrite the frozen Project Memory package solely to remove its provider-neutral wording. A separate Claude Code CLI test is only needed if the owner explicitly makes CLI behavior a distinct target; do not describe the existing Desktop Code-tab evidence as CLI certification.
