@@ -48,7 +48,7 @@ A formal runtime PASS for any target requires exact host surface/version, OS, to
 
 ## Remaining programme-level limitations
 
-- Runtime discovery/invocation evidence is still required separately for Codex, Claude Code CLI, OpenCode, Cursor, VS Code Copilot, and Antigravity. The current BookNest run used Claude Desktop Code tab; do not label it Claude Code CLI certification.
+- The Toolkit supports all six intended host targets through its portable package and installer design. As an intentional validation policy, real-agent behavioural exercises are run in Claude Code only; the other five hosts are not individually runtime-tested. The current BookNest evidence is from Claude Desktop Code tab; do not relabel it as Claude Code CLI certification.
 - The 23 focused cases are scenario definitions. Not all 23 have recorded real-agent outputs and human scores. Additional model-output evaluation is a continuing quality-improvement activity, not a blocker to the completed BookNest acceptance.
 - No background watcher is provided. Refresh happens during an active Skill invocation or an explicitly supported host hook.
 - The latest completed full CI matrix at the time of this acceptance record passed all 10 jobs on `ccf16355c17e3ba54c31e7969c0e5178c315c557` (run [#48652018379](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48652018379)). Subsequent documentation commits must pass CI on their own final head before PR readiness is claimed.
@@ -137,7 +137,7 @@ All seven defined capability areas have an implemented workflow and supporting e
 
 **Cross-agent portability design: COMPLETE.** One provider-neutral canonical Skill package is used; the core workflow does not require vendor-specific commands or hidden conversation state. Native installation paths are covered by the six-target installer tests. Relative references, approval rules, evidence labels, project-local memory location, and safe fallbacks are specified without assuming every host has the same optional tools.
 
-**Deferred programme-wide validation (not a Project Memory development blocker):** after the sequential development of all Skills is complete, run the final compatibility matrix on any available host environments. For Project Memory, this means confirming runtime discovery/invocation on Codex, Claude Code CLI, OpenCode, Cursor, VS Code Copilot harness, and Antigravity CLI where test access is available. Claude Desktop Code-tab evidence remains a separate observed surface. These future checks may create explicit compatibility fixes, but they do not reopen this content freeze automatically.
+**Six-host support / test policy:** Project Memory remains designed and packaged for all six supported hosts, with installer-level compatibility recorded above. Real-agent runtime exercises are intentionally performed only in Claude Code. No separate runtime test cycle is planned for Codex, OpenCode, Cursor, VS Code Copilot, or Antigravity. Their runtime invocation is not individually evidenced, so do not call it runtime-certified. This policy does not reopen the Project Memory content freeze.
 
 Freeze boundary:
 - Do not edit the canonical Project Memory package, its references, templates, or dedicated tests during another Skill's cycle.
@@ -148,10 +148,8 @@ Freeze boundary:
 Project Memory is now closed for the current sequential development programme.
 
 
-## Owner scope update — 2026-12-12: Claude Code only
+## Owner clarification — 2026-12-12: all six supported, Claude Code tested
 
-The owner has changed the Toolkit target to **Claude Code only**. This decision supersedes the historical six-host compatibility plan above for all future development and acceptance work. Codex, OpenCode, Cursor, VS Code Copilot, Antigravity, and other agent-host compatibility are not current deliverables, are not required gates, and must not be scheduled as future validation for this Skill.
+The owner confirms that all six hosts remain supported targets: Codex, Claude Code, OpenCode, Cursor, VS Code GitHub Copilot agent harness, and Google Antigravity CLI. The Toolkit continues to use portable Skill instructions and the existing six-host installer mappings.
 
-Project Memory's seven capability gates remain **COMPLETE / CONTENT-FINAL / FROZEN** at `46471d1723b433589a06f3d0607e2db996238cc9`. Its observed runtime evidence is specifically Claude Desktop's Code tab. The 12/12 archive/hash check and BookNest memory reconciliation passed as recorded above. Its task-boundary refresh works during an active Skill invocation or supported host hook; it is not a background watcher.
-
-The cross-agent handoff capability remains useful as a self-contained Markdown handoff between independent Claude Code sessions. It does not imply a commitment to support or certify other agent products. Do not reopen or rewrite the frozen Project Memory package solely to remove its provider-neutral wording. A separate Claude Code CLI test is only needed if the owner explicitly makes CLI behavior a distinct target; do not describe the existing Desktop Code-tab evidence as CLI certification.
+Real-agent behavioural testing is intentionally performed only in Claude Code. The Project Memory exercise recorded here used Claude Desktop's Code tab; that is the exact observed surface. The remaining five hosts retain support/installer compatibility, but no individual runtime PASS is claimed for them. This replaces the erroneous Claude-Code-only support note; it does not change the frozen Project Memory package or its completed seven capability gates.
