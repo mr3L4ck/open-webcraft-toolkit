@@ -1,24 +1,58 @@
 # Installation
 
-## Option 1: use a skill directly
+## Beginner: GitHub website (no terminal)
 
-Copy the required `skills/<skill-name>/` folder into the skill discovery directory supported by your AI coding agent. The exact directory and activation behavior differ by agent and version; consult that agent's current documentation.
+1. Open the [Skill Catalog](../skills/README.md).
+2. Choose a skill and open `SKILL.md`.
+3. Copy its instructions into your AI agent and describe your task.
+4. Ask the agent to inspect your project and propose a plan first.
 
-## Option 2: use the repository as project guidance
+For multiple or all skills, copy the [Orchestrator Start Prompt](../orchestrator/START-PROMPT.md). Download the repository with **Code → Download ZIP** if your agent needs local project files.
 
-Open the repository in your coding agent and ask it to read `AGENTS.md`, then the skill you want to use.
+## Automatic installation
 
-## Option 3: use the automation scripts
+Python 3.11+ is recommended; only the standard library is required.
 
-Python 3.9+ is recommended. The scripts use only the Python standard library.
+```bash
+python scripts/skill_manager.py list
+python scripts/skill_manager.py hosts
+python scripts/skill_manager.py install --host codex claude-code --skills all --dry-run
+python scripts/skill_manager.py install --host codex claude-code --skills all
+python scripts/skill_manager.py verify
+```
+
+Use `--scope user` for user-level installation or `--project /path/to/project` for an existing project. Read [Skill Manager docs](skill-manager.md) before overwrite/uninstall.
+
+## Orchestration
+
+```bash
+python scripts/orchestrator.py list
+python scripts/orchestrator.py plan --task "Audit this web app" --skills security-auditor
+python scripts/orchestrator.py plan --task "Prepare for launch" --all --mode combined --output owct-plan.md
+```
+
+Sequential mode creates separate hand-offs; combined mode creates one coordinated plan. The chosen agent performs the work. The plan generator itself does not call a model or modify the target project.
+
+## Workflow progress and approvals
+
+```bash
+python scripts/workflow_runner.py init --task "Prepare my SaaS for launch" --all
+python scripts/workflow_runner.py status
+python scripts/workflow_runner.py next
+python scripts/workflow_runner.py start --skill project-memory
+python scripts/workflow_runner.py complete --skill project-memory --summary "Baseline inspected" --handoff "Verified stack and open questions"
+python scripts/workflow_runner.py report --output workflow-report.md
+```
+
+Use `require-approval`, `approve`, `block`, `resume`, and `skip` for explicit gates and recovery. The runner records operator-entered state; it does not verify agent work. See [Workflow Runner guide](workflow-runner.md).
+
+## Validation
 
 ```bash
 python scripts/validate_skills.py
+python scripts/validate_skill_evals.py
+python -m unittest discover -s tests -v
 python scripts/project_preflight.py /path/to/project
 ```
 
-The preflight is read-only. It reports basic repository indicators and does not run package managers, install dependencies, contact a server, or modify files.
-
-## Agent compatibility
-
-The canonical skill format is intended to be portable, but support for discovery, invocation, frontmatter fields, and tool access varies. See `integrations/README.md`. Do not assume that installing a skill grants browser, terminal, image-generation, or security-scanner access.
+Compatibility depends on host version and permissions. Installing skills does not grant browser, terminal, image, network, or deployment access.

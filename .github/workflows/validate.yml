@@ -1,17 +1,110 @@
-name: Validate skills
+name: Validate toolkit
 
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    name: Python ${{ matrix.python-version }} · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        os: [ubuntu-latest, windows-latest]
+        include:
+          - python-version: "3.13"
+            os: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Validate skill packages
         run: python scripts/validate_skills.py
+      - name: Validate skill evaluation fixtures
+        run: python scripts/validate_skill_evals.py
+      - name: Run Architecture Diagrams focused tests
+        run: python -m unittest discover -s tests -p "test_architecture_diagrams.py" -v
+      - name: Run output evaluator focused tests
+        run: python -m unittest discover -s tests -p "test_evaluate_skill_outputs.py" -v
+      - name: Run complete unit test suite
+        run: python -m unittest discover -s tests -v
+      - name: Check Skill Manager CLI
+        run: |
+          python scripts/skill_manager.py list
+          python scripts/skill_manager.py hosts
+          python scripts/skill_manager.py install --host codex antigravity-cli --skills project-memory --dry-run
+          python scripts/skill_manager.py install --host codex claude-code opencode cursor vscode antigravity-cli --skills project-memory --dry-run
+      - name: Check Orchestrator CLI
+        run: |
+          python scripts/orchestrator.py list
+          python scripts/orchestrator.py plan --task "Validate a selected skill" --skills project-memory
+          python scripts/orchestrator.py plan --task "Validate all skills sequentially" --all --mode sequential
+          python scripts/orchestrator.py plan --task "Validate all skills together" --all --mode combined
+          python scripts/workflow_runner.py init --task "CI workflow smoke test" --skills project-memory security-auditor --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py require-approval --skill project-memory --reason "Synthetic test scope" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py approve --skill project-memory --scope "Synthetic test data only" --note "CI approval-path test" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py start --skill project-memory --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py complete --skill project-memory --summary "CI smoke test" --handoff "Baseline verified" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py block --skill security-auditor --reason "Test blocker" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py resume --skill security-auditor --note "Test blocker resolved" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py start --skill security-auditor --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py complete --skill security-auditor --summary "CI recovery test passed" --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py status --state .owct/ci-smoke.json
+          python scripts/workflow_runner.py report --state .owct/ci-smoke.json
+      - name: Check evaluation CLI
+        run: python scripts/evaluate_skill_outputs.py --help
+      - name: Verify Python syntax
+        run: python -m compileall -q scripts tests
+
+  render-mermaid:
+    name: Mermaid diagram rendering
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned Mermaid CLI
+        run: npm install --global @mermaid-js/mermaid-cli@12.2.0
+      - name: Record Mermaid CLI version
+        run: mmdc --version
+      - name: Configure headless Chromium for isolated CI runner
+        run: printf '%s\n' '{"args":["--no-sandbox","--disable-setuid-sandbox"]}' > "$RUNNER_TEMP/mermaid-puppeteer.json"
+      - name: Parse and render Architecture Diagrams
+        run: python skills/architecture-diagrams/scripts/render_mermaid.py --puppeteer-config "$RUNNER_TEMP/mermaid-puppeteer.json"
+
+  required-gate:
+    name: Required CI gate
+    if: ${{ always() }}
+    needs: [validate, render-mermaid]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every platform, Python and Mermaid job to pass
+        env:
+          MATRIX_RESULT: ${{ needs.validate.result }}
+          MERMAID_RESULT: ${{ needs.render-mermaid.result }}
+        run: |
+          if [ "$MATRIX_RESULT" != "success" ] || [ "$MERMAID_RESULT" != "success" ]; then
+            echo "Validation matrix result: $MATRIX_RESULT"
+            echo "Mermaid rendering result: $MERMAID_RESULT"
+            exit 1
+          fi
+          echo "All platform, Python and Mermaid rendering jobs passed."
