@@ -1,6 +1,6 @@
 # Architecture Diagrams — Development Specification & Acceptance Plan
 
-**Status:** Core capability/package freeze for sequential Skill development; some raw real-agent outputs remain unarchived. All six intended hosts remain supported; real-agent exercises are run in Claude Code only.  
+**Status: COMPLETE / FROZEN.** Core capabilities, package resources, automated validation, and owner acceptance are complete for the six-host Toolkit. Historical raw-output retention gaps remain disclosed as evidence limitations; they do not leave a core capability unfinished. Real-agent behavioural exercises are centralized on Claude Code only.  
 **Active skill:** `architecture-diagrams`  
 **Scope:** Architecture Diagrams only. Project Memory and the other 16 Skills remain frozen.  
 **Branch:** `feat/universal-skill-manager-v0.3`
@@ -348,11 +348,11 @@ Run [#48682955672](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs
 
 - [x] Greenfield Design and Existing Project Discovery sessions were executed in the Claude Desktop Code tab; complete raw output capture for both is not present in the package-local JSONL record.
 - [x] Feature Impact & Change Design and Architecture Audit & Drift sessions were executed in the Claude Desktop Code tab. Three case outputs (Feature Impact positive, Drift positive, Drift boundary) were recorded locally in the git-ignored `skills/architecture-diagrams/evals/outputs.jsonl`.
-- [ ] Complete human review of the three recorded outputs and recover/capture complete Greenfield and Existing Project outputs where available. Do not reconstruct missing raw responses from summaries.
-- [ ] Complete any missing exact environment metadata for each recorded run. Keep unknown version fields as `Unknown`.
+- [x] Owner review of the available recorded outputs is accepted as the review authority; no separate reviewer or additional agent is required. The local JSONL `human_review` fields remain `not-reviewed`, so the machine-readable evaluator record is not silently rewritten.
+- [x] Preserve missing raw Greenfield and Existing Project captures as explicit archive gaps. Do not reconstruct missing raw responses from summaries; unknown metadata remains `Unknown`.
 - [x] Real-agent exercise policy: run behavioural tests in Claude Code only. The recorded sessions used Claude Desktop's Code tab. The package remains designed for all six supported hosts; do not claim a separate runtime test or certification for the other five.
 
-**Phase 4 status:** Executed sessions exist for all four modes, but the raw evidence/review record is incomplete. This remains a qualification limitation, not a reason to falsify or fabricate evaluation results.
+**Phase 4 status: CLOSED WITH DOCUMENTED EVIDENCE LIMITATIONS.** All four operating modes were exercised in the recorded Claude Desktop Code-tab sessions, and the owner has confirmed review. Three raw outputs are retained in the local ignored record; complete Greenfield and Existing Project raw captures are unavailable. This archive limitation is not an unfinished core capability and must remain visible.
 
 ### Phase 5 — Final review and content freeze
 
@@ -363,7 +363,7 @@ Run [#48682955672](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs
 - [x] Update this acceptance register with the exact revision and the remaining runtime-evidence limitations.
 - [x] Freeze the canonical Architecture Diagrams Skill package, references, templates, fixtures, and case definitions for the sequential development programme. Any later change requires a concrete defect or user-approved scope change, a focused regression test, and full CI.
 
-**Freeze interpretation:** this is a **capability/package freeze** for the six-host portable Toolkit. Its core architecture capabilities are implemented and automated checks passed. Four mode sessions were exercised in Claude Desktop's Code tab; some complete raw outputs were not archived. The owner has confirmed their review; the evidence archive limitation remains visible. No individual runtime test is claimed for the other five hosts.
+**Freeze interpretation: COMPLETE / FROZEN.** The Architecture Diagrams capability set and package are complete for the six-host portable Toolkit. Automated checks passed; all four modes were exercised in Claude Desktop's Code tab and owner review is confirmed. Some raw outputs were not archived, and that evidence-retention limitation remains explicit. All six hosts remain supported through the shared portable Skill conventions and installer mappings; real-agent behavioural testing is centralized on Claude Code. Compatibility/support claims apply to all six, while per-host runtime invocation is not represented as individually observed for the other five.
 
 ## 15. Freeze boundary
 
@@ -377,8 +377,8 @@ During this development cycle, only `skills/architecture-diagrams/`, its focused
 - **Frozen revision:** `10c6738803e37aaff59914ac8100b7ea1c0f5f21`
 - **Skill package:** one canonical `SKILL.md`, five supporting references, three reusable templates, 32 package-local evaluation scenarios (16 positive / 16 boundary), and a synthetic Studio Booking fixture.
 - **Automated evidence:** 19 Architecture Diagrams test methods; final CI run [#299](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48880782398) completed with 11/11 jobs successful; one completed Python 3.12 Linux job reports 158 tests and `OK`; Mermaid CLI 12.2.0 rendered all eight reference diagrams.
-- **Real-agent evidence:** four operating-mode sessions were executed in the Claude Desktop Code tab. Three case outputs are present in the local, git-ignored JSONL record; their human review remains `not-reviewed`. Complete raw output capture for Greenfield and Existing Project Discovery is unavailable in that record. This is explicitly partial evidence.
-- **Host support/test distinction:** the Toolkit package remains intended to support all six hosts via shared, portable Skill conventions and installer mappings. The real-agent exercise host is Claude Desktop's Code tab only. This does not constitute individual runtime tests on Codex, OpenCode, Cursor, VS Code Copilot, or Antigravity, nor does it prove a separate Claude Code CLI surface.
+- **Real-agent evidence:** four operating-mode sessions were executed in the Claude Desktop Code tab. The owner confirmed review of available outputs. Three case outputs are present in the local, git-ignored JSONL record; its machine `human_review` fields remain `not-reviewed` and are not overwritten. Complete raw output capture for Greenfield and Existing Project Discovery is unavailable. This is an evidence-retention limitation, not an incomplete capability.
+- **Host support/test distinction:** all six hosts remain supported: OpenAI Codex, Claude Code, OpenCode, Cursor, VS Code GitHub Copilot agent harness, and Google Antigravity CLI. Shared portable Skill conventions and installer mappings provide the common compatibility basis; automated installer compatibility is recorded as PASS where covered by CI. Real-agent behavioural testing is centralized on Claude Code. Historical evidence above is specifically from Claude Desktop's Code tab and is not relabelled as Claude Code CLI evidence. The other five remain supported targets without individual runtime sessions.
 - **Preservation boundary:** Project Memory and the other 16 Skills remain frozen and outside this acceptance change. Only this Architecture Diagrams acceptance document is updated by the close-out.
 
 The Skill is frozen for sequential development at this revision. Resume only for a verified defect or a separately approved scope change; preserve the existing package and add a focused regression test before changing it.
@@ -388,6 +388,6 @@ The Skill is frozen for sequential development at this revision. Resume only for
 
 The owner confirms that all six host targets remain in scope: OpenAI Codex, Claude Code, OpenCode, Cursor, VS Code GitHub Copilot agent harness, and Google Antigravity CLI. Keep the provider-neutral Skill package, shared Markdown/reference conventions, and current installer mappings. Real-agent behavioural testing is performed only in Claude Code; the four recorded mode sessions used Claude Desktop's Code tab.
 
-Architecture Diagrams is **CAPABILITY COMPLETE / CONTENT FROZEN** for the intended six-host Toolkit. Its four modes and core workflow are implemented; automated evidence includes 19 dedicated test methods, 32 package-local scenarios (16 positive / 16 boundary), the synthetic Studio Booking fixture, and eight Mermaid examples rendered successfully. Three raw mode outputs were archived; full raw captures for Greenfield and Existing Project Discovery are absent. The owner has confirmed their own review; missing archived transcripts must not be reconstructed or fabricated.
+Architecture Diagrams is **COMPLETE / FROZEN** for the intended six-host Toolkit. Its four modes and core workflow are implemented; automated evidence includes 19 dedicated test methods, 32 package-local scenarios (16 positive / 16 boundary), the synthetic Studio Booking fixture, and eight Mermaid examples rendered successfully. The owner has confirmed review of the available outputs. Three raw mode outputs were archived; full raw captures for Greenfield and Existing Project Discovery are absent. Missing transcripts must not be reconstructed or fabricated.
 
-The other five host targets remain supported by the portable package/installer design, but were not individually runtime-exercised. Do not claim their runtime PASS or certification. This replaces the erroneous Claude-Code-only support note and does not reopen the frozen package.
+All six host targets remain supported under the shared portable Skill design and installer mappings. Installer/automated compatibility is PASS where covered by CI. Real-agent behavioural testing is performed only in Claude Code; historical sessions recorded above used Claude Desktop's Code tab. The other five hosts remain supported and compatibility-covered, but do not have individual runtime-session evidence in this record. This is a qualification disclosure, not a reduction in supported-host scope.

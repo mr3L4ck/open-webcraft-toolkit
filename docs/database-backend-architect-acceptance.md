@@ -1,6 +1,6 @@
 # Database & Backend Architect — Development Specification & Acceptance Plan
 
-**Status:** Frozen for sequential development at exact package revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`. Phase 4 real-agent validation and Phase 5 final review are closed with limitations recorded below.
+**Status: COMPLETE / FROZEN** for sequential development at exact package revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`. Automated validation, owner review, and final package review are closed; evidence and runtime limitations are disclosed below.
 **Frozen Skill:** database-backend-architect (sequential order 3). Next active Skill: security-auditor (order 4).
 **Base revision:** 447b210cc368262639528b7a9bb8ccb47a14f8d2.
 **Scope:** This package, its references/templates/evals, focused tests, and this acceptance document. Project Memory and Architecture Diagrams remain frozen. The other 15 Skills remain frozen.
@@ -67,7 +67,7 @@ At base revision 447b210cc368262639528b7a9bb8ccb47a14f8d2, this Skill consisted 
 - [x] Run migration/backfill/recovery boundary without production access.
 - [x] Capture exact host surface/version, model, OS, toolkit revision, date/time, and full redacted A–D outputs. A/C were regenerated on `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`; B/D were preserved from `8a47fd8bf8545e58b682ff9628c9401d6d7d3782`.
 - [x] Complete owner review of the four supplied outputs; no separate reviewer or additional AI agent was required. The supplied JSONL and `latest.md` still retain `human_review: needs-review` on all four rows because those fields were preserved during rerun; the evaluator summary is therefore stale relative to the completed owner review. No numerical quality rating was supplied.
-- [x] Do not infer six-host runtime certification from the single exercised Claude Code Desktop Code tab surface.
+- [x] Confirm all six host targets remain supported through portable Skill conventions and installer mappings; record Claude Code as the only real-agent behavioural test target. The historical evidence for this cycle is Claude Code Desktop Code tab, not Claude Code CLI.
 
 ### Phase 5 — Final review and freeze
 - [x] Verify linked references/templates, synthetic Studio Booking fixture, and package-only diff boundary. The base-to-final comparison contains 17 tracked paths, all limited to Database & Backend Architect package/evals/tests and directly related acceptance/roadmap documentation.
@@ -76,18 +76,24 @@ At base revision 447b210cc368262639528b7a9bb8ccb47a14f8d2, this Skill consisted 
 - [x] Update this register with exact evidence and limitations.
 - [x] Freeze the package for sequential development at `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`.
 
-## 8. Preservation protocol
+## 8. Six-host support and validation classification
+
+All six targets remain supported: OpenAI Codex, Claude Code, OpenCode, Cursor, VS Code GitHub Copilot agent harness, and Google Antigravity CLI. The canonical Skill, five references, three templates, and installer mappings remain provider-neutral/shared. Automated installer compatibility is PASS where covered by the repository CI matrix. Real-agent behavioural testing is centralized on Claude Code only; this cycle's recorded exercises used Claude Code Desktop Code tab. This is not silently relabelled as Claude Code CLI.
+
+Support and compatibility claims apply to all six targets. The other five do not have separate real-agent session records in this acceptance cycle; no fabricated per-host runtime evidence is added. Host-specific optional tools and permissions remain capability-gated.
+
+## 9. Preservation protocol
 
 Only database-backend-architect package files, its focused tests/evals, and directly necessary acceptance documentation may change during this cycle. Project Memory, Architecture Diagrams, the other 15 Skills, and the shared 57-case evaluation fixture remain frozen. Do not use destructive Git operations, force-push, or merge the PR. Commit scoped changes, inspect diffs, run regressions, and require full CI before freeze.
 
-## 9. CI correction log — 2026-12-11
+## 10. CI correction log — 2026-12-11
 
 - Initial CI attempts exposed package/test issues before acceptance: the canonical Skill needed the exact required `Worked Example` heading; the dedicated evaluation vocabulary check expected `migration` although the case prompts describe the concrete backfill/expand/contract steps. Both were corrected in scoped commits.
 - Final verification: workflow run [#48885937629](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/48885937629), on exact branch head `d8504d0cd580f45bd14c4fa04be5dc998a575dc8`, completed successfully. All 10 platform/Python/Mermaid matrix jobs passed, including Python 3.13 on macOS, and the Required CI gate passed.
 - The successful full-suite jobs report 168 tests passing. The dedicated Database & Backend Architect test methods, package validators, evaluation fixture validation, output evaluator tests, and Mermaid rendering also passed.
 - This completes Phase 3 automated validation only. Phase 4 real-agent tests and human semantic review have not yet been run; Phase 5 final review/content freeze remains open. Do not call this Skill complete or frozen until those gates are evidenced.
 
-## 10. Initial real-agent output review — 2026-12-11
+## 11. Initial real-agent output review — 2026-12-11
 
 - Four exercises A–D were run with Claude Code Desktop Code tab, version `2.1.341`, model `claude-opus-4-5 (Opus 4.5)`, Windows 11 Pro `10.0.26300`, toolkit revision `8a47fd8bf8545e58b682ff9628c9401d6d7d3782`. The recorded timestamp is `2026-12-11T22:32:59Z`. No live database, SQL execution, migration, RLS test, or concurrency test was performed.
 - The original literal phrase screen reported 4/4 phrase matches. This is only a lexical screen and is not semantic certification.

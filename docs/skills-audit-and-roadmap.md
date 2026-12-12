@@ -4,13 +4,13 @@
 
 **Supported agent hosts remain all six:** OpenAI Codex, Claude Code, OpenCode, Cursor, VS Code with the GitHub Copilot agent harness, and Google Antigravity CLI. Preserve portable Skill instructions, shared references/templates, manifest conventions, installer mappings, and host adapters so the Toolkit remains intended to work across all six.
 
-**Real-agent runtime testing is intentionally centralized on Claude Code only.** Use Claude Code for skill development exercises and behavioural validation. Do not spend time running the same real-agent scenarios separately in the other five hosts unless the owner later requests it. Their support is represented by the portable package design and installer/automated compatibility coverage; do not claim their runtime invocation was individually observed or certified when it was not.
+**Real-agent behavioural testing is intentionally centralized on Claude Code only.** All six hosts remain supported targets, with provider-neutral Skill content, shared references/templates, native discovery mappings, and installer/automated compatibility coverage. Do not spend time running the same real-agent scenarios separately in the other five hosts unless the owner later requests it. The Toolkit may claim six-host support and compatibility based on this shared design and CI coverage; do not invent separate per-host runtime-session evidence.
 
 Keep these status distinctions in every report:
-- **Supported target:** yes, included in the six-host design and package/installer support.
-- **Automated/installer compatibility:** PASS only for checks actually executed by CI.
-- **Real-agent runtime tested:** Claude Code surface used for the recorded exercise; other five hosts are not individually runtime-tested.
-- **Runtime-certified:** claim only for an exact host surface/version with actual discovery, invocation, and behavioural evidence.
+- **Supported target:** PASS for all six listed hosts.
+- **Portable compatibility / installer mapping:** PASS where validated by shared package conventions and CI installer checks.
+- **Real-agent behavioural test target:** Claude Code only; record exact surface/version. Historical Project Memory and Architecture evidence from Claude Desktop Code tab remains labelled accurately.
+- **Per-host runtime session:** not separately executed for the other five; do not fabricate host-specific transcripts or metadata.
 
 The existing Project Memory and Architecture Diagrams records identify the exercised surface as Claude Desktop's Code tab. Do not silently relabel that evidence as Claude Code CLI. Future exercises should use the owner's Claude Code environment and record the precise product/surface/version.
 
@@ -121,7 +121,7 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 - **Frozen skill:** `project-memory` — content-final for its seven in-scope capability gates at exact package revision `46471d1723b433589a06f3d0607e2db996238cc9`. Its provider-neutral package and memory format remain frozen; installer/portable support covers the six intended hosts. Behavioural evidence was exercised in Claude Desktop's Code tab only.
 - **Frozen skill:** `architecture-diagrams` — core package/capabilities are complete and frozen as recorded in `docs/architecture-diagrams-acceptance.md`. Four modes were exercised in Claude Desktop's Code tab. Some raw outputs remain unarchived, so the evidence-retention limitation stays explicit. The package remains intended for all six supported hosts; real-agent tests are run on Claude Code only.
 - **Remaining 14 Skills:** frozen while `security-auditor` is active.
-- **Supported hosts:** all six listed in the owner scope clarification. **Real-agent test host:** Claude Code only. Record its exact surface/version for each exercise; the other five remain supported targets but are not subjected to separate real-agent runtime runs.
+- **Supported hosts:** all six listed in the owner scope clarification; support and installer compatibility remain in scope for all six. **Real-agent test host:** Claude Code only. Record its exact surface/version for each exercise; do not run separate agent sessions on the other five unless requested.
 - **One-skill-at-a-time rule:** only `security-auditor` and its directly necessary resources/tests/evals/acceptance records may change in this cycle. Project Memory, Architecture Diagrams, and Database & Backend Architect remain frozen.
 
 ## Important release rule

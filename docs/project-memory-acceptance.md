@@ -23,9 +23,9 @@ Scope: Project Memory only, including its canonical skill, references, synchroni
 
 ## Six-host compatibility
 
-**Cross-agent portability design: COMPLETE. Installer-level compatibility: PASS. Runtime certification: deferred to the final all-Skills compatibility phase.** These are separate gates and must never be collapsed into one status.
+**Six-host support: PASS. Portable Skill compatibility design: COMPLETE. Installer-level compatibility: PASS for the destinations exercised by automated CI.** Real-agent behavioural testing is intentionally centralized on Claude Code; other hosts remain supported targets under the shared Skill conventions and installer mappings. These support/compatibility claims are distinct from per-host runtime-session evidence.
 
-Installer-level compatibility is **not runtime certification**: the installer tests verify supported destination mappings, safe file operations, and package integrity, but only a real host session can prove discovery and invocation for that exact host surface and version.
+The six-host compatibility claim is based on the common provider-neutral Skill format, documented native discovery mappings, shared references/templates, and automated installer checks. Host-specific capabilities and discovery details can differ; optional capabilities must be gated and disclosed. Claude Code is the only host used for ongoing real-agent behavioural exercises. Do not invent separate session records for the other five.
 
 Project Memory uses one provider-neutral canonical `SKILL.md`; its core workflow avoids vendor-only commands and hidden conversation state. The same workflow is designed to work wherever a host can discover the native Skill entrypoint and read its bundled relative references. Optional capabilities such as terminal access, hooks, browser/network access, and background execution are capability-gated: if unavailable, the Skill must disclose the limitation and use a safe fallback rather than pretend it ran.
 
