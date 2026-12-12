@@ -101,12 +101,13 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 
 ## Active skill and status
 
-- **Active skill:** `database-backend-architect` (order 3).
+- **Frozen skill:** `database-backend-architect` (order 3) — package frozen at exact revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`; acceptance record: `docs/database-backend-architect-acceptance.md`. Four Claude Code Desktop Code-tab exercises were captured and reviewed (A/C rerun on the frozen revision; B/D retained from their original revision); Required CI passed 11/11 jobs and the full suite reported 168 tests. Limits remain explicit: only four of 32 scenarios have outputs, one host surface was exercised, and no live database/SQL/RLS/migration/concurrency execution was performed.
+- **Active skill:** `security-auditor` (order 4).
 - **Frozen skill:** `project-memory` — content-final for its in-scope development acceptance at exact package revision `46471d1723b433589a06f3d0607e2db996238cc9`. Its canonical package and memory format remain frozen; six-host runtime certification is deferred to the programme-wide compatibility phase.
 - **Frozen skill:** `architecture-diagrams` — content/package frozen as recorded in `docs/architecture-diagrams-acceptance.md`. Its limited Claude Desktop Code-tab evidence and outstanding human-review/raw-output gaps remain explicit; no runtime certification is inferred.
-- **Remaining 15 Skills:** frozen while `database-backend-architect` is active.
+- **Remaining 14 Skills:** frozen while `security-auditor` is active.
 - **Host compatibility:** maintain all six targets—OpenAI Codex, Claude Code, OpenCode, Cursor, VS Code with the GitHub Copilot agent harness, and Google Antigravity CLI. Installer coverage must not be described as runtime certification.
-- **One-skill-at-a-time rule:** only `database-backend-architect` and its directly necessary resources/tests/evals/acceptance records may change in this cycle.
+- **One-skill-at-a-time rule:** only `security-auditor` and its directly necessary resources/tests/evals/acceptance records may change in this cycle. Project Memory, Architecture Diagrams, and Database & Backend Architect remain frozen.
 
 ## Important release rule
 
@@ -131,6 +132,10 @@ Upgrade content:
 Final local acceptance PASS (2026-12-10): the target commit archive was installed into the in-scope BookNest project using the Skill Manager. Dry-run showed one intended replacement, the prior install was preserved as `.owct-backup`, installer verification returned OK, and all 12 relative paths/SHA-256 hashes matched. The Fastify version layers were corrected in PROJECT.md, ARCHITECTURE.md, and STATUS.md only; before/after review showed exactly those three files changed, owner text was preserved, DEC-001/002 remained Accepted, DECISIONS/SECURITY hashes were unchanged, and source/tests/dependencies/Git/parent-scope installation were untouched. Project Memory is now frozen for sequential skill development; future changes require an explicit change request and regression impact review. This does not certify all six agent hosts.
 
 
-## Next skill cycle — architecture-diagrams
+## Frozen Database & Backend Architect — 2026-12-11
 
-The next active skill is `architecture-diagrams`, following the approved sequential order. Only its canonical package, purpose-built acceptance plan, focused evaluation cases, and directly required tests/docs may be changed during that cycle. `project-memory` remains frozen at its recorded package revision; the other 16 skills remain frozen. The next cycle must produce diagram-selection guidance, richer diagram patterns for system decomposition/data/auth/deployment/failure paths, renderer validation and no-renderer fallbacks, source-to-diagram traceability, and positive/boundary tests before real-agent validation and freeze review.
+The Database & Backend Architect package is frozen at exact revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`. Its acceptance record documents the four Claude Code exercises, owner review, 11/11 required CI jobs, 168 passing tests, the 17-path scope audit, and all qualification limits. The 28 unexecuted package-local scenarios and five untested host surfaces remain unverified; no live database operation or security/concurrency test is claimed.
+
+## Next skill cycle — Security Auditor
+
+The next active Skill is `security-auditor` (order 4), following the approved sequential order. Only its canonical package, purpose-built acceptance plan, focused evaluation cases, and directly required tests/docs may change during this cycle. Project Memory, Architecture Diagrams, and Database & Backend Architect remain frozen; the other 14 Skills remain frozen. The Security Auditor cycle should deepen framework-aware source inspection and safe validation playbooks, evidence-backed findings and severity rationale, false-positive handling, dependency/configuration review, and retest procedures without expanding authorization. Require package-specific positive/boundary tests, Claude Code real-agent evidence, owner review, and full required CI before freezing or advancing.
