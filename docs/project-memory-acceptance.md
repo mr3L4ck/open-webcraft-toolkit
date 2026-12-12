@@ -150,6 +150,6 @@ Project Memory is now closed for the current sequential development programme.
 
 ## Owner clarification — 2026-12-12: all six supported, Claude Code tested
 
-The owner confirms that all six hosts remain supported targets: Codex, Claude Code, OpenCode, Cursor, VS Code GitHub Copilot agent harness, and Google Antigravity CLI. The Toolkit continues to use portable Skill instructions and the existing six-host installer mappings.
+The owner confirms that all six hosts remain supported targets: Codex, Claude Code, OpenCode, Cursor, VS Code GitHub Copilot agent harness, and Google Antigravity CLI. The Toolkit continues to use portable Skill instructions and the existing six-host installer mappings. The six-host support and installer-compatibility PASS is **not runtime certification** for six individually exercised host sessions; real-agent behavioural testing remains centralized on Claude Code, as specified by the owner.
 
 Real-agent behavioural testing is intentionally performed only in Claude Code. The Project Memory exercise recorded here used Claude Desktop's Code tab; that is the exact observed surface. The remaining five hosts retain support/installer compatibility, but no individual runtime PASS is claimed for them. This replaces the erroneous Claude-Code-only support note; it does not change the frozen Project Memory package or its completed seven capability gates.
