@@ -109,3 +109,12 @@ Only database-backend-architect package files, its focused tests/evals, and dire
 - Qualification limits: only Claude Code Desktop Code tab is evidenced; this is not runtime certification for Claude Code CLI or the other five hosts. No live database was accessed; no SQL, migration, RLS policy, connection-pool, or concurrency test was executed. Those remain recommended follow-up tests for a real authorized disposable environment.
 - Owner review is accepted as complete for the supplied A–D outputs. The local ignored JSONL and pasted evaluator report retain `human_review: needs-review` on all four rows because those fields were preserved; the report's human-review summary therefore does not reflect the owner review recorded here. No numerical quality ratings were supplied.
 - Final decision: the Database & Backend Architect package is frozen for sequential development at the exact revision above. Any subsequent change requires an explicit change request and regression review. The next active Skill is Security Auditor.
+
+
+## Owner clarification — 2026-12-12: all six supported, Claude Code tested
+
+The owner confirms that all six host targets remain supported: OpenAI Codex, Claude Code, OpenCode, Cursor, VS Code GitHub Copilot agent harness, and Google Antigravity CLI. The Toolkit continues to use portable Skill instructions, Markdown references/templates, package conventions, and the shared installer design.
+
+Real-agent behavioural tests are run only in Claude Code. The four Database & Backend Architect exercises recorded in this acceptance cycle used Claude Code `2.1.341`, model `claude-opus-4-5 (Opus 4.5)`, Windows 11 Pro `10.0.26300`, with the exact exercised surface recorded in the output metadata. The other five hosts remain supported targets but were not individually runtime-exercised. Do not claim individual runtime PASS/certification for them.
+
+This supersedes any implication that a single tested host narrows the product's support scope. It does not change the frozen Database & Backend Architect package or its documented execution limitations.
