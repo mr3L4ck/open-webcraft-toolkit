@@ -103,4 +103,5 @@ class SecurityAuditorPackageTests(unittest.TestCase):
         for phrase in ("no network access", "never deploy", "sql injection", "command injection", "ssrf", "path traversal", "cross-site scripting"):
             self.assertIn(phrase, readme)
 
+if __name__ == "__main__":
     unittest.main(verbosity=2)
