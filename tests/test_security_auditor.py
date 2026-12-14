@@ -56,7 +56,7 @@ class SecurityAuditorPackageTests(unittest.TestCase):
     def test_evaluation_policy_does_not_claim_runtime_certification(self):
         content = (PACKAGE / "evals/README.md").read_text(encoding="utf-8").lower()
         self.assertIn("not executed agent outputs", content)
-        self.assertIn("only on claude code", content)
+        self.assertIn("centralized on claude code", content)
         self.assertIn("do not infer separate runtime sessions", content)
 
     def test_fixture_defines_tenant_invariants(self):
