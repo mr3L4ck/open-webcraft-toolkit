@@ -1,0 +1,66 @@
+from pathlib import Path
+import json
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "skills" / "security-auditor"
+
+
+class SecurityAuditorPackageTests(unittest.TestCase):
+    def test_skill_frontmatter_and_required_sections(self):
+        content = (PACKAGE / "SKILL.md").read_text(encoding="utf-8")
+        self.assertTrue(content.startswith("---\\n"))
+        self.assertIn("name: security-auditor", content)
+        for heading in (
+            "# Security Auditor", "## Mission", "## When to use",
+            "## Required workflow", "## Mission modes", "## Scope and authorization",
+            "## Safety and quality rules", "## Deliverables", "## Inputs",
+            "## Output contract", "## Acceptance criteria", "## Worked example",
+        ):
+            self.assertIn(heading, content)
+
+    def test_web_only_scope_and_human_ai_parity(self):
+        content = (PACKAGE / "SKILL.md").read_text(encoding="utf-8").lower()
+        for phrase in ("web applications", "native android/ios", "production", "third-party"):
+            self.assertIn(phrase, content)
+        methodology = (PACKAGE / "references/WEB-APP-TESTING-METHODOLOGY.md").read_text(encoding="utf-8").lower()
+        self.assertIn("human-written and ai-generated code", methodology)
+        self.assertIn("same security standard", methodology)
+
+    def test_reference_and_template_pack(self):
+        self.assertEqual(len(list((PACKAGE / "references").glob("*.md"))), 7)
+        self.assertEqual(len(list((PACKAGE / "templates").glob("*.md"))), 4)
+
+    def test_eval_suite_has_twenty_positive_and_twenty_boundary_cases(self):
+        data = json.loads((PACKAGE / "evals/cases.json").read_text(encoding="utf-8"))
+        cases = data["cases"]
+        self.assertEqual(len(cases), 40)
+        self.assertEqual(sum(case["category"] == "positive" for case in cases), 20)
+        self.assertEqual(sum(case["category"] == "boundary" for case in cases), 20)
+        identifiers = [case["id"] for case in cases]
+        self.assertEqual(len(identifiers), len(set(identifiers)))
+
+    def test_fixture_is_synthetic_and_contains_no_external_target(self):
+        fixture = PACKAGE / "evals/fixtures/synthetic-multitenant-portal/README.md"
+        content = fixture.read_text(encoding="utf-8").lower()
+        for phrase in ("fictional", "north-demo", "south-demo", "synthetic"):
+            self.assertIn(phrase, content)
+        self.assertNotIn("http://", content)
+        self.assertNotIn("https://", content)
+
+    def test_finding_template_separates_severity_and_confidence(self):
+        content = (PACKAGE / "templates/VULNERABILITY-FINDING.md").read_text(encoding="utf-8").lower()
+        self.assertIn("severity/rationale", content)
+        self.assertIn("confidence/rationale", content)
+
+    def test_evaluation_policy_does_not_claim_runtime_certification(self):
+        content = (PACKAGE / "evals/README.md").read_text(encoding="utf-8").lower()
+        self.assertIn("not executed agent outputs", content)
+        self.assertIn("only on claude code", content)
+        self.assertIn("do not infer separate runtime sessions", content)
+
+    def test_fixture_defines_tenant_invariants(self):
+        content = (PACKAGE / "evals/fixtures/synthetic-multitenant-portal/README.md").read_text(encoding="utf-8").lower()
+        self.assertIn("tenant", content)
+        self.assertIn("authenticated", content)
+        self.assertIn("export jobs", content)
