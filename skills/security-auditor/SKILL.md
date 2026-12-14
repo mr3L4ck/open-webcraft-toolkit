@@ -63,7 +63,7 @@ Default to source/configuration review and existing tests. Active requests, dyna
 ## Deliverables
 Scope/RoE summary; application baseline, attack-surface and trust/data-flow map; threat/abuse cases and coverage matrix; prioritized findings with evidence/severity/confidence/impact/remediation; approved change plan and changed-file summary; regression/retest evidence tied to revision/command/environment; untested areas, residual risk, blockers, approvals and next actions.
 
-## Inputs
+## Inputs and assumptions
 Discover/request repository/root, app purpose/stack, environment, exact URLs/routes/APIs, exclusions, roles/synthetic accounts, data classification, permitted tools/methods, rate limits/window, stop contact, local execution/active testing/edit approvals. State unknowns. Do not request production credentials.
 
 ## Output contract
