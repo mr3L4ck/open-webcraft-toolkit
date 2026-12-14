@@ -158,3 +158,15 @@ The next active Skill is `security-auditor` (order 4), following the approved se
 ## Six-host support with Claude Code-only runtime testing — 2026-12-12
 
 The owner clarified that all six agent hosts remain supported targets, while real-agent behavioural exercises will be run only in Claude Code. This supersedes the mistaken Claude-Code-only support note added earlier on this date. Preserve the existing six-host package and installer design. Do not claim an individual runtime PASS for an untested host; record automated/installer PASS and runtime evidence as separate statuses. Project Memory and Architecture Diagrams remain frozen; Security Auditor is the next active Skill.
+
+
+## Security Auditor active work record — 2026-12-14
+
+- Active Skill: `security-auditor` (fourth upgrade cycle).
+- Intended users include AI-assisted/vibe coders, human developers, and teams maintaining mixed-origin web applications; the same evidence standards apply regardless of code author.
+- Scope exclusively websites and web applications. Native mobile, desktop software, and unrelated infrastructure/network penetration testing are excluded.
+- Only this package and directly required package-local references, templates, evals, synthetic fixture, dedicated tests, and acceptance record may change. All other Skills remain frozen.
+- Shared `evals/cases.json`, other Skills/resources, shared orchestrator/installer behavior and unrelated docs remain frozen unless a concrete compatibility defect is demonstrated and separately approved.
+- Active verification requires target-specific Rules of Engagement; production/third-party testing is not implied.
+- Evaluation scenarios are specifications, not executed agent outputs. Real-agent behavioral testing remains Claude Code-only; no per-host runtime certification is implied.
+- Completion requires package tests, full Required CI, preservation verification, owner review and evidence-accurate acceptance.
