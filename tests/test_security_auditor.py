@@ -9,7 +9,7 @@ PACKAGE = ROOT / "skills" / "security-auditor"
 class SecurityAuditorPackageTests(unittest.TestCase):
     def test_skill_frontmatter_and_required_sections(self):
         content = (PACKAGE / "SKILL.md").read_text(encoding="utf-8")
-        self.assertTrue(content.startswith("---\\n"))
+        self.assertTrue(content.startswith("---\n"))
         self.assertIn("name: security-auditor", content)
         for heading in (
             "# Security Auditor", "## Mission", "## When to use",
