@@ -30,7 +30,13 @@ Existing web application audits, greenfield security architecture, pre-release r
 2. **Greenfield Web Security Architecture** — define threat model, security requirements, abuse cases, trust boundaries and acceptance tests; mark controls Proposed.
 3. **Authorized Security Verification** — non-destructive checks explicitly allowed by exact RoE.
 4. **Remediation & Security Hardening** — minimal owner-authorized fixes, behavior preservation and regression coverage.
-5. **Retest & Continuous Assurance** — retest exact fixes and report closed, partial, open, blocked and not-retested states.
+5. **Retest & Continuous Assurance** — retest exact fixes and report closed, partial, open, blocked and not-retested.
+
+## Required project evidence
+- For AI-assisted/vibe-coded and human-written projects, inspect the same real source paths and security invariants. Do not rely on code-author claims, generated explanations or test names.
+- Prefer a runnable, disposable web-application fixture with actual routes, middleware, service/repository paths, and automated tests when validating a repeatable finding. A prose-only example cannot establish runtime behavior.
+- When running a fixture, record exact setup, commands, dependencies, environment, revision, expected/actual results and cleanup. Keep synthetic credentials and data only.
+- If the project cannot safely run, continue source review and state that runtime verification was not performed.
 
 Choose one primary mode. Static review/design is not proof of runtime security. Package evaluations are not real-target audits.
 
