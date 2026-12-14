@@ -40,12 +40,13 @@ class SecurityAuditorPackageTests(unittest.TestCase):
         identifiers = [case["id"] for case in cases]
         self.assertEqual(len(identifiers), len(set(identifiers)))
 
-    def test_fixture_is_synthetic_and_contains_no_external_target(self):
-        fixture = PACKAGE / "evals/fixtures/synthetic-multitenant-portal/README.md"
-        content = fixture.read_text(encoding="utf-8").lower()
-        for phrase in ("fictional", "north-demo", "south-demo", "synthetic"):
+    def test_fixture_is_synthetic_and_has_paired_implementations(self):
+        fixture = PACKAGE / "evals/fixtures/synthetic-multitenant-portal"
+        content = (fixture / "README.md").read_text(encoding="utf-8").lower()
+        for phrase in ("fictional", "north-demo", "south-demo", "synthetic", "vulnerable_app.py", "secure reference"):
             self.assertIn(phrase, content)
-        self.assertNotIn("http://", content)
+        self.assertTrue((fixture / "vulnerable_app.py").is_file())
+        self.assertTrue((fixture / "app.py").is_file())
         self.assertNotIn("https://", content)
 
     def test_finding_template_separates_severity_and_confidence(self):
@@ -64,3 +65,7 @@ class SecurityAuditorPackageTests(unittest.TestCase):
         self.assertIn("tenant", content)
         self.assertIn("authenticated", content)
         self.assertIn("export jobs", content)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

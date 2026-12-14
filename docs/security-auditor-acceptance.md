@@ -9,7 +9,8 @@
 - Canonical `SKILL.md` with five mission modes, action gates, evidence model, scope, safety rules and acceptance criteria.
 - Seven references: authorization/RoE; web-app methodology; API/tenant authorization; identity/session/cryptography; input/output/integrations; dependencies/secrets/deployment; finding triage/remediation/retest.
 - Four report templates: assessment plan, vulnerability finding, remediation plan, retest/final report.
-- Package-local 40-case evaluation suite (20 positive, 20 boundary) and fictional synthetic multi-tenant web portal fixture.
+- Package-local 40-case evaluation suite (20 positive, 20 boundary).
+- Disposable synthetic multi-tenant web portal with an intentionally vulnerable BOLA baseline, secure reference implementation and in-process regression checks.
 - Dedicated automated package tests.
 
 ## Evidence policy
@@ -24,7 +25,8 @@ Evaluation cases are specifications, not executed agent outputs. Real-agent beha
 6. Remediation is authorized, minimal and regression-tested.
 7. Retests tie to exact revision, environment and actual commands/observations.
 8. CI validates package structure and policy; it does not certify real-world security or runtime behavior.
-9. Completion requires package tests, full Required CI, preservation verification, owner review and evidence-accurate reporting of exercises actually performed.
+9. Synthetic fixture tests must reproduce the intentionally vulnerable cross-tenant read and show the secure reference denies the same request while preserving legitimate same-tenant access.
+10. Completion requires package tests, full Required CI, preservation verification, owner review and evidence-accurate reporting of exercises actually performed.
 
 ## Current limitations
-This is a Skill package baseline. It does not assert that any live web application has been audited, vulnerabilities found/fixed, or any target is secure. The synthetic fixture is a scenario definition, not a deployed vulnerable app or penetration-test result.
+The fixture is a local, synthetic demonstration only; it is not a deployed target and does not establish the security of any live website. No external website has been audited, and no production vulnerability has been found or fixed by this package work. The 40 evaluation cases remain scenario specifications until real-agent exercises are run and reviewed.
