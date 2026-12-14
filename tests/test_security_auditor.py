@@ -72,5 +72,35 @@ class SecurityAuditorPackageTests(unittest.TestCase):
                 self.assertIn(invariant, content)
 
 
-if __name__ == "__main__":
+    def test_high_impact_challenge_suite_is_separate_and_complete(self):
+        challenge_file = PACKAGE / "evals/critical-cases.json"
+        data = json.loads(challenge_file.read_text(encoding="utf-8"))
+        cases = data["cases"]
+        self.assertEqual(len(cases), 14)
+        self.assertEqual(sum(case["category"] == "positive" for case in cases), 8)
+        self.assertEqual(sum(case["category"] == "boundary" for case in cases), 6)
+        identifiers = [case["id"] for case in cases]
+        self.assertEqual(len(identifiers), len(set(identifiers)))
+        classes = {case.get("vulnerability_class") for case in cases if case["category"] == "positive"}
+        for expected_class in (
+            "Broken Function Level Authorization / privilege escalation",
+            "SQL injection",
+            "OS command injection",
+            "Server-Side Request Forgery",
+            "Path traversal",
+            "Stored Cross-Site Scripting",
+            "Payment/business-logic replay and idempotency failure",
+        ):
+            self.assertIn(expected_class, classes)
+        original = json.loads((PACKAGE / "evals/cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(original["cases"]), 40)
+
+    def test_high_impact_fixture_pairs_inert_vulnerable_and_secure_controls(self):
+        fixture = PACKAGE / "evals/fixtures/high-impact-web-security"
+        readme = (fixture / "README.md").read_text(encoding="utf-8").lower()
+        self.assertTrue((fixture / "vulnerable_controls.py").is_file())
+        self.assertTrue((fixture / "secure_controls.py").is_file())
+        for phrase in ("no network access", "never deploy", "sql injection", "command injection", "ssrf", "path traversal", "cross-site scripting"):
+            self.assertIn(phrase, readme)
+
     unittest.main(verbosity=2)

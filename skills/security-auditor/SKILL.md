@@ -60,6 +60,15 @@ Default to source/configuration review and existing tests. Active requests, dyna
 - Separate source inference from runtime observation; list untested controls.
 - Stop on scope mismatch, real customer data, third-party traffic, instability, sensitive exposure, expired window or owner stop request.
 
+## High-impact and critical vulnerability handling
+- Prioritize authentication bypass, broken function/object authorization, SQL/OS command injection, SSRF, unsafe file handling, stored XSS, exposed secrets and payment/business-logic abuse when the actual application context makes them relevant.
+- Do not assign Critical or High solely from a vulnerability name, scanner label or synthetic challenge. Establish reachable code path, attacker capability, required privileges/user interaction, affected assets, confidentiality/integrity/availability impact and deployment controls. Keep severity and confidence separate.
+- For a suspected critical path, trace source → transformations → security checks → sink, identify the exact trust boundary, and distinguish direct evidence from assumptions. State whether the result is source-confirmed, safely reproduced, potential/unverified or not assessed.
+- For remediation, use the smallest change at the enforcing boundary. Preserve legitimate behavior and contracts. Add regression tests for both denied malicious behavior and allowed legitimate behavior; run them against the vulnerable baseline and fixed implementation where safe.
+- Treat command execution, outbound network access, database writes, payment flows, authentication/authorization, cryptography, secret rotation and production configuration as separately gated actions. A high-impact finding does not grant permission to perform a high-impact test or change.
+- Do not claim that a local helper test proves production SSRF resistance, atomic payment idempotency, deployed command safety, or full application security. Record DNS/redirect/egress, transaction/concurrency, runtime and deployment limitations explicitly.
+- If a safe, owner-approved fix cannot be demonstrated, provide a concrete remediation plan and mark the finding open/blocked rather than forcing an unsafe automatic patch.
+
 ## Deliverables
 Scope/RoE summary; application baseline, attack-surface and trust/data-flow map; threat/abuse cases and coverage matrix; prioritized findings with evidence/severity/confidence/impact/remediation; approved change plan and changed-file summary; regression/retest evidence tied to revision/command/environment; untested areas, residual risk, blockers, approvals and next actions.
 
