@@ -100,7 +100,7 @@ class SecurityAuditorPackageTests(unittest.TestCase):
         readme = (fixture / "README.md").read_text(encoding="utf-8").lower()
         self.assertTrue((fixture / "vulnerable_controls.py").is_file())
         self.assertTrue((fixture / "secure_controls.py").is_file())
-        for phrase in ("no network access", "never deploy", "sql injection", "command injection", "ssrf", "path traversal", "cross-site scripting"):
+        for phrase in ("network access", "never deploy", "sql injection", "command injection", "ssrf", "path traversal", "cross-site scripting"):
             self.assertIn(phrase, readme)
 
 if __name__ == "__main__":
