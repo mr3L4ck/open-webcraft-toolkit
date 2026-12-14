@@ -62,9 +62,14 @@ class SecurityAuditorPackageTests(unittest.TestCase):
 
     def test_fixture_defines_tenant_invariants(self):
         content = (PACKAGE / "evals/fixtures/synthetic-multitenant-portal/README.md").read_text(encoding="utf-8").lower()
-        self.assertIn("tenant", content)
-        self.assertIn("authenticated", content)
-        self.assertIn("export jobs", content)
+        required_invariants = (
+            "a user may access only resources belonging to their authenticated tenant",
+            "the tenant for queued work must come from trusted authenticated context",
+            "list, search, export, update and delete operations must enforce equivalent object/tenant boundaries when implemented",
+        )
+        for invariant in required_invariants:
+            with self.subTest(invariant=invariant):
+                self.assertIn(invariant, content)
 
 
 if __name__ == "__main__":
