@@ -116,13 +116,36 @@ A frozen skill is not casually changed during another skill's cycle. Any require
 
 ## Active skill and status
 
-- **Frozen skill:** `database-backend-architect` (order 3) — package frozen at exact revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`; acceptance record: `docs/database-backend-architect-acceptance.md`. Four Claude Code Desktop Code-tab exercises were captured and reviewed (A/C rerun on the frozen revision; B/D retained from their original revision); Required CI passed 11/11 jobs and the full suite reported 168 tests. Limits remain explicit: only four of 32 scenarios have outputs, one host surface was exercised, and no live database/SQL/RLS/migration/concurrency execution was performed.
-- **Active skill:** `security-auditor` (order 4).
-- **Frozen skill:** `project-memory` — content-final for its seven in-scope capability gates at exact package revision `46471d1723b433589a06f3d0607e2db996238cc9`. Its provider-neutral package and memory format remain frozen; installer/portable support covers the six intended hosts. Behavioural evidence was exercised in Claude Desktop's Code tab only.
-- **Frozen skill:** `architecture-diagrams` — core package/capabilities are complete and frozen as recorded in `docs/architecture-diagrams-acceptance.md`. Four modes were exercised in Claude Desktop's Code tab. Some raw outputs remain unarchived, so the evidence-retention limitation stays explicit. The package remains intended for all six supported hosts; real-agent tests are run on Claude Code only.
-- **Remaining 14 Skills:** frozen while `security-auditor` is active.
-- **Supported hosts:** all six listed in the owner scope clarification; support and installer compatibility remain in scope for all six. **Real-agent test host:** Claude Code only. Record its exact surface/version for each exercise; do not run separate agent sessions on the other five unless requested.
-- **One-skill-at-a-time rule:** only `security-auditor` and its directly necessary resources/tests/evals/acceptance records may change in this cycle. Project Memory, Architecture Diagrams, and Database & Backend Architect remain frozen.
+**Current authoritative state — 2026-12-15.** This block supersedes the earlier cycle snapshots below when they describe a Skill as active.
+
+### Complete / Frozen Skills
+
+| Skill | Frozen package revision | Current canonical `SKILL.md` blob |
+|---|---|---|
+| Project Memory | `46471d1723b433589a06f3d0607e2db996238cc9` | `3f3f5f377331b497eba7852be25e7cdfcd3c3c22` |
+| Architecture Diagrams | `10c6738803e37aaff59914ac8100b7ea1c0f5f21` (acceptance close-out `447b210cc368262639528b7a9bb8ccb47a14f8d2`) | `23cea6a2ff839119448a9db065170f5dda269009` |
+| Database & Backend Architect | `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8` | `d1ebcc0b2d4c37a3db818e6c120ea1febc0e7913` |
+| Security Auditor | package implementation `efb7944d886689fe231289554602a192ae8e5345`; CI remediation `172daf3b51f175e6d4d1065c8c869006d3f7ce8a`; final freeze record `66b087fe979eea864d7aad94d80a5b4bdc288b88` | `d46b2ef2fa542e6bf3e5d81849b9eaf91c612141` |
+
+All four acceptance records are marked **COMPLETE / FROZEN**. Their canonical Skill files were re-read on the current branch and their blob hashes recorded above. Do not edit these four packages, references, templates, fixtures, cases, or dedicated tests during another Skill's cycle. Any exception requires an explicit defect/change request, impact analysis, and regression review against the relevant freeze record.
+
+The latest branch-head CI at `66b087fe979eea864d7aad94d80a5b4bdc288b88` completed successfully: [Run #370](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/49662812593), **11/11 jobs successful**, including macOS `macos-26-intel`, Mermaid rendering, and Required CI gate.
+
+### Current active Skill
+
+- **Active Skill:** `automated-qa-testing` (sequential order 5).
+- **Starting revision:** `66b087fe979eea864d7aad94d80a5b4bdc288b88`.
+- **Starting canonical SKILL SHA-256 blob:** `4109997aea0dbe00e6d489344c03fc32664e3855`.
+- **Acceptance plan:** `docs/automated-qa-testing-acceptance.md`.
+- **Initial package inventory:** one canonical `SKILL.md` only; no dedicated references, templates, package-local eval directory, or dedicated test module were present at cycle start.
+- **Shared evaluation baseline:** 57 cases, blob `013f222f8858e10b4f88db570ed69510d8e3b552`; it contains two brief Automated QA cases and remains frozen. New QA scenarios must be package-local.
+- The other 13 not-yet-active Skills remain frozen. Only Automated QA Testing and directly necessary supporting resources, package-local fixtures/evals/tests, acceptance records, and this roadmap may change in this cycle.
+
+### Freeze protocol and evidence boundaries
+
+The one-skill-at-a-time protocol above remains mandatory: complete the acceptance plan before changing canonical instructions; preserve other Skill packages and the shared 57-case baseline; run focused and full Required CI; capture realistic positive/boundary execution evidence; and freeze only after all gates are verified.
+
+All six agent hosts remain supported targets under the portable package/installer conventions. Real-agent behavioural evaluation remains centralized on the owner's Claude Code environment. Do not claim runtime PASS for an untested host. Test websites and web applications only; native Android/iOS and unrelated desktop software remain out of scope.
 
 ## Important release rule
 
@@ -151,18 +174,18 @@ Final local acceptance PASS (2026-12-10): the target commit archive was installe
 
 The Database & Backend Architect package is frozen at exact revision `e6a595d4edcf8b47ef75ca1a9103a4698c0dbac8`. Its acceptance record documents the four Claude Code exercises, owner review, 11/11 required CI jobs, 168 passing tests, the 17-path scope audit, and all qualification limits. The 28 unexecuted package-local scenarios and five untested host surfaces remain unverified; no live database operation or security/concurrency test is claimed.
 
-## Next skill cycle — Security Auditor
+## Previous skill cycle — Security Auditor (completed and frozen 2026-12-15)
 
-The next active Skill is `security-auditor` (order 4), following the approved sequential order. Only its canonical package, purpose-built acceptance plan, focused evaluation cases, and directly required tests/docs may change during this cycle. Project Memory, Architecture Diagrams, and Database & Backend Architect remain frozen; the other 14 Skills remain frozen. The Security Auditor cycle should deepen framework-aware source inspection and safe validation playbooks, evidence-backed findings and severity rationale, false-positive handling, dependency/configuration review, and retest procedures without expanding authorization. Require package-specific positive/boundary tests, Claude Code real-agent evidence, owner review, and full required CI before freezing or advancing.
+Security Auditor was the fourth sequential Skill cycle. Its package, acceptance record, scoped CI remediation, and final Required CI all passed. The final freeze record is `docs/security-auditor-acceptance.md`; see the authoritative current-state block above. Its implementation, 40-case suite, 14-case high-impact specification, 20-case real-app specification, and evidence limitations are retained as historical records.
 
 ## Six-host support with Claude Code-only runtime testing — 2026-12-12
 
-The owner clarified that all six agent hosts remain supported targets, while real-agent behavioural exercises will be run only in Claude Code. This supersedes the mistaken Claude-Code-only support note added earlier on this date. Preserve the existing six-host package and installer design. Do not claim an individual runtime PASS for an untested host; record automated/installer PASS and runtime evidence as separate statuses. Project Memory and Architecture Diagrams remain frozen; Security Auditor is the next active Skill.
+The owner clarified that all six agent hosts remain supported targets, while real-agent behavioural exercises will be run only in Claude Code. This supersedes the mistaken Claude-Code-only support note added earlier on this date. Preserve the existing six-host package and installer design. Do not claim an individual runtime PASS for an untested host; record automated/installer PASS and runtime evidence as separate statuses. Project Memory, Architecture Diagrams, Database & Backend Architect, and Security Auditor are now frozen; Automated QA Testing is the next active Skill.
 
 
-## Security Auditor active work record — 2026-12-14
+## Security Auditor historical work record — 2026-12-14 to 2026-12-15
 
-- Active Skill: `security-auditor` (fourth upgrade cycle).
+- Cycle Skill: `security-auditor` (fourth upgrade cycle; now COMPLETE / FROZEN).
 - Intended users include AI-assisted/vibe coders, human developers, and teams maintaining mixed-origin web applications; the same evidence standards apply regardless of code author.
 - Scope exclusively websites and web applications. Native mobile, desktop software, and unrelated infrastructure/network penetration testing are excluded.
 - Only this package and directly required package-local references, templates, evals, synthetic fixture, dedicated tests, and acceptance record may change. All other Skills remain frozen.
