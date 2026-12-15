@@ -1,9 +1,9 @@
 # Security Auditor — Acceptance Record
 
-**Status:** IN PROGRESS  
+**Status:** COMPLETE / FROZEN  
 **Scope:** Websites and web applications only. Native Android/iOS, desktop software, and unrelated infrastructure/network penetration testing are excluded.  
 **Intended users:** AI-assisted/vibe coders, human developers, and teams maintaining mixed-origin web application code.  
-**Active Skill:** Security Auditor. All other Skills remain frozen.
+**Active Skill:** None. Security Auditor is COMPLETE / FROZEN; all previously completed Skills remain frozen and the remaining Skills are untouched.
 
 ## Package contents
 - Canonical `SKILL.md` with five mission modes, action gates, a six-level evidence model, pinned-standards coverage-matrix requirement, scope, safety rules and acceptance criteria.
@@ -69,3 +69,34 @@ What these results do and do not establish:
 ## Coverage and assurance honesty
 
 Every final Security Auditor report must state control states (applicable/tested, partially tested, not tested, blocked, not-applicable, finding) against the pinned baselines (WSTG 4.2, ASVS 5.0.0, API Security Top 10:2023, CWE, Top 10:2025 as awareness context), carry an evidence level for every finding, and close with a bounded conclusion such as: "No exploitable issue was identified within the tested scope and methods; untested areas and residual risks remain." Absolute security guarantees are prohibited.
+
+
+## Completion and freeze close-out
+
+**Close-out date:** 2026-12-15 (UTC)  
+**Validated implementation commit:** `efb7944d886689fe231289554602a192ae8e5345`  
+**Branch:** `feat/universal-skill-manager-v0.3`  
+**GitHub Actions run:** [Run #367, attempt 2](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/49652602440)  
+**Final workflow result:** `success`
+
+The first attempt did not pass because the Python 3.13 macOS job was cancelled before its steps began. The Required CI gate correctly failed because the validation matrix was reported as `abandoned`; this was not a macOS test failure. The cancelled job was rerun on the same implementation commit. On attempt 2, all 11 jobs completed successfully:
+
+- Python 3.11, 3.12, 3.13 and 3.14 on Ubuntu.
+- Python 3.11, 3.12, 3.13 and 3.14 on Windows.
+- Python 3.13 on macOS.
+- Mermaid diagram rendering.
+- Required CI gate.
+
+The final acceptance review confirms the package-level scope, documentation, safety gates, evidence model, synthetic integration fixture, preservation boundary and full Required CI. The implementation commit contains only the 14 reviewed Security Auditor-related files. The shared 57-scenario suite, the original 40-case Security Auditor suite, the 14-case high-impact challenge specification, and other Skill packages were not changed by that implementation commit. Local untracked owner material was not included in the commit.
+
+### Freeze boundary
+
+Security Auditor is now **COMPLETE / FROZEN** for this development cycle. Do not make routine feature, scope, wording or refactor changes while another Skill is active. Reopen it only for a reproducible critical defect, a security/safety correction, or a CI regression, with the change kept narrowly scoped and separately validated.
+
+### Evidence limitations retained
+
+This acceptance is for the Security Auditor Skill package and its tested fixtures—not a certification that any external website is secure. The recorded local integration tests establish L3/L4 evidence for the disposable fixture only. Browser execution remains **NOT RUN**; no external, staging or production website was audited or tested. Claude Code is the only host with reported practical runtime exercise; runtime behavior on the other supported hosts is not claimed as tested. Absolute security guarantees are not made.
+
+### Repository / pull-request state
+
+Pull Request [#1](https://github.com/mr3L4ck/open-webcraft-toolkit/pull/1) remains **OPEN / DRAFT / NOT MERGED**. The Skill's frozen acceptance status does not merge the PR or change the base branch.
