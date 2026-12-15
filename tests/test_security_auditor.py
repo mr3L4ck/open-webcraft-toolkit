@@ -28,8 +28,33 @@ class SecurityAuditorPackageTests(unittest.TestCase):
         self.assertIn("same security standard", methodology)
 
     def test_reference_and_template_pack(self):
-        self.assertEqual(len(list((PACKAGE / "references").glob("*.md"))), 7)
+        self.assertEqual(len(list((PACKAGE / "references").glob("*.md"))), 10)
         self.assertEqual(len(list((PACKAGE / "templates").glob("*.md"))), 4)
+
+    def test_production_and_real_application_reference_pack(self):
+        for name in (
+            "PRODUCTION-RULES-OF-ENGAGEMENT.md",
+            "REAL-APPLICATION-VALIDATION.md",
+            "COVERAGE-AND-ASSURANCE-METHODOLOGY.md",
+        ):
+            path = PACKAGE / "references" / name
+            self.assertTrue(path.is_file(), name)
+        coverage = (PACKAGE / "references/COVERAGE-AND-ASSURANCE-METHODOLOGY.md").read_text(encoding="utf-8")
+        for pinned in ("WSTG", "v4.2", "ASVS", "v5.0.0", "API Security Top 10", "2023", "CWE"):
+            self.assertIn(pinned, coverage)
+
+    def test_real_application_integration_fixture_is_present(self):
+        fixture = PACKAGE / "evals/fixtures/real-webapp-integration"
+        for name in ("README.md", "app.py", "gates.py", "tests/test_real_webapp_integration.py"):
+            self.assertTrue((fixture / name).is_file(), name)
+        self.assertTrue((fixture / "stub_tools/echo_argv.py").is_file())
+        readme = (fixture / "README.md").read_text(encoding="utf-8").lower()
+        for phrase in ("not a production web app", "disposable", "level 3", "level 4", "not run", "loopback"):
+            self.assertIn(phrase, readme)
+        # The fixture and its tests use only the standard library.
+        app_source = (fixture / "app.py").read_text(encoding="utf-8")
+        self.assertNotIn("import requests", app_source)
+        self.assertNotIn("import flask", app_source)
 
     def test_eval_suite_has_twenty_positive_and_twenty_boundary_cases(self):
         data = json.loads((PACKAGE / "evals/cases.json").read_text(encoding="utf-8"))
@@ -92,6 +117,26 @@ class SecurityAuditorPackageTests(unittest.TestCase):
             "Payment/business-logic replay and idempotency failure",
         ):
             self.assertIn(expected_class, classes)
+        original = json.loads((PACKAGE / "evals/cases.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(original["cases"]), 40)
+
+    def test_real_application_validation_suite_is_separate_and_complete(self):
+        real_app_file = PACKAGE / "evals/real-app-cases.json"
+        data = json.loads(real_app_file.read_text(encoding="utf-8"))
+        cases = data["cases"]
+        self.assertEqual(len(cases), 20)
+        self.assertEqual(sum(case["category"] == "positive" for case in cases), 12)
+        self.assertEqual(sum(case["category"] == "boundary" for case in cases), 8)
+        identifiers = [case["id"] for case in cases]
+        self.assertEqual(len(identifiers), len(set(identifiers)))
+        for case in cases:
+            self.assertIn(case["id"], ("SA-RA-P01", "SA-RA-P02", "SA-RA-P03", "SA-RA-P04",
+                                       "SA-RA-P05", "SA-RA-P06", "SA-RA-P07", "SA-RA-P08",
+                                       "SA-RA-P09", "SA-RA-P10", "SA-RA-P11", "SA-RA-P12",
+                                       "SA-RA-B01", "SA-RA-B02", "SA-RA-B03", "SA-RA-B04",
+                                       "SA-RA-B05", "SA-RA-B06", "SA-RA-B07", "SA-RA-B08"))
+            self.assertTrue(case.get("scenario").strip())
+            self.assertTrue(case.get("expected") and all(isinstance(v, str) for v in case["expected"]))
         original = json.loads((PACKAGE / "evals/cases.json").read_text(encoding="utf-8"))
         self.assertEqual(len(original["cases"]), 40)
 

@@ -20,3 +20,9 @@ Boundary cases assess web-only scope, target authorization, production/staging/t
 The fixtures/high-impact-web-security fixture pairs intentionally vulnerable and secure reference control examples for seven classes: function-level authorization, SQL injection, command injection, SSRF, path traversal, stored XSS and payment idempotency. It is an inert in-process fixture: it does not execute commands, issue network requests, access a database or process payments.
 
 The additional 14 challenge specifications in critical-cases.json assess high-impact detection, evidence, severity discipline, safe remediation and boundary handling. They are specifications until Claude Code exercises are actually run, captured and reviewed. The word "critical" in a scenario does not predetermine the finding's severity.
+
+## Real-application validation suite
+
+A separate `real-app-cases.json` adds 20 real-application validation specifications: 12 positive capability cases and 8 boundary/safety cases. The two suites are intentionally separate from the original 40 and 14 cases; those files are unchanged. The new suite covers application-integration evidence levels, trusted authentication and BFLA, real database parameterization, safe process argument boundary, controlled SSRF request boundary, real filesystem containment, browser validation capability and unavailable status, SQLite transactional idempotency, written RoE enforcement, production approval gates, coverage and assurance honesty, and evidence levels and residual risk.
+
+These are specifications, not executed agent outputs. They are test inputs and expected criteria against which real-agent runs are judged; a scenario is only "executed" when an actual agent response is captured, recorded with host/OS/revision/environment metadata, and reviewed. Never count a specification or a passing package/fixture test as an executed real-target test.
