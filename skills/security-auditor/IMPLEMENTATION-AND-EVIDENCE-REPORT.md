@@ -94,3 +94,16 @@ The first workflow attempt was blocked by a Python 3.13 macOS job cancellation b
 This provides remote Required CI evidence for the Security Auditor implementation commit. It does not extend the assurance claims beyond the disposable synthetic fixture or change the explicit limitations above: browser execution NOT RUN; no staging, production, external or third-party target tested; and no absolute security guarantee.
 
 The owner-requested acceptance close-out is recorded in `docs/security-auditor-acceptance.md`. Security Auditor is **COMPLETE / FROZEN** for this cycle; the remaining Skills stay outside the active scope.
+
+
+## CI infrastructure remediation — 2026-12-15
+
+The follow-up validation run on documentation commit `d2ae25323c8cc6582fb0af51b49882f65f6b8de9` completed with the Ubuntu/Windows validation jobs and Mermaid rendering successful, but the macOS hosted job was cancelled before runner assignment or execution. No macOS test step ran and no usable job log was produced. The Required CI gate correctly failed with matrix result `abandoned`; this is not evidence of a macOS code/test failure.
+
+The scheduling symptom matches the open [actions/runner#4833](https://github.com/actions/runner/issues/4833) report. To keep this remediation bounded and not weaken acceptance:
+- the Ubuntu/Windows matrix remains intact;
+- Python 3.13 macOS validation is split into a dedicated job on the documented public runner label `macos-26-intel`;
+- concurrency no longer cancels an in-progress validation workflow;
+- Required CI gate separately requires Ubuntu/Windows matrix, macOS, and Mermaid success.
+
+Only `.github/workflows/validate.yml` and these acceptance/evidence records are in the CI remediation scope. The Security Auditor implementation, its 40-case and 14-case evaluation specifications, its 20-case real-app specification, and the shared 57-scenario suite are not being changed. The Skill stays IN PROGRESS only for this CI remediation until the corrected workflow passes on the branch head.

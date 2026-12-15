@@ -1,9 +1,9 @@
 # Security Auditor — Acceptance Record
 
-**Status:** COMPLETE / FROZEN  
+**Status:** IN PROGRESS — CI REMEDIATION  
 **Scope:** Websites and web applications only. Native Android/iOS, desktop software, and unrelated infrastructure/network penetration testing are excluded.  
 **Intended users:** AI-assisted/vibe coders, human developers, and teams maintaining mixed-origin web application code.  
-**Active Skill:** None. Security Auditor is COMPLETE / FROZEN; all previously completed Skills remain frozen and the remaining Skills are untouched.
+**Active Skill:** Security Auditor (CI infrastructure remediation only). Its capability scope and package tests remain frozen; all other Skills remain frozen and untouched.
 
 ## Package contents
 - Canonical `SKILL.md` with five mission modes, action gates, a six-level evidence model, pinned-standards coverage-matrix requirement, scope, safety rules and acceptance criteria.
@@ -91,7 +91,7 @@ The final acceptance review confirms the package-level scope, documentation, saf
 
 ### Freeze boundary
 
-Security Auditor is now **COMPLETE / FROZEN** for this development cycle. Do not make routine feature, scope, wording or refactor changes while another Skill is active. Reopen it only for a reproducible critical defect, a security/safety correction, or a CI regression, with the change kept narrowly scoped and separately validated.
+Security Auditor was marked **COMPLETE / FROZEN** after Run #367. It is temporarily reopened only to correct the macOS hosted-runner scheduling and Required CI gate presentation. No capability, finding logic, fixtures, evaluation cases or test expectations are being reopened.
 
 ### Evidence limitations retained
 
@@ -100,3 +100,18 @@ This acceptance is for the Security Auditor Skill package and its tested fixture
 ### Repository / pull-request state
 
 Pull Request [#1](https://github.com/mr3L4ck/open-webcraft-toolkit/pull/1) remains **OPEN / DRAFT / NOT MERGED**. The Skill's frozen acceptance status does not merge the PR or change the base branch.
+
+
+## CI infrastructure remediation — 2026-12-15
+
+The follow-up CI run for documentation commit `d2ae25323c8cc6582fb0af51b49882f65f6b8de9` completed with the Ubuntu/Windows jobs and Mermaid rendering successful, but the macOS hosted job was cancelled before runner assignment or execution. It had no executed steps or usable job log; the Required CI gate correctly failed because the validation matrix was `abandoned`. This was a hosted-runner provisioning failure, not a macOS test assertion failure.
+
+The symptom matches the open GitHub Actions runner report [actions/runner#4833](https://github.com/actions/runner/issues/4833), which documents hosted macOS jobs remaining queued without a runner and being cancelled after approximately 15 minutes. GitHub's hosted-runner documentation also notes that macOS jobs can take longer to start during periods of high demand.
+
+The workflow is being corrected without weakening the gate:
+- Ubuntu/Windows Python matrix remains required.
+- macOS Python 3.13 is an independently visible job using the documented `macos-26-intel` public-hosted runner label, rather than being hidden inside the generic matrix.
+- In-progress workflow runs are not cancelled by a newer run in the same concurrency group.
+- Required CI gate explicitly requires Ubuntu/Windows matrix, macOS and Mermaid results to each equal `success`; `cancelled`, `abandoned`, `skipped` or any failure cannot pass.
+
+Security Auditor remains temporarily **IN PROGRESS — CI REMEDIATION** until the corrected workflow passes on the current branch head. No Security Auditor capability code, package tests, the 40-case suite, the 14-case high-impact suite, the 20-case real-app specification, or shared 57-scenario suite is being modified. Other Skills remain frozen.
