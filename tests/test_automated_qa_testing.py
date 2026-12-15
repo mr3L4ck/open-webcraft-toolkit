@@ -1,8 +1,8 @@
 """QA package, safety, evaluation, and loopback-fixture regression tests."""
 import json
+import importlib.util
 from pathlib import Path
 import re
-import sys
 import threading
 import unittest
 from urllib.error import HTTPError
@@ -11,8 +11,10 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "skills" / "automated-qa-testing"
 FIXTURE = PACKAGE / "evals" / "fixtures" / "synthetic-booking-app"
-sys.path.insert(0, str(FIXTURE))
-from app import create_server
+spec = importlib.util.spec_from_file_location("_owct_automated_qa_fixture_app", FIXTURE / "app.py")
+fixture_app = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fixture_app)
+create_server = fixture_app.create_server
 
 class AutomatedQAPackageTests(unittest.TestCase):
     def test_skill_contract_and_engine_policy(self):
@@ -22,7 +24,7 @@ class AutomatedQAPackageTests(unittest.TestCase):
                        "Existing Application QA Audit", "Greenfield QA Strategy",
                        "Feature Acceptance & Regression Design", "Test Automation & Execution",
                        "Failure & Flakiness Triage", "CI & Release Quality Assurance",
-                       "Playwright", "Cypress", "Vitest", "native runner",
+                       "Playwright", "Cypress", "Vitest", "native project runners",
                        "PASS", "FAIL", "BLOCKED", "NOT RUN", "SKIPPED", "FLAKY"):
             with self.subTest(phrase=phrase): self.assertIn(phrase.casefold(), content.casefold())
     def test_linked_resources_exist(self):
