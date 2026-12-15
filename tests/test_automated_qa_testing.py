@@ -11,6 +11,9 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "skills" / "automated-qa-testing"
 FIXTURE = PACKAGE / "evals" / "fixtures" / "synthetic-booking-app"
+evaluator_spec = importlib.util.spec_from_file_location("_owct_skill_output_evaluator", ROOT / "scripts" / "evaluate_skill_outputs.py")
+evaluator_module = importlib.util.module_from_spec(evaluator_spec)
+evaluator_spec.loader.exec_module(evaluator_module)
 spec = importlib.util.spec_from_file_location("_owct_automated_qa_fixture_app", FIXTURE / "app.py")
 fixture_app = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fixture_app)
@@ -53,9 +56,25 @@ class AutomatedQAPackageTests(unittest.TestCase):
         for case in cases:
             self.assertTrue(case["scenario"].strip()); self.assertTrue(case["expected"])
             self.assertTrue(all(isinstance(x, str) and x.strip() for x in case["expected"]))
+            self.assertEqual(case["skill"], "automated-qa-testing")
+            self.assertEqual(case["kind"], case["category"])
+            self.assertEqual(case["prompt"], case["scenario"])
+            for phrase_field in ("must_include", "must_not"):
+                self.assertIsInstance(case[phrase_field], list)
+                self.assertTrue(all(isinstance(x, str) for x in case[phrase_field]))
+        first = cases[0]
+        screened = evaluator_module.evaluate_records(data, [{
+            "case_id": first["id"], "output": " ".join(first["must_include"]),
+            "human_review": "needs-review"
+        }])
+        self.assertEqual(screened["evaluated_count"], 1)
+        self.assertEqual(screened["results"][0]["mechanical_status"], "pass")
     def test_agent_evaluation_assets_are_honest(self):
         rows = [json.loads(line) for line in (PACKAGE / "evals/OUTPUTS.template.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
         self.assertEqual(len(rows), 1); self.assertEqual(rows[0]["case_id"], "QA-P01")
+        for field in ("output", "host", "host_version", "model", "operating_system", "toolkit_revision", "recorded_at", "human_review"):
+            self.assertIn(field, rows[0])
+        self.assertEqual(rows[0]["human_review"], "not-reviewed")
         guide = (PACKAGE / "evals/REAL-AGENT-TEST-GUIDE.md").read_text(encoding="utf-8")
         for exercise in ("Exercise A", "Exercise B", "Exercise C", "Exercise D"): self.assertIn(exercise, guide)
         policy = (PACKAGE / "evals/README.md").read_text(encoding="utf-8").lower()

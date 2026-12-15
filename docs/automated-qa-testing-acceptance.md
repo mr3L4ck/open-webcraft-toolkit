@@ -51,7 +51,7 @@ PASS means the exact check completed and intended assertions passed. FAIL means 
 
 - Five references: discovery/risk; test layers/adapters; API/browser; deterministic data/failure triage; visual/accessibility/CI/release.
 - Five templates: strategy; test matrix; environment authorization; failure triage; execution report.
-- 24 package-local eval cases (12 positive, 12 boundary), with guide and blank JSONL output template. These are scenario definitions, not executed agent outputs.
+- 24 package-local eval cases (12 positive, 12 boundary) compatible with the existing OWCT Output Evaluator (`must_include` / `must_not`), with a Claude Code exercise guide and JSONL output template. These are scenario definitions, not executed agent outputs.
 - Disposable Python-standard-library booking app: loopback-only, in-memory synthetic data, local UI/API, tenant isolation, validation and idempotency; no outbound services.
 - Dedicated tests for package contracts/resources/eval balance and live loopback HTTP behavior.
 
