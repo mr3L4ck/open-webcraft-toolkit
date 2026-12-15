@@ -133,7 +133,10 @@ The latest branch-head CI at `66b087fe979eea864d7aad94d80a5b4bdc288b88` complete
 
 ### Current active Skill
 
-- **Active Skill:** `automated-qa-testing` (sequential order 5).
+- **Active Skill:** `automated-qa-testing` (sequential order 5) — architecture agreed; implementation and evidence review underway.
+- **Engine policy:** existing project runner first; Vitest for suitable JS/TS unit/component work; Playwright preferred for new suitable browser E2E; Cypress first-class alternative; other stacks use configured native test-runner adapters.
+- **Initial package build:** canonical workflow, five reference playbooks, five templates, 24 package-local eval cases, a loopback-only Python synthetic booking app, and dedicated API/package tests are being added. These are not accepted until repository validators and CI pass.
+- **Evidence limits:** package/fixture tests are not Claude Code real-agent exercises; four real-agent reviews remain pending. No Playwright/Cypress runtime PASS, external-app certification, or untested-host behavior is claimed.
 - **Starting revision:** `66b087fe979eea864d7aad94d80a5b4bdc288b88`.
 - **Starting canonical SKILL SHA-256 blob:** `4109997aea0dbe00e6d489344c03fc32664e3855`.
 - **Acceptance plan:** `docs/automated-qa-testing-acceptance.md`.
@@ -143,7 +146,7 @@ The latest branch-head CI at `66b087fe979eea864d7aad94d80a5b4bdc288b88` complete
 
 ### Freeze protocol and evidence boundaries
 
-The one-skill-at-a-time protocol above remains mandatory: complete the acceptance plan before changing canonical instructions; preserve other Skill packages and the shared 57-case baseline; run focused and full Required CI; capture realistic positive/boundary execution evidence; and freeze only after all gates are verified.
+The one-skill-at-a-time protocol above remains mandatory: preserve other Skill packages and the shared 57-case baseline; run focused and full Required CI; capture positive/boundary evaluation and Claude Code real-agent evidence; and freeze only after every gate is verified.
 
 All six agent hosts remain supported targets under the portable package/installer conventions. Real-agent behavioural evaluation remains centralized on the owner's Claude Code environment. Do not claim runtime PASS for an untested host. Test websites and web applications only; native Android/iOS and unrelated desktop software remain out of scope.
 
