@@ -1,9 +1,9 @@
 # Security Auditor — Acceptance Record
 
-**Status:** IN PROGRESS — CI REMEDIATION  
+**Status:** COMPLETE / FROZEN  
 **Scope:** Websites and web applications only. Native Android/iOS, desktop software, and unrelated infrastructure/network penetration testing are excluded.  
 **Intended users:** AI-assisted/vibe coders, human developers, and teams maintaining mixed-origin web application code.  
-**Active Skill:** Security Auditor (CI infrastructure remediation only). Its capability scope and package tests remain frozen; all other Skills remain frozen and untouched.
+**Active Skill:** None. Security Auditor is COMPLETE / FROZEN; all previously completed Skills remain frozen and all remaining Skills are untouched.
 
 ## Package contents
 - Canonical `SKILL.md` with five mission modes, action gates, a six-level evidence model, pinned-standards coverage-matrix requirement, scope, safety rules and acceptance criteria.
@@ -91,7 +91,7 @@ The final acceptance review confirms the package-level scope, documentation, saf
 
 ### Freeze boundary
 
-Security Auditor was marked **COMPLETE / FROZEN** after Run #367. It is temporarily reopened only to correct the macOS hosted-runner scheduling and Required CI gate presentation. No capability, finding logic, fixtures, evaluation cases or test expectations are being reopened.
+Security Auditor's capability work is complete. It was temporarily reopened only to correct macOS hosted-runner scheduling and Required CI gate wiring. That infrastructure-only remediation has now passed its full required validation; the Skill is frozen again.
 
 ### Evidence limitations retained
 
@@ -115,3 +115,34 @@ The workflow is being corrected without weakening the gate:
 - Required CI gate explicitly requires Ubuntu/Windows matrix, macOS and Mermaid results to each equal `success`; `cancelled`, `abandoned`, `skipped` or any failure cannot pass.
 
 Security Auditor remains temporarily **IN PROGRESS — CI REMEDIATION** until the corrected workflow passes on the current branch head. No Security Auditor capability code, package tests, the 40-case suite, the 14-case high-impact suite, the 20-case real-app specification, or shared 57-scenario suite is being modified. Other Skills remain frozen.
+
+
+## Final CI remediation acceptance — 2026-12-15
+
+**Final status:** COMPLETE / FROZEN  
+**CI remediation commit:** `172daf3b51f175e6d4d1065c8c869006d3f7ce8a`  
+**GitHub Actions:** [Run #369](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/49662383804) — **SUCCESS**  
+**Branch:** `feat/universal-skill-manager-v0.3`
+
+The CI repair was limited to `.github/workflows/validate.yml` and the acceptance/evidence documentation. The macOS Python 3.13 test was separated as a dedicated job using GitHub's documented `macos-26-intel` hosted runner label. Workflow concurrency no longer cancels an in-progress validation run. The Required CI gate independently requires all three results to equal `success`: Ubuntu/Windows matrix, macOS, and Mermaid rendering.
+
+Run #369 completed all 11 jobs successfully:
+- Python 3.11, 3.12, 3.13 and 3.14 on Ubuntu — 4/4 success.
+- Python 3.11, 3.12, 3.13 and 3.14 on Windows — 4/4 success.
+- Python 3.13 on `macos-26-intel` — success; runner was allocated and all validation steps completed.
+- Mermaid diagram rendering — success.
+- Required CI gate — success.
+
+The successful macOS run executed the same package validation, shared evaluation-fixture validation, Architecture Diagrams focused tests, output-evaluator focused tests, complete unit test suite, Skill Manager CLI, Orchestrator CLI, evaluation CLI and Python syntax checks as the other platforms.
+
+### Final freeze boundary
+
+Security Auditor is **COMPLETE / FROZEN** again. No further routine modifications are permitted while another Skill is active. Reopen only for a reproducible critical defect, security/safety correction, or CI regression, with narrowly scoped changes and separate validation.
+
+The original 40-case Security Auditor suite, 14-case high-impact challenge specifications, 20-case real-application specifications, shared 57-scenario suite, and other Skill packages were not modified by the CI remediation. No other Skill was activated.
+
+### Assurance limitations remain unchanged
+
+This acceptance certifies the Skill package, its local synthetic fixtures, and repository CI—not the security of an external website. Browser execution remains **NOT RUN**; no staging, production, external or third-party website was audited; and no absolute security guarantee is made. Runtime behavioral tests are not claimed for hosts other than Claude Code.
+
+Pull Request [#1](https://github.com/mr3L4ck/open-webcraft-toolkit/pull/1) remains OPEN / DRAFT / NOT MERGED. No merge was performed.

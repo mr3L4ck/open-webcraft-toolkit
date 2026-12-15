@@ -107,3 +107,17 @@ The scheduling symptom matches the open [actions/runner#4833](https://github.com
 - Required CI gate separately requires Ubuntu/Windows matrix, macOS, and Mermaid success.
 
 Only `.github/workflows/validate.yml` and these acceptance/evidence records are in the CI remediation scope. The Security Auditor implementation, its 40-case and 14-case evaluation specifications, its 20-case real-app specification, and the shared 57-scenario suite are not being changed. The Skill stays IN PROGRESS only for this CI remediation until the corrected workflow passes on the branch head.
+
+
+## Final CI remediation and re-freeze — 2026-12-15
+
+**CI remediation commit:** `172daf3b51f175e6d4d1065c8c869006d3f7ce8a`  
+**GitHub Actions Run #369:** [SUCCESS](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/runs/49662383804) — all 11 jobs passed.
+
+The earlier macOS hosted-runner job had been cancelled before runner assignment, which caused the Required CI gate to fail with matrix result `abandoned`. This was a runner scheduling failure, not a macOS test failure. The workflow was repaired by isolating macOS Python 3.13 on GitHub's documented `macos-26-intel` label, preventing automatic cancellation of in-progress validation runs, and making the required gate explicitly depend on and check the Ubuntu/Windows matrix, macOS job and Mermaid render job.
+
+Run #369 allocated the macOS runner successfully. All macOS validation steps passed, including package validation, shared evaluation fixture validation, Architecture Diagrams tests, output-evaluator tests, the full unittest suite, Skill Manager/Orchestrator/evaluation CLIs and Python syntax validation. All Ubuntu/Windows matrix jobs, Mermaid rendering and Required CI gate also passed. Final result: **11/11 jobs successful**.
+
+The remediation changed only `.github/workflows/validate.yml` and these acceptance/evidence records. Security Auditor implementation logic, package tests and its 40-case, 14-case and 20-case evaluation specifications were not modified. The shared 57-scenario suite and all other Skill packages were unchanged. Security Auditor is **COMPLETE / FROZEN** again; all remaining Skills stay outside the active scope.
+
+Evidence limitations are unchanged: browser execution NOT RUN; no staging, production, external or third-party target tested; the local fixture only establishes its own tested invariants; and no absolute security guarantee is made.
