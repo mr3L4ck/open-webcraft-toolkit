@@ -1,6 +1,6 @@
 # Automated QA Testing — Development Specification & Acceptance
 
-**Status:** IMPLEMENTATION PRESENT — base package CI PASS; latest evaluator-CLI regression extension awaiting its own CI run; real-agent evidence pending
+**Status:** IMPLEMENTATION AND REPOSITORY CI PASS — real-agent acceptance pending
 **Sequential order:** 5 | **Active Skill:** automated-qa-testing only
 **Branch:** feat/universal-skill-manager-v0.3
 **Starting revision:** 66b087fe979eea864d7aad94d80a5b4bdc288b88
@@ -79,9 +79,10 @@ Do not modify Project Memory, Architecture Diagrams, Database & Backend Architec
 
 ## Latest repository CI evidence
 
-- Last fully CI-verified package revision: `d1f88d4a0232762fe9f551b4bfd86c681305d7aa`. A further evaluator-CLI integration regression was added afterward; this follow-up revision must receive a fresh CI run before its own PASS is claimed.
-- GitHub Actions workflow run #374 completed successfully, including all 8 Ubuntu/Windows Python matrix jobs, Python 3.13 macOS, Mermaid rendering and the Required CI gate.
-- Linux full unit suite: 198 tests passed.
+- Final repository-verified implementation revision: `ebee0790f69c30cdeb6a632314ec4f6c7593ace7`.
+- GitHub Actions workflow run #375 completed successfully on `ebee0790f69c30cdeb6a632314ec4f6c7593ace7`, including all 8 Ubuntu/Windows Python matrix jobs, Python 3.13 macOS, Mermaid rendering and the Required CI gate (11/11 checks successful).
+- Linux full unit suite: 199 tests passed, including the package-specific evaluator CLI integration test.
+- Package-local evaluation scenarios were accepted by the existing Output Evaluator CLI; the automated phrase screen remains a mechanical aid only and does not replace real-agent execution or human semantic review.
 - Repository skill validator: 18 Skills passed; shared eval validator: 57 scenarios across 18 Skills passed.
 - This is repository/package evidence, not completion of the four Claude Code real-agent exercises or browser E2E against an external application.
 
