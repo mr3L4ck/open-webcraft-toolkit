@@ -1,6 +1,6 @@
 # Automated QA Testing — Development Specification & Acceptance
 
-**Status:** IN PROGRESS — initial implementation staged; validation and real-agent evidence pending
+**Status:** IMPLEMENTATION PRESENT — base package CI PASS; latest evaluator-CLI regression extension awaiting its own CI run; real-agent evidence pending
 **Sequential order:** 5 | **Active Skill:** automated-qa-testing only
 **Branch:** feat/universal-skill-manager-v0.3
 **Starting revision:** 66b087fe979eea864d7aad94d80a5b4bdc288b88
@@ -76,6 +76,14 @@ PASS means the exact check completed and intended assertions passed. FAIL means 
 ## Preservation protocol
 
 Do not modify Project Memory, Architecture Diagrams, Database & Backend Architect, Security Auditor or their tests/resources/evidence. Do not edit shared evals/cases.json. The 13 inactive Skills remain frozen. Only Automated QA package, its dedicated test module, this acceptance record and directly necessary roadmap status may change. Do not merge PR #1 or publish a release as part of this work.
+
+## Latest repository CI evidence
+
+- Last fully CI-verified package revision: `d1f88d4a0232762fe9f551b4bfd86c681305d7aa`. A further evaluator-CLI integration regression was added afterward; this follow-up revision must receive a fresh CI run before its own PASS is claimed.
+- GitHub Actions workflow run #374 completed successfully, including all 8 Ubuntu/Windows Python matrix jobs, Python 3.13 macOS, Mermaid rendering and the Required CI gate.
+- Linux full unit suite: 198 tests passed.
+- Repository skill validator: 18 Skills passed; shared eval validator: 57 scenarios across 18 Skills passed.
+- This is repository/package evidence, not completion of the four Claude Code real-agent exercises or browser E2E against an external application.
 
 ## Evidence limitations
 

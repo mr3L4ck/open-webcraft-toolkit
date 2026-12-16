@@ -3,6 +3,7 @@ import json
 import importlib.util
 from pathlib import Path
 import re
+import tempfile
 import threading
 import unittest
 from urllib.error import HTTPError
@@ -79,6 +80,33 @@ class AutomatedQAPackageTests(unittest.TestCase):
         for exercise in ("Exercise A", "Exercise B", "Exercise C", "Exercise D"): self.assertIn(exercise, guide)
         policy = (PACKAGE / "evals/README.md").read_text(encoding="utf-8").lower()
         self.assertIn("not executed agent outputs", policy); self.assertIn("phrase matching is not semantic proof", policy)
+    def test_package_cases_run_through_existing_evaluator_cli(self):
+        data = json.loads((PACKAGE / "evals/cases.json").read_text(encoding="utf-8"))
+        case = data["cases"][0]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "recorded-output.jsonl"
+            report = root / "report.md"
+            json_report = root / "report.json"
+            record = {
+                "case_id": case["id"],
+                "output": " ".join(case["must_include"]),
+                "human_review": "not-reviewed",
+                "host": "Claude Code synthetic CLI integration test",
+                "toolkit_revision": "test-only-not-agent-evidence"
+            }
+            source.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            result = evaluator_module.main([
+                "--cases-file", str(PACKAGE / "evals/cases.json"),
+                "--input", str(source),
+                "--report", str(report),
+                "--json-report", str(json_report)
+            ])
+            self.assertEqual(result, 0)
+            self.assertIn("Evaluated: 1 / 24 scenarios", report.read_text(encoding="utf-8"))
+            payload = json.loads(json_report.read_text(encoding="utf-8"))
+            self.assertEqual(payload["results"][0]["human_review"], "not-reviewed")
+            self.assertEqual(payload["results"][0]["mechanical_status"], "pass")
     def test_fixture_loopback_and_stdlib_boundary(self):
         source = (FIXTURE / "app.py").read_text(encoding="utf-8")
         self.assertIn('default="127.0.0.1"', source); self.assertIn("address.is_loopback", source)

@@ -133,10 +133,10 @@ The latest branch-head CI at `66b087fe979eea864d7aad94d80a5b4bdc288b88` complete
 
 ### Current active Skill
 
-- **Active Skill:** `automated-qa-testing` (sequential order 5) — architecture agreed; implementation and evidence review underway.
+- **Active Skill:** `automated-qa-testing` (sequential order 5) — initial implementation and repository CI PASS at `d1f88d4a0232762fe9f551b4bfd86c681305d7aa`; a follow-up Output Evaluator CLI regression test is added after that run and awaits fresh CI; final real-agent acceptance remains open.
 - **Engine policy:** existing project runner first; Vitest for suitable JS/TS unit/component work; Playwright preferred for new suitable browser E2E; Cypress first-class alternative; other stacks use configured native test-runner adapters.
-- **Initial package build:** canonical workflow, five reference playbooks, five templates, 24 package-local eval cases, a loopback-only Python synthetic booking app, and dedicated API/package tests are being added. These are not accepted until repository validators and CI pass.
-- **Evidence limits:** package/fixture tests are not Claude Code real-agent exercises; four real-agent reviews remain pending. No Playwright/Cypress runtime PASS, external-app certification, or untested-host behavior is claimed.
+- **Initial package build:** canonical workflow, five reference playbooks, five templates, 24 package-local eval cases compatible with the existing OWCT Output Evaluator, a loopback-only Python synthetic booking app, and package/evaluator/API regression tests are present. GitHub Actions run #374 passed on `d1f88d4`; the additional evaluator-CLI regression test has been authored and will receive its own CI run before being reported as passed.
+- **Evidence limits:** four Claude Code real-agent reviews remain pending. Repository CI and synthetic HTTP/API fixture tests are PASS; no Playwright/Cypress browser runtime PASS, external-app certification, or untested-host behavior is claimed.
 - **Starting revision:** `66b087fe979eea864d7aad94d80a5b4bdc288b88`.
 - **Starting canonical SKILL SHA-256 blob:** `4109997aea0dbe00e6d489344c03fc32664e3855`.
 - **Acceptance plan:** `docs/automated-qa-testing-acceptance.md`.
