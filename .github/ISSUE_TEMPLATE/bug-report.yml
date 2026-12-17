@@ -1,0 +1,34 @@
+name: Report a problem
+description: Report confusing instructions, a broken script, or unexpected behavior.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please remove secrets, personal data, tokens, and private project information before submitting."
+  - type: textarea
+    id: issue
+    attributes:
+      label: What happened?
+      description: Explain in plain language.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: List steps, or paste a minimal synthetic example.
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: Agent / operating system / Python version (if known)
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: false

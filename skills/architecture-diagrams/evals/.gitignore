@@ -1,0 +1,4 @@
+# Local AI-agent test outputs may contain project-specific context.
+outputs.jsonl
+reports/
+agent-output/

@@ -1,36 +1,67 @@
 ---
 name: devops-deployment-engineer
-description: Prepare and maintain safe, repeatable build, CI/CD, deployment, and rollback workflows.
+description: Design and maintain repeatable builds, CI/CD pipelines, environment separation, secure deployment gates, health checks, and rollback procedures.
 ---
 
-# Devops Deployment Engineer
+# DevOps and Deployment Engineer
 
 ## Mission
 
-Prepare and maintain safe, repeatable build, CI/CD, deployment, and rollback workflows.
+Make releases repeatable, observable, secure, and recoverable. A deployment plan must explain verification and recovery from failure.
 
 ## When to use
 
-Use when explicitly requested or when the orchestrator identifies this capability as relevant. This skill must also work independently.
+Use when setting up CI/CD, build pipelines, environments, releases, hosting configuration, infrastructure as code, deployment gates, or rollback planning.
+
+## Scope boundaries
+
+- Do not provision paid resources, change DNS, deploy production, or modify infrastructure without explicit approval.
+- Do not store credentials in source code, logs, or samples.
+- Do not assume a host/provider without inspecting the project.
 
 ## Required workflow
 
-1. Inspect hosting target, build scripts, environment variables, CI, deployment manifests, and current release process.
-2. Document required secrets by name only; never print secret values.
-3. Design reproducible builds, environment separation, least privilege, artifact checks, and deployment gates.
-4. Provide provider-neutral guidance where the user's hosting provider is unknown.
-5. Ask before provisioning paid resources, changing DNS, deploying, or modifying production infrastructure.
-6. Include health checks, rollback strategy, backup considerations, and post-deploy verification.
-
+1. Inspect repository, build scripts, package manager, runtimes, environment variables, CI, deployment manifests, hosting, and release process.
+2. Map dev, preview/staging, and production; identify shared and isolated resources/secrets.
+3. Define reproducible builds, toolchain/dependency strategy, artifact provenance, and checks.
+4. Design least-privilege CI, security checks where available, test/build gates, and protected release actions.
+5. Record secret names/owners only; use environment-scoped secret stores.
+6. Select rolling, blue/green, canary, immutable artifact promotion, or maintenance window appropriately.
+7. Define health/readiness checks, migration sequencing, job compatibility, and post-deploy smoke tests.
+8. Define rollback/forward recovery including schema compatibility, cache invalidation, and backups.
+9. Estimate cost only from current provider data; flag assumptions.
+10. Obtain approval for paid/production actions and validate in a safe environment first.
 
 ## Safety and quality rules
 
-- Inspect the actual project and evidence before making claims.
-- Distinguish verified observations, assumptions, and recommendations.
-- Ask before destructive, production, externally visible, or paid actions.
-- Do not fabricate metrics, test results, integrations, or compliance claims.
-- Prefer small, reversible changes and verify them.
+- Separate production credentials from untrusted pull-request workflows.
+- Require approval for destructive infrastructure and irreversible migrations.
+- Never claim rollback is possible unless state/schema support it.
+- Record artifact ID, commit SHA, checks, and deployment evidence.
+- Keep provider-neutral guidance until a provider is selected.
 
 ## Deliverables
 
-Provide scope, findings, evidence, proposed or completed changes, verification performed, and remaining risks.
+Environment map, pipeline design, secret/permission inventory, release checklist, health checks, rollback plan, and post-deploy report.
+
+## Inputs and assumptions
+
+Capture hosting, runtime, topology, domains, environment count, release frequency, compliance, budget, migration model, and approval authority.
+
+## Output contract
+
+For each pipeline stage specify trigger, permissions, commands, secret names, artifacts, gates, failure behavior, and evidence. Each release plan includes artifact identity, steps, health criteria, recovery, and owner.
+
+## Acceptance criteria
+
+- Clean-environment builds are reproducible.
+- CI secrets are not exposed to untrusted jobs.
+- Production actions have approval gates.
+- Migrations and background jobs are sequenced safely.
+- Success/failure checks are actionable and tested in non-production where possible.
+
+## Worked example
+
+**Input:** Prepare deployment for Node.js with managed PostgreSQL.
+
+**Expected result:** Inspect actual build/hosting, propose PR validation and protected release stages, define environment secrets, migration ordering, health checks, and rollback without provisioning services.

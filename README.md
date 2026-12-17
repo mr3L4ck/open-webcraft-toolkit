@@ -1,86 +1,144 @@
 # Open WebCraft Toolkit
 
-**A modular, open-source AI skills + automation toolkit for improving, auditing, and documenting websites and web applications.**
+**A free, open-source, provider-neutral toolkit of reusable AI skills and local automation for the complete website and web-app lifecycle.**
 
-> Status: early scaffold (`0.2.0`). Skills provide guidance and workflows; automation scripts perform limited, local checks. No tool can guarantee that a website is bug-free, secure, or impossible to copy.
+[![Validate toolkit](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/workflows/validate.yml/badge.svg)](https://github.com/mr3L4ck/open-webcraft-toolkit/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Skills: 18](https://img.shields.io/badge/Skills-18-0ea5a4.svg)](skills/README.md)
+[![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776ab.svg)](https://www.python.org/)
 
-## Core capabilities (18 skills)
+ > **Project status:** v0.3.0 preview. Includes 18 canonical skills, a safe installer, multi-skill plan generation, workflow tracking, and recorded-output review. One-prompt repository bootstrap, autonomous orchestration, and complete runtime proof across all six hosts are not yet implemented. See the [product vision and release requirements](docs/product-vision.md).
 
-1. **AI Humanizer** — review UI quality, remove generic patterns, and improve usability without blindly rewriting the product.
-2. **Security Auditor** — run safe, local checks and guide a permission-based security review.
-3. **Brand Identity** — develop distinctive visual identity concepts and implementation guidance.
-4. **Product Naming** — generate and screen names; domain and trademark checks require current external sources.
-5. **Competitor Intelligence** — analyze public product information and authentic customer feedback with source tracking.
-6. **IP Protection Advisor** — identify exposed secrets and recommend server-side protection; browser-delivered code cannot be made fully secret.
-7. **Architecture Diagrams** — create Mermaid diagrams from verified project structure and requirements.
-8. **Project Memory** — maintain portable, human-readable project context and decision records.
-9. **UX & Accessibility Auditor** — usability, keyboard, semantic, and WCAG-oriented review.
-10. **Automated QA & Testing** — risk-based unit, integration, end-to-end, and regression testing.
-11. **SEO & GEO Optimizer** — technical SEO, structured data, indexing, and discoverability.
-12. **Performance Optimizer** — Core Web Vitals, bundle, rendering, and asset optimization.
-13. **Database & Backend Architect** — schemas, APIs, migrations, indexing, and data access.
-14. **DevOps & Deployment Engineer** — CI/CD, environments, releases, and rollback planning.
-15. **Analytics & Conversion Optimizer** — event design, funnels, and experiment planning.
-16. **SaaS & Monetization Architect** — pricing, entitlements, subscription lifecycle, and billing design.
-17. **API & Documentation Engineer** — OpenAPI specifications and developer documentation.
-18. **Maintenance & Monitoring Engineer** — uptime, errors, backups, dependency updates, and incident response.
+## Product direction
 
-## Design principles
+The long-term goal is a cohesive agent-native toolkit: set it up once from this repository in a supported agent, then ask that agent to build or improve a real website/web app using one skill, a selected group, or all 18. The current preview provides the core skill packages and local planning/installation tools; the [product vision](docs/product-vision.md) tracks the work still required to deliver that complete experience.
 
-- **Modular:** each skill can be invoked independently.
-- **Composable:** the orchestrator can coordinate several skills in a controlled sequence.
-- **Portable:** skills use the Agent Skills `SKILL.md` convention; adapters may be added for agent-specific discovery paths.
-- **Evidence-first:** distinguish observed facts, assumptions, and recommendations.
-- **Safe by default:** inspect before editing; request approval before destructive, production, network, or externally visible actions.
-- **No fake certainty:** report test coverage and limitations honestly.
+## New here? Start without coding
+
+You do not need programming experience or a terminal. Open the [Beginner Start Guide](docs/START-HERE.md), choose one skill, or copy the [Orchestrator Start Prompt](orchestrator/START-PROMPT.md) to use one, selected, or all 18 skills together.
+
+## Build better websites and web apps
+
+The toolkit brings together modular AI Skills and local tools for the full product lifecycle—from discovery and architecture through implementation, launch, growth, and maintenance.
+
+### 18 independent skills
+
+| Lifecycle area | Skills |
+|---|---|
+| Product strategy | Product Naming, Competitor Intelligence, Brand Identity |
+| Design and experience | AI Humanizer, UX and Accessibility Auditor |
+| Architecture and engineering | Architecture Diagrams, Database and Backend Architect, API Documentation Engineer |
+| Quality and security | Automated QA and Testing, Security Auditor, IP Protection Advisor |
+| Growth and monetization | SEO and GEO Optimizer, Performance Optimizer, Analytics and Conversion Optimizer, SaaS Monetization Architect |
+| Delivery and operations | DevOps and Deployment Engineer, Maintenance and Monitoring Engineer, Project Memory |
+
+Each skill has its own `SKILL.md` and remains independently usable. Browse the [complete Skill Catalog](skills/README.md).
+
+## Supported agent targets
+
+- OpenAI Codex
+- Anthropic Claude Code
+- OpenCode
+- Cursor
+- Visual Studio Code (GitHub Copilot agent harness)
+- Google Antigravity CLI
+
+The canonical skill source remains `skills/<skill-id>/`. See [Agent Integrations](integrations/README.md). Target support does not imply every host version has been runtime-tested.
 
 ## Quick start
 
-1. Open this repository in a supported coding agent.
-2. Ask it to read `AGENTS.md` and the relevant `skills/<skill-name>/SKILL.md`.
-3. Run the local validator:
+**Beginner:** use the [GitHub browser method](docs/START-HERE.md#start-in-your-browser).
 
-   ```bash
-   python scripts/validate_skills.py
-   ```
+**Automatic installation:** Python 3.11 or newer. The Skill Manager and validators use only the Python standard library. No third-party package, API key, paid model, network request, or hosted service is required by these local tools.
 
-4. Run the read-only project preflight:
-
-   ```bash
-   python scripts/project_preflight.py /path/to/your/project
-   ```
-
-5. Copy `templates/project-memory/` into your project as `.project-memory/` if you want portable project memory.
-
-See [Installation](docs/installation.md), [Architecture](docs/architecture.md), and [Safety](docs/safety.md).
-
-## Repository map
-
-```text
-skills/             18 independent agent skills
-orchestrator/       Multi-skill workflow and routing rules
-scripts/            Local validation and read-only automation
-templates/          Portable project-memory and report templates
-integrations/       Agent-specific installation notes
-docs/               Architecture, setup, safety, contribution guides
-.github/workflows/  CI validation
+```bash
+python scripts/skill_manager.py list
+python scripts/skill_manager.py hosts
+python scripts/skill_manager.py install --host codex antigravity-cli --skills project-memory --dry-run
 ```
 
-## Full product lifecycle
+Install all skills to chosen discovery directories:
 
-The toolkit is designed to support discovery, naming, brand direction, architecture, UX, implementation review, testing, security, SEO, performance, deployment planning, monetization, analytics, documentation, and ongoing maintenance. It does not replace hosting providers, payment processors, legal review, human QA, or incident responders.
+```bash
+python scripts/skill_manager.py install --host codex claude-code opencode --skills all
+python scripts/skill_manager.py verify
+```
 
-## Important limitations
+Use `--scope user` for a user-level installation or `--project /path/to/project` for an existing project. Read the [Skill Manager guide](docs/skill-manager.md) before using `--overwrite` or uninstalling shared directories.
 
-- A skill is an instruction package, not a magical capability. Its ability to browse, run tests, edit files, or inspect a repository depends on the host agent and its enabled tools.
-- Security checks are not a penetration test and do not certify compliance.
-- Public review research must cite URLs, dates, and exact source context; never invent reviews.
+## Multi-skill orchestration
+
+Choose one skill, a selected group, or all 18 with a local plan:
+
+```bash
+python scripts/orchestrator.py list
+python scripts/orchestrator.py plan --task "Review my SaaS login flow" --skills security-auditor
+python scripts/orchestrator.py plan --task "Prepare my website for launch" --all --mode combined --output owct-plan.md
+
+# Track approvals, blockers, progress, and hand-offs
+python scripts/workflow_runner.py init --task "Prepare my website for launch" --all
+python scripts/workflow_runner.py status
+```
+
+Sequential mode creates separate hand-offs; combined mode coordinates selected skills in one plan. The selected AI agent performs the work. Non-technical users can copy the [start prompt](orchestrator/START-PROMPT.md) without using a terminal. See [Orchestrator docs](docs/orchestrator.md) and [Workflow Runner](docs/workflow-runner.md).
+
+## Quality and evaluation
+
+```bash
+python scripts/validate_skills.py
+python scripts/validate_skill_evals.py
+python -m unittest discover -s tests -v
+```
+
+The validator checks package structure and the authoring contract. The evaluation set currently contains 57 positive/boundary scenario definitions; Project Memory has 23 focused scenarios. These are not completed model executions. `scripts/evaluate_skill_outputs.py` screens real recorded outputs using literal phrase matching and produces Markdown/JSON reports; it is not semantic grading. Human review and real host tests are required. See [Evaluation Scenarios](evals/README.md).
+
+## Design principles
+
+- **Free and provider-neutral:** no mandatory paid API, subscription, hosted service, or vendor lock-in.
+- **Open source and community-driven:** anyone can inspect, use, suggest, and contribute improvements under the MIT license.
+- **Beginner-friendly:** manual browser-based use is documented; terminal automation is optional.
+- **Modular:** every skill can be used independently.
+- **Composable:** use one skill, a selected group, or coordinate all 18.
+- **Evidence-first:** separate verified facts, assumptions, and recommendations.
+- **Safe by default:** preview changes, preserve user modifications, and gate destructive/production actions.
+- **Portable:** keep canonical skills in one place and install through host-specific paths.
+- **Honest compatibility:** distinguish documented, installer-tested, and runtime-tested behavior.
+
+## Repository structure
+
+```text
+skills/                  18 canonical Agent Skill packages
+orchestrator/            Workflow contract and beginner start prompt
+workflow state:           Local .owct/active-workflow.json (gitignored)
+scripts/                 Skill Manager, Orchestrator, output evaluator, validators
+tests/                   Standard-library regression tests
+evals/                   57 positive/boundary scenarios and output-record template
+templates/               Portable project-memory templates
+integrations/             Agent-specific paths and compatibility notes
+docs/                     Beginner guide, architecture, installation, safety, authoring
+.github/                  CI and community contribution templates
+```
+
+## Current capabilities and boundaries
+
+- Skill Manager: list, preview, install, verify, and safely uninstall packages.
+- Validators: check supported frontmatter, structure, authoring contract, and evaluation fixture coverage.
+- Orchestrator: create sequential or combined plans for one, selected, or all skills.
+- Workflow Runner: persist progress, approval scopes, blockers, resume state, and hand-off reports locally; it records operator input and does not verify agent execution.
+- Output evaluator: screen recorded agent outputs and record human-review status; it does not execute models or semantically grade responses.
+- Evaluation fixtures: positive and safety-boundary scenarios for every skill; model execution remains host-dependent.
+- GitHub Actions: validate skills, fixtures, all tests, and CLI smoke checks on Ubuntu, Windows, and macOS across Python 3.11–3.14.
+- The Orchestrator/Workflow Runner do not launch agents, call model APIs, or run background jobs; the chosen host agent performs the work.
+- Skills are instructions, not guaranteed capabilities. Browsing, editing, terminal, image, network, and deployment access depend on the host and its permissions.
+- The toolkit itself is free; an AI agent, model, hosting provider, domain, or external service you independently choose may have its own price or limits.
+- Security reviews do not prove an application bug-free or certify regulatory compliance.
 - Domain availability is not trademark clearance.
-- Frontend source delivered to a browser can be inspected. Keep secrets and sensitive business logic server-side.
+- Browser-delivered frontend code is inspectable; secrets and privileged logic belong server-side.
+- Installing skills does not install agents, select models, configure credentials, or grant permissions.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md).
+Contributions are welcome from non-developers too. Suggest skills, report confusing instructions, improve docs, or contribute code. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [skill template](docs/skill-template.md). For security reporting, see [SECURITY.md](SECURITY.md).
 
 ## License
 

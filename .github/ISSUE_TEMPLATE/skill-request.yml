@@ -1,0 +1,29 @@
+name: Suggest a skill
+description: Propose a new reusable skill or a major improvement.
+title: "[Skill idea]: "
+labels: ["skill-request"]
+body:
+  - type: markdown
+    attributes:
+      value: "You do not need to write code. Describe the problem in plain language. Do not include secrets or private customer information."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this skill solve?
+      description: Describe the task and who would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What should a good result look like?
+      description: Share steps, expected outputs, or a safe example prompt.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Important limits or risks
+      description: What should the skill avoid? Are approvals needed?
+    validations:
+      required: false

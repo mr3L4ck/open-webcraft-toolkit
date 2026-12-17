@@ -1,0 +1,173 @@
+{
+  "name": "automated-qa-testing-tool-registry",
+  "version": "1.1.0",
+  "description": "Static registry of the seven supported tools and their prerequisites for the Automated QA Testing skill. This file is static data only: it records what each tool is, which languages/frameworks it is compatible with, and how to detect it. Runtime facts (detected, installed, selected, executed, passed/failed) are generated separately by scripts/qa_tool_router.py and never written into this file.",
+  "status_vocabulary": [
+    "supported",
+    "detected",
+    "installed",
+    "compatible",
+    "selected",
+    "owner-approved",
+    "executed",
+    "passed",
+    "failed",
+    "blocked",
+    "not-run"
+  ],
+  "detection_policy": {
+    "read_only": true,
+    "no_installs": true,
+    "no_server_launches_during_discovery": true,
+    "no_untrusted_project_code_execution": true,
+    "exclude_directories": [
+      "node_modules",
+      "dist",
+      "build",
+      ".next",
+      ".nuxt",
+      ".venv",
+      "venv",
+      "env",
+      "target",
+      "obj",
+      "bin",
+      ".gradle",
+      ".cache",
+      "coverage",
+      "__pycache__",
+      ".git"
+    ]
+  },
+  "tools": {
+    "playwright": {
+      "category": "browser_e2e",
+      "description": "Browser E2E and API testing framework; supports Chromium, Firefox and WebKit plus APIRequestContext.",
+      "compatible_languages": ["javascript", "typescript"],
+      "compatible_frameworks": ["react", "vue", "angular", "svelte", "next", "nuxt", "any"],
+      "executables": ["playwright"],
+      "package_markers": ["@playwright/test", "playwright"],
+      "config_files": [
+        "playwright.config.js",
+        "playwright.config.ts",
+        "playwright.config.mjs",
+        "playwright.config.cjs",
+        "playwright.config.json"
+      ],
+      "local_bin_candidates": ["node_modules/.bin/playwright"],
+      "prerequisites": "Node.js, @playwright/test installed; browser binaries present or installed with approval.",
+      "run_modes": "E2E, component, API via APIRequestContext, network mocking.",
+      "limitations": "WebKit is experimental and not Safari certification.",
+      "requires_owner_approval_to_run": true
+    },
+    "cypress": {
+      "category": "browser_e2e",
+      "description": "Browser E2E and component testing framework with in-browser request interception and time-travel debugging.",
+      "compatible_languages": ["javascript", "typescript"],
+      "compatible_frameworks": ["react", "vue", "angular", "svelte", "any"],
+      "executables": ["cypress"],
+      "package_markers": ["cypress", "@cypress/react", "@cypress/vue", "@cypress/angular"],
+      "config_files": [
+        "cypress.config.js",
+        "cypress.config.ts",
+        "cypress.config.mjs",
+        "cypress.config.cjs",
+        "cypress.json"
+      ],
+      "local_bin_candidates": ["node_modules/.bin/cypress"],
+      "prerequisites": "Node.js, Cypress installed; browser binaries present or installed with approval.",
+      "run_modes": "E2E, component testing, API via cy.request(), interception via cy.intercept().",
+      "limitations": "WebKit experimental; not Safari certification; component testing framework-dependent.",
+      "requires_owner_approval_to_run": true
+    },
+    "axe_core": {
+      "category": "accessibility",
+      "description": "Accessibility automation through a browser engine integration (Playwright or Cypress).",
+      "compatible_languages": ["javascript", "typescript"],
+      "compatible_frameworks": ["any"],
+      "executables": [],
+      "package_markers": ["@axe-core/playwright", "@axe-core/cypress", "axe-core", "axe-playwright"],
+      "config_files": [],
+      "local_bin_candidates": [],
+      "prerequisites": "A browser engine (Playwright or Cypress) is the execution host; axe-core package installed.",
+      "run_modes": "Accessibility scans within browser tests; standalone axe-core runs against a page.",
+      "limitations": "Detectable subset only; not WCAG certification.",
+      "requires_owner_approval_to_run": true,
+      "depends_on_category": "browser_e2e"
+    },
+    "schemathesis": {
+      "category": "api",
+      "description": "Schema-driven property-based API and backend testing.",
+      "compatible_languages": ["python"],
+      "compatible_frameworks": ["any"],
+      "executables": ["schemathesis"],
+      "package_markers": ["schemathesis"],
+      "config_files": [],
+      "local_bin_candidates": [".venv/bin/schemathesis", "venv/bin/schemathesis", "venv/Scripts/schemathesis"],
+      "prerequisites": "A usable OpenAPI/GraphQL schema source and a reachable, disposable target URL.",
+      "run_modes": "Stateful schema-driven API tests against disposable targets.",
+      "limitations": "Do not run against production or real customer data.",
+      "schema_sources": ["openapi.json", "openapi.yaml", "openapi.yml", "swagger.json", "swagger.yaml", "schema.graphql", "*.graphql"],
+      "requires_owner_approval_to_run": true
+    },
+    "stryker": {
+      "category": "mutation",
+      "description": "Mutation testing to measure assertion quality.",
+      "compatible_languages": ["typescript", "javascript", "java", "csharp", "php", "ruby"],
+      "incompatible_languages": ["python", "go", "rust"],
+      "compatible_frameworks": ["any"],
+      "executables": ["stryker", "stryker-js"],
+      "package_markers": ["@stryker-mutator/core", "stryker"],
+      "config_files": [
+        "stryker.conf.js",
+        "stryker.conf.json",
+        "stryker.json",
+        "stryker.conf.mjs"
+      ],
+      "local_bin_candidates": ["node_modules/.bin/stryker", "node_modules/.bin/stryker-js"],
+      "prerequisites": "A compatible language/runner and bounded mutation scope.",
+      "run_modes": "Bounded mutation runs; report surviving mutants and score.",
+      "limitations": "Never select for Python/pytest (unsupported). A 100% score is not correctness proof.",
+      "requires_owner_approval_to_run": true
+    },
+    "lighthouse": {
+      "category": "performance",
+      "description": "Performance, accessibility, SEO and best-practice budgets via Lighthouse CI.",
+      "compatible_languages": ["javascript", "typescript"],
+      "compatible_frameworks": ["any"],
+      "executables": ["lighthouse", "lighthouse-ci"],
+      "package_markers": ["lighthouse", "lighthouse-ci", "@lhci/cli"],
+      "config_files": [
+        "lighthouserc.js",
+        "lighthouserc.json",
+        "lighthouserc.yaml",
+        "lighthouserc.yml",
+        ".lighthouserc.js",
+        ".lighthouserc.json",
+        ".lighthouserc.yaml",
+        ".lighthouserc.yml"
+      ],
+      "local_bin_candidates": ["node_modules/.bin/lighthouse", "node_modules/.bin/lhci"],
+      "prerequisites": "A runnable target (url, staticDir or startServer) plus a stable baseline.",
+      "run_modes": "Performance audits and budget assertions.",
+      "limitations": "Do not claim WCAG certification from accessibility scores.",
+      "requires_runnable_target": true,
+      "requires_owner_approval_to_run": true
+    },
+    "k6": {
+      "category": "load",
+      "description": "Controlled load and browser performance testing.",
+      "compatible_languages": ["javascript", "typescript"],
+      "compatible_frameworks": ["any"],
+      "executables": ["k6"],
+      "package_markers": ["k6", "grafana/k6"],
+      "config_files": ["k6.js", "k6.ts", "k6-test.js"],
+      "local_bin_candidates": ["tools/k6.exe", "tools/k6"],
+      "prerequisites": "An explicit owner approval AND bounded execution controls (vus, duration, thresholds) and an authorized isolated target.",
+      "run_modes": "Load, stress, spike, soak testing; browser mode via k6 browser.",
+      "limitations": "Never unbounded or against production/shared without explicit approval.",
+      "requires_bounds": ["vus", "duration", "target"],
+      "requires_owner_approval_to_run": true
+    }
+  }
+}
