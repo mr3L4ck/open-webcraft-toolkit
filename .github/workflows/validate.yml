@@ -160,11 +160,12 @@ jobs:
         run: |
           cd skills/automated-qa-testing/evals/browser
           npm ci
-          npx playwright install
+          npm run test:diff
+          npx playwright install --with-deps
       - name: Run advanced Playwright tests
         run: |
           cd skills/automated-qa-testing/evals/browser
-          npx playwright test
+          npm run test:advanced
       - name: Upload Playwright results (JSON + PNGs)
         if: always()
         uses: actions/upload-artifact@v4
@@ -173,6 +174,8 @@ jobs:
           path: |
             skills/automated-qa-testing/evals/browser/results/
             skills/automated-qa-testing/evals/browser/test-results/
+            skills/automated-qa-testing/evals/browser/artifacts/
+            skills/automated-qa-testing/evals/browser/results/
             skills/automated-qa-testing/evals/browser/artifacts/
           if-no-files-found: ignore
 

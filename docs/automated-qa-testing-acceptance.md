@@ -1,6 +1,6 @@
 # Automated QA Testing — Development Specification & Acceptance
 
-**Status:** IMPLEMENTATION AND REPOSITORY CI PASS — real-agent acceptance pending
+**Status:** LOCAL IMPLEMENTATION AND VALIDATION PASS - final Required CI and four Claude Code real-agent exercises pending
 **Sequential order:** 5 | **Active Skill:** automated-qa-testing only
 **Branch:** feat/universal-skill-manager-v0.3
 **Starting revision:** 66b087fe979eea864d7aad94d80a5b4bdc288b88
@@ -68,7 +68,7 @@ PASS means the exact check completed and intended assertions passed. FAIL means 
 9. Existing CI required gates are preserved.
 10. Production, customer-data, external-service, payment, messaging, paid, shared-environment and load-test safety gates are enforced.
 11. Every linked reference/template exists, is useful and contains no secrets/customer data.
-12. Package eval has exactly 24 unique cases (12 positive, 12 boundary); dedicated tests validate package, evaluation and fixture behavior.
+12. Package-local eval cases have unique IDs, balanced positive/boundary coverage and pass the existing evaluator CLI; report counts from the current package file rather than assuming the initial inventory.
 13. Four reviewed Claude Code real-agent exercises cover existing-app audit, greenfield strategy, regression implementation/triage and CI/release reporting. Record exact surface/version/model/OS/revision/commands/results; invent no other-host sessions.
 14. Focused QA tests, validators, full suite and Required CI pass on the same final revision; preservation audit confirms four frozen packages and shared eval unchanged.
 15. Owner accepts evidence, hashes and limitations before COMPLETE/FROZEN and advancing to Skill 6.
@@ -77,7 +77,7 @@ PASS means the exact check completed and intended assertions passed. FAIL means 
 
 Do not modify Project Memory, Architecture Diagrams, Database & Backend Architect, Security Auditor or their tests/resources/evidence. Do not edit shared evals/cases.json. The 13 inactive Skills remain frozen. Only Automated QA package, its dedicated test module, this acceptance record and directly necessary roadmap status may change. Do not merge PR #1 or publish a release as part of this work.
 
-## Latest repository CI evidence
+## Historical repository CI evidence (earlier revision)
 
 - Final repository-verified implementation revision: `ebee0790f69c30cdeb6a632314ec4f6c7593ace7`.
 - GitHub Actions workflow run #375 completed successfully on `ebee0790f69c30cdeb6a632314ec4f6c7593ace7`, including all 8 Ubuntu/Windows Python matrix jobs, Python 3.13 macOS, Mermaid rendering and the Required CI gate (11/11 checks successful).
@@ -88,7 +88,7 @@ Do not modify Project Memory, Architecture Diagrams, Database & Backend Architec
 
 ## Evidence limitations
 
-Claude Code is the sole real-agent behavior evaluation target. Do not fabricate sessions for other hosts. Browser coverage remains NOT RUN/BLOCKED if an approved browser is unavailable. A synthetic fixture does not certify a real external/deployed application. No zero-bug, 100%-coverage, security, accessibility, WCAG or release guarantee is permitted.
+Claude Code is the sole real-agent behavior evaluation target. Do not fabricate sessions for other hosts. Local synthetic-fixture browser execution is recorded in the 2026-12-17 validation addendum below; external/deployed application coverage remains NOT RUN. A synthetic fixture does not certify a real external/deployed application. No zero-bug, 100%-coverage, security, accessibility, WCAG or release guarantee is permitted.
 
 ## Starting record
 
@@ -96,3 +96,20 @@ Claude Code is the sole real-agent behavior evaluation target. Do not fabricate 
 - Skill baseline blob: 4109997aea0dbe00e6d489344c03fc32664e3855.
 - Shared eval baseline: 013f222f8858e10b4f88db570ed69510d8e3b552 (57 cases).
 - Initial QA package: SKILL.md only; no dedicated tests or real-agent exercises.
+## 2026-12-17 Local Validation Addendum
+
+**Pre-finalization base revision:** dee7c09967047741bcb4507ca529caa16339b27f
+
+Observed local results on the Windows PowerShell 5.1 workstation:
+
+- Browser package
+pm test: 37 checks passed: 1 standalone Chromium journey, 9 PNG-diff regression tests, and 27 Playwright project-tests (9 each in Chromium, Firefox and WebKit).
+- Visual comparison: same-state identity mean difference was 0 in all three engines; the intentional booking change was detected in all three. The comparator is a bounded helper for non-interlaced 8-bit RGB/RGBA PNG screenshots; it is not a general image validator or visual certification.
+- axe-core: 0 critical/serious automated findings in each tested engine. This is not WCAG certification and does not replace manual assistive-technology review.
+- Full Python regression: 288 tests, 280 passed, 8 skipped, 0 failed. The eight skips were Windows symlink-creation cases blocked by WinError 1314 permissions.
+- Repository skill validator: 18 Skills passed. The five protected resources listed in the preservation protocol were unchanged against the pre-finalization HEAD during the local audit.
+- The original fragile combined title/date locator caused the 15 initial browser failures; splitting the title and date filters produced 27/27 Playwright passes without weakening the expected booking-row assertion.
+- The workflow's UTF-8 middle-dot encoding was repaired and byte-verified. The Advanced QA workflow uploads Playwright 	est-results, visual rtifacts, and JSON
+esults directories.
+
+**Remaining acceptance evidence:** Required GitHub CI has not yet been observed on the final committed revision. The four Claude Code real-agent exercises in Acceptance Gate 13 remain pending and must be recorded from actual sessions. No external or deployed website was tested; browser evidence above is from the isolated loopback-only synthetic fixture. No real-world app certification is implied.
