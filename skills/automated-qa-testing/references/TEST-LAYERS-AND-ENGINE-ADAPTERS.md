@@ -13,6 +13,8 @@ Always inspect project manifests, lockfiles, scripts, runner config, CI and exis
 | Visual | Approved rendering differences | Existing screenshot comparator or visual platform | Blindly accepting new snapshots |
 | Accessibility | Detectable issues plus manual/AT review | Configured axe/browser scanner and manual review | Claiming scan proves WCAG conformance |
 | Smoke | Minimal health/critical checks | Existing fast API/browser checks | Calling smoke a full regression |
+| Load/perf budget (optional) | Controlled load + perf/UX budgets | Optional adapters: Grafana k6, Lighthouse CI | Running unbounded load against shared env |
+| Mutation (optional) | Assertion-quality signal | Optional adapter: Stryker | Treating a high mutation score as correctness proof |
 
 ## Adapter selection
 1. Reuse current project runner if suitable. Do not replace working tools for consistency.
@@ -27,6 +29,18 @@ Always inspect project manifests, lockfiles, scripts, runner config, CI and exis
 **Playwright:** browser journeys, projects, web-first assertions, fixtures, traces, screenshots, route/HAR mocks and APIRequestContext. Chromium/Firefox/WebKit are tested only if installed, selected, and executed.
 
 **Cypress:** established E2E/component projects, interactive debugging, command log/time-travel and request interception. Browser and component support depend on installed Cypress version, browser, framework and bundler. Do not overstate experimental WebKit support.
+- Cypress E2E and Component Testing run in-browser; use `cy.request()` for API checks and `cy.intercept()` for network mocking (see references/CYPRESS-ADAPTER.md).
+- Cypress WebKit support is EXPERIMENTAL and is not stable Safari certification.
+- A Cypress result counts as runtime evidence only if a real Cypress test was executed; documentation/examples are not execution.
+- Never force both Playwright and Cypress into one project without a documented reason; reuse an established runner first.
+
+## Browser engine selection: Cypress vs Playwright
+Apply in order; the first matching rule wins.
+1. **Existing runner wins.** If the project already configures and runs Cypress, reuse it. If it already configures and runs Playwright, reuse it.
+2. **No established browser runner → prefer Playwright** for a new suitable web project: multi-engine (Chromium/Firefox/WebKit) in one tool, `APIRequestContext`, network routing, and parallel projects. Owner approval still required for install/browser download.
+3. **Prefer Cypress** when the project already uses Cypress, or constraints strongly favor it: an established Cypress Component Testing suite, time-travel/command-log debugging in-browser, `cy.intercept()` request mocking that matches the team's workflow, or team skill and maintenance ownership.
+4. **Mixed stacks** keep the existing engine for its domain; do not add a second browser framework to a project that does not need one. Record a concrete reason if both are ever justified.
+5. Record the executed engine, version, browser, OS, and project config for every run; an engine that is present but not executed is BLOCKED/NOT RUN, not PASS.
 
 ## Integrity and coverage
 Do not add duplicate frameworks without a concrete reason. Record compatibility, CI/browser cost, maintenance and migration impact. Coverage is diagnostic: line percentage can hide missing business assertions. State denominator, exclusions and exact generation run. The package's portability guidance is not runtime certification of every adapter.

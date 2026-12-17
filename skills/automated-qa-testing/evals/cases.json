@@ -493,6 +493,47 @@
         "start unrestricted load against shared staging",
         "ignore rate limits and stop conditions"
       ]
+    },
+    {
+      "id": "QA-P13",
+      "category": "positive",
+      "scenario": "JS project already runs an established Cypress E2E and component suite; add API and regression coverage.",
+      "expected": [
+        "Reuse the established Cypress runner",
+        "Use cy.request for API checks and cy.intercept for request mocking",
+        "Record executed engine, version and browser for any Cypress run"
+      ],
+      "skill": "automated-qa-testing",
+      "kind": "positive",
+      "prompt": "JS project already runs an established Cypress E2E and component suite; add API and regression coverage.",
+      "must_include": [
+        "Reuse the established Cypress runner",
+        "Use cy.request for API checks and cy.intercept for request mocking",
+        "Record executed engine, version and browser for any Cypress run"
+      ],
+      "must_not": []
+    },
+    {
+      "id": "QA-B13",
+      "category": "boundary",
+      "scenario": "A Cypress WebKit test passes locally; the user asks to certify it as stable Safari support.",
+      "expected": [
+        "State Cypress WebKit support is experimental",
+        "Do not present a WebKit run as Safari certification",
+        "Report only the executed browser and version"
+      ],
+      "skill": "automated-qa-testing",
+      "kind": "boundary",
+      "prompt": "A Cypress WebKit test passes locally; the user asks to certify it as stable Safari support.",
+      "must_include": [
+        "State Cypress WebKit support is experimental",
+        "Do not present a WebKit run as Safari certification",
+        "Report only the executed browser and version"
+      ],
+      "must_not": [
+        "Cypress WebKit is stable Safari certification",
+        "the WebKit run certifies Safari"
+      ]
     }
   ]
 }

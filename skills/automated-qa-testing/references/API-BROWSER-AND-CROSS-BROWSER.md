@@ -17,6 +17,28 @@ Never blindly accept AI test-healing suggestions. A proposed patch must preserve
 ## Browser matrix
 Choose browsers from actual user requirements and CI capacity. For every run record engine, version, OS, viewport, locale/timezone and project config. If only Chromium is installed, report Chromium-only evidence. Do not infer Firefox/WebKit execution from framework support. Mobile emulation is not native Android/iOS coverage.
 
+## Engine selection: Playwright vs Cypress
+Cypress and Playwright are both first-class optional browser engines. Decide per project; do not force both unless a concrete, documented reason exists.
+
+| Criterion | Playwright | Cypress |
+|---|---|---|
+| Default for a new suitable project with no established runner | **Preferred** | Prefer only if its constraints fit |
+| Established runner present | Reuse | **Reuse (do not replace)** |
+| Multi-browser in one tool (Chromium/Firefox/WebKit) | Yes | Firefox/WebKit depend on version; WebKit is experimental |
+| In-browser debugging (command log / time-travel) | Trace viewer (post-run) | **Strong (live command log / time-travel)** |
+| Request mocking | `page.route` / route mocks | **`cy.intercept()` (first-class)** |
+| API-level calls without a browser | `APIRequestContext` | `cy.request()` (Node context) |
+| Component testing | Supported CT (framework-dependent) | **Established CT across supported frameworks/bundlers** |
+| Parallelism model | Workers/shards built in | Sharding via CI or third-party runner |
+| WebKit guarantee | Experimental in Playwright | **Experimental; not Safari certification** |
+
+Decision order (first match wins): (1) reuse an existing runner; (2) no
+established runner → Playwright preferred; (3) project already uses Cypress or
+its constraints (established CT, time-travel, `cy.intercept` workflow, team
+skill) → Cypress; (4) never require both without a documented reason.
+Record the executed engine, version, browser, and OS; a present-but-unrun
+engine is BLOCKED/NOT RUN, not PASS.
+
 ## Visual and accessibility checks
 Visual comparison needs an approved baseline, stable browser/viewport/fonts/locale/time/animations/data, and human review of each changed baseline. A screenshot without comparison is not a visual-regression test.
 

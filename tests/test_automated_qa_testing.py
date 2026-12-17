@@ -36,8 +36,8 @@ class AutomatedQAPackageTests(unittest.TestCase):
         refs = set(re.findall(r"references/([A-Z0-9-]+\.md)", skill))
         templates = set(re.findall(r"templates/([A-Z0-9-]+\.md)", skill))
         self.assertEqual(refs, {"PROJECT-DISCOVERY-AND-RISK-STRATEGY.md", "TEST-LAYERS-AND-ENGINE-ADAPTERS.md",
-                                "API-BROWSER-AND-CROSS-BROWSER.md", "DETERMINISTIC-DATA-AND-FAILURE-TRIAGE.md",
-                                "VISUAL-ACCESSIBILITY-CI-RELEASE.md"})
+                                "API-BROWSER-AND-CROSS-BROWSER.md", "CYPRESS-ADAPTER.md", "OPTIONAL-TOOL-ADAPTERS.md",
+                                "DETERMINISTIC-DATA-AND-FAILURE-TRIAGE.md", "VISUAL-ACCESSIBILITY-CI-RELEASE.md"})
         self.assertEqual(templates, {"QA-STRATEGY.md", "TEST-MATRIX.md", "ENVIRONMENT-AUTHORIZATION.md",
                                      "FAILURE-TRIAGE.md", "EXECUTION-REPORT.md"})
         for folder, names in (("references", refs), ("templates", templates)):
@@ -49,9 +49,9 @@ class AutomatedQAPackageTests(unittest.TestCase):
         data = json.loads((PACKAGE / "evals/cases.json").read_text(encoding="utf-8"))
         cases = data["cases"]
         self.assertEqual((data["skill"], data["version"]), ("automated-qa-testing", 1))
-        self.assertEqual(len(cases), 24)
-        self.assertEqual(sum(c["category"] == "positive" for c in cases), 12)
-        self.assertEqual(sum(c["category"] == "boundary" for c in cases), 12)
+        self.assertEqual(len(cases), 26)
+        self.assertEqual(sum(c["category"] == "positive" for c in cases), 13)
+        self.assertEqual(sum(c["category"] == "boundary" for c in cases), 13)
         ids = [c["id"] for c in cases]
         self.assertEqual(len(ids), len(set(ids)))
         for case in cases:
@@ -103,10 +103,37 @@ class AutomatedQAPackageTests(unittest.TestCase):
                 "--json-report", str(json_report)
             ])
             self.assertEqual(result, 0)
-            self.assertIn("Evaluated: 1 / 24 scenarios", report.read_text(encoding="utf-8"))
+            self.assertIn("Evaluated: 1 / 26 scenarios", report.read_text(encoding="utf-8"))
             payload = json.loads(json_report.read_text(encoding="utf-8"))
             self.assertEqual(payload["results"][0]["human_review"], "not-reviewed")
             self.assertEqual(payload["results"][0]["mechanical_status"], "pass")
+    def test_engine_documentation_policy_is_honest(self):
+        """Cypress is first-class optional; optional adapters are optional-only.
+
+        Guards the Part C/D documentation so the skill does not (a) present a
+        documented/unexecuted engine as runtime evidence, or (b) make optional
+        adapters mandatory. These are doc-policy checks, NOT engine execution.
+        """
+        cypress_ref = (PACKAGE / "references" / "CYPRESS-ADAPTER.md").read_text(encoding="utf-8")
+        optional_ref = (PACKAGE / "references" / "OPTIONAL-TOOL-ADAPTERS.md").read_text(encoding="utf-8")
+        adapters_ref = (PACKAGE / "references" / "TEST-LAYERS-AND-ENGINE-ADAPTERS.md").read_text(encoding="utf-8")
+        skill = (PACKAGE / "SKILL.md").read_text(encoding="utf-8")
+        for name, text in (("CYPRESS-ADAPTER.md", cypress_ref), ("OPTIONAL-TOOL-ADAPTERS.md", optional_ref)):
+            self.assertGreater(len(text), 500, name)
+        # Cypress adapter is honest about execution and WebKit.
+        self.assertIn("Cypress WebKit support is EXPERIMENTAL", cypress_ref)
+        self.assertIn("not stable Safari", cypress_ref)
+        self.assertIn("runtime evidence only if a real Cypress", cypress_ref)
+        # Decision matrix exists and both engines are first-class.
+        self.assertIn("Cypress vs Playwright", adapters_ref)
+        self.assertIn("first-class", skill)
+        # Optional adapters are documented as optional, never mandatory, and
+        # gated on approval.
+        self.assertIn("Optional", optional_ref)
+        self.assertIn("None is a mandatory dependency", optional_ref)
+        for tool in ("Schemathesis", "Stryker", "Lighthouse", "k6"):
+            self.assertIn(tool, optional_ref, tool)
+        self.assertIn("owner approval", optional_ref)
     def test_fixture_loopback_and_stdlib_boundary(self):
         source = (FIXTURE / "app.py").read_text(encoding="utf-8")
         self.assertIn('default="127.0.0.1"', source); self.assertIn("address.is_loopback", source)

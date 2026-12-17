@@ -115,6 +115,113 @@ jobs:
       - name: Verify Python syntax
         run: python -m compileall -q scripts tests
 
+  qa-browser-journey:
+    name: QA Browser Journey (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Playwright and browsers
+        run: |
+          cd skills/automated-qa-testing/evals/browser
+          npm ci
+          npx playwright install chromium
+      - name: Run browser journey
+        run: |
+          cd skills/automated-qa-testing/evals/browser
+          node booking-journey.spec.js
+      - name: Upload browser journey result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-journey-result
+          path: skills/automated-qa-testing/evals/browser/results/
+          if-no-files-found: ignore
+
+  qa-browser-advanced:
+    name: QA Browser Advanced (3 engines)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Playwright and all browsers
+        run: |
+          cd skills/automated-qa-testing/evals/browser
+          npm ci
+          npx playwright install
+      - name: Run advanced Playwright tests
+        run: |
+          cd skills/automated-qa-testing/evals/browser
+          npx playwright test
+      - name: Upload Playwright results (JSON + PNGs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-advanced-results
+          path: |
+            skills/automated-qa-testing/evals/browser/results/
+            skills/automated-qa-testing/evals/browser/test-results/
+            skills/automated-qa-testing/evals/browser/artifacts/
+          if-no-files-found: ignore
+
+  qa-router-regression:
+    name: QA Router Regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run router regression tests
+        run: |
+          set -o pipefail
+          python -m unittest tests.test_qa_tool_router -v 2>&1 | tee qa-router-results.txt
+      - name: Upload router test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: router-regression-results
+          path: qa-router-results.txt
+          if-no-files-found: ignore
+
+  qa-unit-tests:
+    name: QA Unit Tests (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run automated-qa-testing package tests
+        run: |
+          set -o pipefail
+          python -m unittest tests.test_automated_qa_testing -v 2>&1 | tee qa-package-results.txt
+      - name: Run synthetic booking API tests
+        run: |
+          set -o pipefail
+          python -m unittest tests.test_synthetic_booking_api -v 2>&1 | tee -a qa-package-results.txt
+      - name: Upload unit test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-unit-test-results
+          path: qa-package-results.txt
+          if-no-files-found: ignore
+
   render-mermaid:
     name: Mermaid diagram rendering
     runs-on: ubuntu-latest
@@ -139,29 +246,38 @@ jobs:
   required-gate:
     name: Required CI gate
     if: ${{ always() }}
-    needs: [validate, validate-macos, render-mermaid]
+    needs: [validate, validate-macos, render-mermaid, qa-browser-journey, qa-browser-advanced, qa-router-regression, qa-unit-tests]
     runs-on: ubuntu-latest
     steps:
-      - name: Require every platform, Python and Mermaid job to pass
+      - name: Require every job to pass
         env:
-          MATRIX_RESULT: ${{ needs.validate.result }}
-          MACOS_RESULT: ${{ needs.validate-macos.result }}
+          VALIDATE_RESULT: ${{ needs.validate.result }}
+          VALIDATE_MACOS_RESULT: ${{ needs.validate-macos.result }}
           MERMAID_RESULT: ${{ needs.render-mermaid.result }}
+          QA_JOURNEY_RESULT: ${{ needs.qa-browser-journey.result }}
+          QA_ADVANCED_RESULT: ${{ needs.qa-browser-advanced.result }}
+          QA_ROUTER_RESULT: ${{ needs.qa-router-regression.result }}
+          QA_UNIT_RESULT: ${{ needs.qa-unit-tests.result }}
         run: |
           failed=0
-          if [ "$MATRIX_RESULT" != "success" ]; then
-            echo "Ubuntu/Windows validation matrix result: $MATRIX_RESULT"
-            failed=1
-          fi
-          if [ "$MACOS_RESULT" != "success" ]; then
-            echo "macOS validation result: $MACOS_RESULT"
-            failed=1
-          fi
-          if [ "$MERMAID_RESULT" != "success" ]; then
-            echo "Mermaid rendering result: $MERMAID_RESULT"
-            failed=1
-          fi
+          checks=(
+            "Ubuntu/Windows validation:$VALIDATE_RESULT"
+            "macOS validation:$VALIDATE_MACOS_RESULT"
+            "Mermaid rendering:$MERMAID_RESULT"
+            "QA browser journey:$QA_JOURNEY_RESULT"
+            "QA browser advanced:$QA_ADVANCED_RESULT"
+            "QA router regression:$QA_ROUTER_RESULT"
+            "QA unit tests:$QA_UNIT_RESULT"
+          )
+          for entry in "${checks[@]}"; do
+            name="${entry%%:*}"
+            result="${entry#*:}"
+            if [ "$result" != "success" ]; then
+              echo "$name result: $result"
+              failed=1
+            fi
+          done
           if [ "$failed" -ne 0 ]; then
             exit 1
           fi
-          echo "All Ubuntu/Windows, macOS and Mermaid validation jobs passed."
+          echo "All validation, QA, and Mermaid jobs passed."

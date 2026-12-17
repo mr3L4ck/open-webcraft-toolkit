@@ -32,10 +32,11 @@ Greenfield remains Proposed even if an unrelated repository is open. Existing-ap
 ## Authority and capability boundaries
 - **Existing-project-first:** inspect manifests, lockfiles, scripts, runner configuration, browser availability, tests, and CI. Reuse a suitable configured runner; do not force framework migration.
 - **New JS/TS choices:** existing runner first; Vitest is a strong suitable unit/component option.
-- **Browser E2E:** Playwright is preferred for a new suitable web project; Cypress is a first-class alternative and preferred when already established in that project.
+- **Browser E2E (two first-class optional engines):** Playwright and Cypress are both first-class optional engines. Never require both in one project without a documented reason. Prefer the engine the project already uses. For a new suitable setup with no established runner, Playwright is the preferred default (multi-engine, APIRequestContext, network mocking); Cypress is preferred when the project already uses Cypress or its constraints (e.g., established Cypress CT, time-travel debugging, in-browser request interception, team skill) strongly favor it. See the Cypress vs Playwright decision matrix in references/API-BROWSER-AND-CROSS-BROWSER.md.
 - **Other stacks:** use native project runners through adapters, such as pytest/unittest, PHPUnit/Pest, JUnit with Maven/Gradle, dotnet test, go test, RSpec/Minitest, or cargo test. These are examples, not claims of runtime certification.
 - **API/integration:** use the project's own tools, or appropriate Playwright APIRequestContext/Cypress request APIs/native HTTP clients when present.
-- This is a selection guide, not an assertion that all engines/languages have been runtime-tested by this Toolkit. Verify actual versions and provider compatibility.
+- **Optional specialist adapters:** Schemathesis (API), Stryker (mutation), Lighthouse CI (perf/a11y/SEO/PR budgets), and Grafana k6 (load/browser-perf) are documented optional adapters, not mandatory dependencies. See references/OPTIONAL-TOOL-ADAPTERS.md. They are never installed or executed without explicit approval.
+- This is a selection guide, not an assertion that all engines/languages have been runtime-tested by this Toolkit. Verify actual versions and provider compatibility. A Cypress (or any engine) result is runtime evidence only if that engine's tests actually ran; documentation and examples are not execution.
 - Do not install/upgrade dependencies, download browsers, provision services, change global configuration, CI, or release gates without explicit approval.
 - Never run mutating tests against production or real customer data. Use disposable local environments and synthetic data by default.
 - Shared/staging writes, external calls, email/SMS, account creation, payments/refunds, webhooks, paid API credits, deployments, and load tests require explicit approval and bounded scope.
@@ -106,6 +107,8 @@ Read the references relevant to the task:
 - references/PROJECT-DISCOVERY-AND-RISK-STRATEGY.md
 - references/TEST-LAYERS-AND-ENGINE-ADAPTERS.md
 - references/API-BROWSER-AND-CROSS-BROWSER.md
+- references/CYPRESS-ADAPTER.md
+- references/OPTIONAL-TOOL-ADAPTERS.md
 - references/DETERMINISTIC-DATA-AND-FAILURE-TRIAGE.md
 - references/VISUAL-ACCESSIBILITY-CI-RELEASE.md
 
