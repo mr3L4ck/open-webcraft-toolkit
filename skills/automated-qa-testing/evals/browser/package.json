@@ -1,24 +1,22 @@
 {
-    "name":  "browser",
-    "version":  "1.0.0",
-    "description":  "",
-    "main":  "index.js",
-    "scripts":  {
-                    "test":  "npm run test:journey \u0026\u0026 npm run test:diff \u0026\u0026 npm run test:advanced",
-                    "test:journey":  "node booking-journey.spec.js",
-                    "test:diff":  "node --test png-diff.test.js",
-                    "test:advanced":  "playwright test --config=playwright.config.js"
-                },
-    "keywords":  [
-
-                 ],
-    "author":  "",
-    "license":  "ISC",
-    "type":  "commonjs",
-    "dependencies":  {
-                         "playwright":  "^1.66.0"
-                     },
-    "devDependencies":  {
-                            "@axe-core/playwright":  "^4.14.1"
-                        }
+  "name": "browser",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:journey && npm run test:diff && npm run test:advanced",
+    "test:journey": "node booking-journey.spec.js",
+    "test:diff": "node --test png-diff.test.js",
+    "test:advanced": "playwright test --config=playwright.config.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.66.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1"
+  }
 }

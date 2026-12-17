@@ -4,8 +4,8 @@
 // independent Playwright projects. WebKit support in Playwright is
 // EXPERIMENTAL and is not stable Safari certification; it is run here for
 // evidence, and any WebKit-specific limitation is reported rather than
-// masked. Each project writes its own JSON result file so cross-browser
-// outcomes are kept separate.
+// masked. One combined JSON report contains all projects; project names
+// identify each engine's outcomes.
 //
 // Fixture lifecycle: NOT a shared webServer. Each test spawns its own loopback
 // fixture server on an OS-assigned port (fresh in-memory store), which the spec

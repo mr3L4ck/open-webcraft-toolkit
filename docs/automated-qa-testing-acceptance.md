@@ -1,6 +1,6 @@
 # Automated QA Testing — Development Specification & Acceptance
 
-**Status:** LOCAL IMPLEMENTATION AND VALIDATION PASS - final Required CI and four Claude Code real-agent exercises pending
+**Status:** IMPLEMENTATION AND GITHUB CI PASS on `bab2f77`; follow-up documentation/CI cleanup run and four Claude Code real-agent exercises pending
 **Sequential order:** 5 | **Active Skill:** automated-qa-testing only
 **Branch:** feat/universal-skill-manager-v0.3
 **Starting revision:** 66b087fe979eea864d7aad94d80a5b4bdc288b88
@@ -96,20 +96,20 @@ Claude Code is the sole real-agent behavior evaluation target. Do not fabricate 
 - Skill baseline blob: 4109997aea0dbe00e6d489344c03fc32664e3855.
 - Shared eval baseline: 013f222f8858e10b4f88db570ed69510d8e3b552 (57 cases).
 - Initial QA package: SKILL.md only; no dedicated tests or real-agent exercises.
+
 ## 2026-12-17 Local Validation Addendum
 
-**Pre-finalization base revision:** dee7c09967047741bcb4507ca529caa16339b27f
+**Implementation commit:** `bab2f778b5b5cc81368b886681bd30eb7f7b01d9`
+**Pre-finalization source revision:** `dee7c09967047741bcb4507ca529caa16339b27f`
+**Validation platform:** Windows PowerShell 5.1; isolated loopback-only synthetic booking fixture.
 
-Observed local results on the Windows PowerShell 5.1 workstation:
-
-- Browser package
-pm test: 37 checks passed: 1 standalone Chromium journey, 9 PNG-diff regression tests, and 27 Playwright project-tests (9 each in Chromium, Firefox and WebKit).
-- Visual comparison: same-state identity mean difference was 0 in all three engines; the intentional booking change was detected in all three. The comparator is a bounded helper for non-interlaced 8-bit RGB/RGBA PNG screenshots; it is not a general image validator or visual certification.
+- Browser package (`npm test`): 37 checks passed: 1 standalone Chromium journey, 9 PNG-diff regression tests, and 27 Playwright project-tests (9 each in Chromium, Firefox, and WebKit).
+- Visual comparison: same-state identity mean difference was 0 in all three engines; the intentional booking change was detected in all three. The comparator supports non-interlaced 8-bit RGB/RGBA PNG screenshots; it is not a general image validator or visual certification.
 - axe-core: 0 critical/serious automated findings in each tested engine. This is not WCAG certification and does not replace manual assistive-technology review.
 - Full Python regression: 288 tests, 280 passed, 8 skipped, 0 failed. The eight skips were Windows symlink-creation cases blocked by WinError 1314 permissions.
-- Repository skill validator: 18 Skills passed. The five protected resources listed in the preservation protocol were unchanged against the pre-finalization HEAD during the local audit.
-- The original fragile combined title/date locator caused the 15 initial browser failures; splitting the title and date filters produced 27/27 Playwright passes without weakening the expected booking-row assertion.
-- The workflow's UTF-8 middle-dot encoding was repaired and byte-verified. The Advanced QA workflow uploads Playwright 	est-results, visual rtifacts, and JSON
-esults directories.
-
-**Remaining acceptance evidence:** Required GitHub CI has not yet been observed on the final committed revision. The four Claude Code real-agent exercises in Acceptance Gate 13 remain pending and must be recorded from actual sessions. No external or deployed website was tested; browser evidence above is from the isolated loopback-only synthetic fixture. No real-world app certification is implied.
+- Repository skill validator: 18 Skills passed. The five protected resources in the preservation protocol were unchanged against the pre-finalization HEAD during the local audit.
+- The initial 15 browser failures came from a fragile combined title/date locator; independent title and date filters restored 27/27 passes without weakening the booking-row assertion.
+- GitHub Actions `Validate toolkit` pull-request run #377 on implementation commit `bab2f778b5b5cc81368b886681bd30eb7f7b01d9` completed successfully: 15/15 jobs passed, including `Required CI gate`. The Advanced Playwright result artifact was uploaded successfully.
+- This follow-up commit only corrects acceptance text, removes duplicate artifact paths, normalizes package JSON formatting, and clarifies the single combined Playwright JSON report. Its own Required CI run must also pass before final freeze.
+- The four Claude Code real-agent exercises in Acceptance Gate 13 remain pending actual execution and human review. No agent sessions are claimed here.
+- No external or deployed website was tested; browser evidence above is limited to the isolated synthetic fixture. No real-world app certification is implied.

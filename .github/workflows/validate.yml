@@ -175,8 +175,6 @@ jobs:
             skills/automated-qa-testing/evals/browser/results/
             skills/automated-qa-testing/evals/browser/test-results/
             skills/automated-qa-testing/evals/browser/artifacts/
-            skills/automated-qa-testing/evals/browser/results/
-            skills/automated-qa-testing/evals/browser/artifacts/
           if-no-files-found: ignore
 
   qa-router-regression:
